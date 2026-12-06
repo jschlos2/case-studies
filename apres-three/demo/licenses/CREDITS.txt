@@ -1,0 +1,10 @@
+Après Three — interactive portfolio demo
+Invitation illustration, design, motion and front-end: Jennifer Robertson (Made to Gather).
+
+Fonts (self-hosted, SIL Open Font License 1.1 — see the OFL files in this folder):
+  Jost — Owen Earl (indestructible type*), via Fontsource
+  Young Serif — Bastien Sozeau, via Fontsource
+
+Snowball impact sound: "Snowball Hit 01" by alex_jauk (file name matches Pixabay's format; confirm the source and its license before publishing).
+
+This demo sends and stores nothing. Venue, calendar, directions and wishlist content are fictional.

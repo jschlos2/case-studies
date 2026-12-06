@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Après Three Case Study</title>
+<meta name="description" content="Après Three case study by Jennifer Robertson: an illustrated digital birthday invitation with a snowball RSVP, ambient snow, and a private-by-default reply flow. Includes a live interactive demo.">
+<meta name="theme-color" content="#DCE9F4">
+<link rel="preload" href="a/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Self-hosted open-source fonts (SIL OFL, licenses in a/fonts/). No third-party requests. */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(a/fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(a/fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(a/fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:600;font-display:swap;src:url(a/fonts/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:700;font-display:swap;src:url(a/fonts/jost-latin-700-normal.woff2) format("woff2")}
+/* Layout: the portfolio case-study rhythm (uppercase eyebrow, serif statement headline, meta strip, bordered
+   bands) dressed in the invitation's own materials: pale alpine-blue page, navy ink, ivory reply-card panels
+   and the red ski-lift-ticket button as the single accent. Young Serif for headings, Jost for everything else. */
+:root{
+  --sky:#DCE9F4; --sky-2:#E8F1F7; --ivory:#FFF9EC; --poster:#F2E4C7;
+  --ink:#102D43; --navy:#1E3553; --soft:#3C5468; --muted:#5B7083;
+  --line:#102D4333; --line-2:#102D4359;
+  --red:#CC3421; --red-ink:#A7281C; --cream-on-red:#FFF2D3; --focus:#0B5FA8;
+  --f-head:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1160px; --measure:64ch;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--sky);background-image:radial-gradient(rgba(43,56,54,.045) .7px,transparent .7px);background-size:8px 8px;color:var(--ink);font:400 18px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--sky)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--red-ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.band{padding-block:92px}
+.band + .band{border-top:1px solid var(--line)}
+.eyebrow{font:600 12.5px/1 var(--f-body);letter-spacing:.17em;text-transform:uppercase;color:var(--red-ink);margin:0 0 18px}
+h1,h2,h3{font-family:var(--f-head);font-weight:400;color:var(--navy);margin:0;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(44px,6.6vw,82px);line-height:1.02;max-width:15ch}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.08;max-width:20ch}
+h3{font-size:clamp(23px,2.3vw,28px);line-height:1.2;margin-top:48px}
+p{margin:0}
+.prose{display:grid;gap:18px;max-width:var(--measure);color:var(--soft)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose ul{margin:0;padding-left:1.15em;display:grid;gap:10px}
+.sec-head{display:grid;gap:22px;margin-bottom:36px}
+.sec-head .prose{font-size:19px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+@media (max-width:880px){.cols{grid-template-columns:1fr;gap:32px}}
+.band{scroll-margin-top:72px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(220,233,244,.94);-webkit-backdrop-filter:saturate(1.3) blur(10px);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:13px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--red-ink)}
+.back .short{display:none}
+.toc{display:flex;gap:20px;overflow-x:auto;margin-left:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:22px}
+.toc::-webkit-scrollbar{display:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1 var(--f-body);color:var(--soft);text-decoration:none;white-space:nowrap}
+.toc a:hover{color:var(--ink)}
+@media (max-width:640px){.back .long{display:none}.back .short{display:inline}.toc{gap:16px}}
+
+/* hero */
+.hero{padding-block:76px 64px}
+.hero h1{margin-bottom:28px}
+.lede{font-size:clamp(19px,1.7vw,22px);line-height:1.55;color:var(--soft);max-width:60ch;display:grid;gap:16px}
+.lede strong{color:var(--ink);font-weight:500}
+.meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:52px 0 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.meta div{padding:18px 18px 20px 0}
+.meta div + div{padding-left:18px;border-left:1px solid var(--line)}
+.meta dt{font:600 11.5px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.meta dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+@media (max-width:980px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div,.meta div + div{padding:16px 12px 16px 0;border-left:0;border-top:1px solid var(--line)}.meta div:nth-child(-n+2){border-top:0}}
+@media (max-width:500px){.meta{grid-template-columns:1fr}.meta div:nth-child(2){border-top:1px solid var(--line)}}
+.hero-art{margin-top:52px}
+
+/* figures */
+figure{margin:0}
+figcaption{font:400 14.5px/1.55 var(--f-body);color:var(--muted);margin-top:12px;max-width:72ch}
+figcaption b{color:var(--ink);font-weight:600}
+.frame{border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:var(--ivory);box-shadow:0 18px 44px rgba(24,37,44,.10)}
+.fig{margin-top:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.cards{max-width:920px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.strip img{width:820px;max-width:none}}
+.tag{display:inline-block;font:600 11px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;padding:6px 9px;border-radius:2px;margin-bottom:10px}
+.tag.before{background:#102D4314;color:var(--soft)}
+.tag.after{background:var(--red);color:var(--cream-on-red)}
+
+/* ski-lift-ticket button */
+.ticket{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:2px solid var(--red);border-radius:5px;background:var(--red);color:var(--cream-on-red);box-shadow:3px 4px 0 var(--ink);font:700 14px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .15s cubic-bezier(.25,1,.5,1),box-shadow .15s cubic-bezier(.25,1,.5,1)}
+.ticket::before{content:"";position:absolute;inset:4px;border:1px solid var(--cream-on-red);border-radius:2px;pointer-events:none}
+.ticket:hover{transform:translate(-1px,-1px);box-shadow:5px 6px 0 var(--ink)}
+.ticket:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+.ticket:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
+.textlink{font:600 15px/1.3 var(--f-body);color:var(--navy)}
+
+/* live demo */
+.demo-band{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+.demo-shell{margin-top:8px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--sky);box-shadow:0 30px 70px rgba(24,37,44,.16),0 3px 12px rgba(24,37,44,.08)}
+.demo-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ivory);border-bottom:1px solid var(--line)}
+.demo-bar i{width:10px;height:10px;border-radius:50%;background:#102D4326}
+.demo-bar span{margin-left:8px;font:500 13px/1 var(--f-body);color:var(--muted);letter-spacing:.04em}
+.demo-frame{position:relative;height:clamp(600px,82vh,880px)}
+.demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:640px){.demo-frame{height:min(88svh,760px)}}
+.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+.demo-note{font-size:15px;color:var(--muted);max-width:60ch}
+.tryit{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin-bottom:34px}
+.tryit li{display:grid;gap:4px;padding:16px 18px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;font-size:16px;color:var(--soft)}
+.tryit b{font:600 12px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--red-ink)}
+@media (max-width:760px){.tryit{grid-template-columns:1fr}}
+
+/* at a glance */
+.decisions{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:980px){.decisions{grid-template-columns:1fr}}
+.decisions li{display:grid;align-content:start;gap:14px;padding:26px 24px 24px;background:var(--ivory);border:1px solid var(--navy);border-radius:2px}
+.dnum{font:400 15px/1 var(--f-head);color:var(--red-ink)}
+.decisions h3{margin:0;font-size:24px}
+.dwhat{color:var(--soft);font-size:16.5px}
+.dresult{font-size:15.5px;color:var(--ink);padding-top:14px;border-top:1px solid var(--line)}
+.dresult b{display:block;font:600 11.5px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.dlink{font:600 15px/1.3 var(--f-body);color:var(--navy)}
+
+/* visual system */
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:760px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw{border:1px solid var(--line-2);border-radius:3px;overflow:hidden;background:var(--ivory)}
+.sw div{height:86px}
+.sw p{padding:10px 12px;font-size:14px;line-height:1.35;color:var(--soft)}
+.sw p b{display:block;color:var(--ink);font-weight:600}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+@media (max-width:760px){.type{grid-template-columns:1fr}}
+.spec{padding:24px;background:var(--ivory);border:1px solid var(--line-2);border-radius:3px}
+.spec .big{font:400 46px/1.05 var(--f-head);color:var(--navy);margin:8px 0 10px}
+.spec .big.jost{font:500 40px/1.1 var(--f-body)}
+.spec p{font-size:15.5px;color:var(--soft)}
+
+/* timing chart */
+.timing{margin-top:34px;padding:26px 24px 22px;background:var(--ivory);border:1px solid var(--line-2);border-radius:3px}
+.timing h4{margin:0 0 4px;font:600 12px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.timing .scale{position:relative;height:22px;margin:16px 0 6px 168px;border-bottom:1px solid var(--line-2);font:500 12px/1 var(--f-body);color:var(--muted)}
+.timing .scale span{position:absolute;bottom:6px;transform:translateX(-50%)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.rows li{display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center}
+.rows .lbl{font:500 14.5px/1.25 var(--f-body);color:var(--ink)}
+.rows .lbl small{display:block;color:var(--muted);font-size:12.5px}
+.track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#102D4314 calc(10% - 1px) 10%)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:2px;background:var(--navy)}
+.bar.hit{background:var(--red)}
+.bar.soft{background:#6F8E87}
+.timing .foot{margin-top:14px;font-size:14px;color:var(--muted)}
+@media (max-width:640px){.timing .scale{margin-left:0}.rows li{grid-template-columns:1fr}.rows .lbl{margin-top:4px}}
+
+/* spec table */
+.specs{width:100%;border-collapse:collapse;margin-top:26px;font-size:15.5px;background:var(--ivory);border:1px solid var(--line-2)}
+.specs caption{text-align:left;font:600 12px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0 0 12px}
+.specs th,.specs td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.specs th{font:600 12px/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#102D430A}
+.specs td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.specs code{font:500 13.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft)}
+.table-scroll{overflow-x:auto}
+@media (max-width:700px){
+  .specs,.specs tbody,.specs tr,.specs td{display:block;width:100%}
+  .specs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .specs tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .specs td{padding:0;border:0}
+  .specs td:first-child{font:400 21px/1.2 var(--f-head);color:var(--navy);margin-bottom:6px}
+  .specs td:nth-child(2){color:var(--ink)}
+  .specs td:nth-child(3){margin-top:6px;color:var(--muted);font-size:14.5px}
+  .specs code{white-space:normal}
+}
+
+/* checklist */
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;max-width:960px}
+@media (max-width:760px){.checks{grid-template-columns:1fr}}
+.checks li{position:relative;padding-left:30px;color:var(--soft);font-size:16.5px}
+.checks li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 4px var(--ivory),0 0 0 1px var(--navy)}
+.checks b{color:var(--ink);font-weight:600}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.stats div{padding:20px 18px 22px 0}
+.stats div + div{padding-left:18px;border-left:1px solid var(--line)}
+.stats strong{display:block;font:400 clamp(34px,4vw,46px)/1 var(--f-head);color:var(--navy);margin-bottom:8px}
+.stats span{font-size:15px;color:var(--soft)}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.stats div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* lessons */
+.lessons{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line-2)}
+.lessons li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line-2)}
+.lessons h3{margin:0;font-size:25px}
+.lessons p{color:var(--soft)}
+@media (max-width:760px){.lessons li{grid-template-columns:1fr;gap:10px}}
+
+footer{border-top:1px solid var(--line-2);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="https://jennifer-robertson-ux.framer.website/" target="_top" data-home><span aria-hidden="true">←</span><span class="long">Back to Portfolio</span><span class="short">Portfolio</span></a>
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a>
+      <a href="#try">Try it</a>
+      <a href="#brief">Brief</a>
+      <a href="#snowball">Snowball</a>
+      <a href="#snow">Snow</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="overview"><div class="wrap">
+  <p class="eyebrow">Case study · Digital invitation · 2026</p>
+  <h1>An invitation you answer with a snowball.</h1>
+  <div class="lede">
+    <p><strong>Après Three</strong> is the invitation for Frankie’s third birthday, built on Made to Gather, my own platform for custom digital invitations. I illustrated a retro 1960s–70s ski-resort poster, then designed the page around it so the poster stays the star and the interactions feel like part of the illustration.</p>
+    <p>Tapping RSVP throws a snowball at the poster. Moving across the page leaves a little flutter of snow. The reply form looks like a stationery card, and the party’s address stays private until a guest says yes.</p>
+  </div>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>Illustrator, product designer, motion designer, front-end direction</dd></div>
+    <div><dt>AI collaboration</dt><dd>Code by Codex and Claude, under my direction. Illustration by me in Illustrator</dd></div>
+    <div><dt>Stack</dt><dd>Astro, TypeScript, Web Animations API, Canvas, Web Audio, Cloudflare Pages + D1</dd></div>
+    <div><dt>Timeline</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>Live for guests by private link. Public demo below</dd></div>
+  </dl>
+  <figure class="hero-art">
+    <div class="frame"><img src="a/hero.webp" width="1440" height="900" alt="The Après Three invitation on desktop: the illustrated poster of a red gondola, crossed skis and snowy peaks on the left, and the party details with a red RSVP button on the right." fetchpriority="high"></div>
+  </figure>
+</div></section>
+
+<section class="band demo-band" id="try"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Try it</p>
+    <h2>The real invitation, with a pretend RSVP.</h2>
+  </div>
+  <ol class="tryit">
+    <li><b>Move</b> your pointer across the poster, or tap it on a phone.</li>
+    <li><b>Tap RSVP</b> and watch the snowball land.</li>
+    <li><b>Reply</b> yes or no, then use “Replay from the invitation” to try the other path.</li>
+  </ol>
+  <div class="demo-shell">
+    <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>Après Three · portfolio demo</span></div>
+    <div class="demo-frame">
+      <iframe src="demo/" title="Après Three interactive invitation demo" loading="lazy" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+  <div class="demo-actions">
+    <a class="ticket" href="demo/" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    <p class="demo-note">Same artwork, code and motion as the live invitation. The venue, calendar event and wishlist are fictional, and nothing you type is sent or saved.</p>
+  </div>
+</div></section>
+
+<section class="band" id="glance"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">At a glance</p>
+    <h2>Three decisions that shaped it.</h2>
+  </div>
+  <ol class="decisions">
+    <li>
+      <span class="dnum">01</span>
+      <h3>Make replying the memorable moment</h3>
+      <p class="dwhat">Instead of a plain jump to a form, the RSVP tap throws a snowball at the poster. It splats, slides off, and the reply card rises into view.</p>
+      <p class="dresult"><b>Result</b> One continuous motion from tap to form, cut from about 1.9 seconds in the first version to about 1 second, with a reduced-motion version that skips the throw.</p>
+      <a class="dlink" href="#snowball">See how the snowball works</a>
+    </li>
+    <li>
+      <span class="dnum">02</span>
+      <h3>Keep the poster quiet until you touch it</h3>
+      <p class="dwhat">Nothing moves on its own. Snow appears only where the guest moves or taps, and the form stays hidden until they ask for it.</p>
+      <p class="dresult"><b>Result</b> The first screen is just the illustration and the details. The motion responds to the guest instead of competing with the art.</p>
+      <a class="dlink" href="#snow">See the ambient snow</a>
+    </li>
+    <li>
+      <span class="dnum">03</span>
+      <h3>Private by default</h3>
+      <p class="dwhat">The public page shows only the city. The venue and street address come back from the server only after a guest sends an RSVP.</p>
+      <p class="dresult"><b>Result</b> A shared link alone doesn’t reveal where the party is. The portfolio demo goes further: no server at all, and fictional details.</p>
+      <a class="dlink" href="#privacy">See the privacy approach</a>
+    </li>
+  </ol>
+</div></section>
+
+<section class="band" id="brief"><div class="wrap">
+  <div class="cols">
+    <div class="sec-head">
+      <p class="eyebrow">The brief</p>
+      <h2>A ski poster for a three-year-old.</h2>
+    </div>
+    <div class="prose">
+      <p>Made to Gather started because I wanted a more personal way to design and share invitations, without forcing custom artwork into generic templates. Every event gets its own page and artwork on a shared, private RSVP system.</p>
+      <p>For Frankie’s third birthday the theme was <strong>après-ski</strong>: hot cocoa, cozy sweaters, retro ski gear. I drew the invitation as a 1960s–70s alpine resort poster, with a red gondola, crossed skis and layered blue peaks.</p>
+      <p>The page had three jobs: <strong>feel like the poster</strong>, collect real RSVPs from family and friends, and <strong>keep the location private</strong>, since it’s a small child’s party.</p>
+    </div>
+  </div>
+
+  <h3>A visual system lifted from the poster</h3>
+  <div class="swatches" role="list">
+    <div class="sw" role="listitem"><div style="background:#DCE9F4"></div><p><b>Alpine sky</b>#DCE9F4 · page</p></div>
+    <div class="sw" role="listitem"><div style="background:#1E3553"></div><p><b>Navy</b>#1E3553 · ink</p></div>
+    <div class="sw" role="listitem"><div style="background:#CC3421"></div><p><b>Lift-ticket red</b>#CC3421 · actions</p></div>
+    <div class="sw" role="listitem"><div style="background:#FFF9EC"></div><p><b>Ivory</b>#FFF9EC · reply card</p></div>
+    <div class="sw" role="listitem"><div style="background:#F2E4C7"></div><p><b>Poster cream</b>#F2E4C7 · mat</p></div>
+  </div>
+  <div class="type">
+    <div class="spec"><p class="eyebrow">Headings</p><p class="big">Young Serif</p><p>A sturdy, warm serif with the feel of vintage resort signage. Used for every heading, from “Will you be there?” to the confirmation.</p></div>
+    <div class="spec"><p class="eyebrow">Body, labels, buttons</p><p class="big jost">Jost</p><p>A geometric sans in the Futura tradition, true to the era. Letterspaced uppercase labels and red buttons styled like ski-lift tickets.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="snowball"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Signature moment</p>
+    <h2>Making a snowball land.</h2>
+    <div class="prose"><p>The first version had all the right pieces, but it didn’t feel like a hit. I reviewed screen recordings frame by frame and rebuilt the timing around a single rule: <strong>a thrown thing never slows down before it hits.</strong></p></div>
+  </div>
+
+  <figure class="fig">
+    <span class="tag before">First version</span>
+    <div class="frame strip" tabindex="0" role="region" aria-label="First version, four frames. Scrolls sideways on small screens."><img src="a/snowball-v1.webp" width="1680" height="488" loading="lazy" alt="Four frames from the first version: the snowball rises from the button, hangs in the middle of the poster, a flat cream splat appears at full size, then the poster is empty again."></div>
+    <figcaption><b>What was wrong.</b> The ball flew, then hovered for about 200 ms before hitting. The splat appeared at full size in one frame, matched the page’s cream so it read as a hole, then vanished in a single frame, followed by about 300 ms of nothing before the form.</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <span class="tag after">Final</span>
+    <div class="frame strip" tabindex="0" role="region" aria-label="Final version, four frames. Scrolls sideways on small screens."><img src="a/snowball-final.webp" width="1680" height="488" loading="lazy" alt="Four frames from the final version: the snowball arcs in mid-flight, a shaded white splat bursts out from the impact point, the splat sags slightly, then slides down and fades off the poster."></div>
+    <figcaption><b>Throw, hit, sag, slide.</b> The ball accelerates along a slight arc, squashes on impact while the poster jolts and flashes, the splat bursts outward with flying chunks, then slides off as the reply form rises in.</figcaption>
+  </figure>
+
+  <div class="timing" role="group" aria-labelledby="timing-title">
+    <h4 id="timing-title">Final timeline, in milliseconds from the tap</h4>
+    <div class="scale" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">350</span><span style="left:50%">700</span><span style="left:75%">1050</span><span style="left:100%">1400</span></div>
+    <ul class="rows">
+      <li><span class="lbl">Throw<small>accelerating arc, 340 ms</small></span><span class="track"><span class="bar" style="left:4.3%;width:24.3%"></span></span></li>
+      <li><span class="lbl">Impact<small>squash, jolt, flash, sound</small></span><span class="track"><span class="bar hit" style="left:28.6%;width:12.9%"></span></span></li>
+      <li><span class="lbl">Splat<small>burst with overshoot, 170 ms</small></span><span class="track"><span class="bar hit" style="left:29.6%;width:12.1%"></span></span></li>
+      <li><span class="lbl">Sag<small>heavy and wet, 250 ms</small></span><span class="track"><span class="bar soft" style="left:41.8%;width:17.9%"></span></span></li>
+      <li><span class="lbl">Slide off<small>ease-in, 480 ms</small></span><span class="track"><span class="bar soft" style="left:59.6%;width:34.3%"></span></span></li>
+      <li><span class="lbl">Form appears<small>at about 0.94 s, overlapping the slide</small></span><span class="track"><span class="bar" style="left:66.8%;width:33.2%"></span></span></li>
+    </ul>
+    <p class="foot">The form starts while the snow is still moving, so there’s never an empty beat.</p>
+  </div>
+
+  <h3>The details that made it feel physical</h3>
+  <div class="table-scroll">
+  <table class="specs">
+    <caption>Motion spec</caption>
+    <thead><tr><th scope="col">Beat</th><th scope="col">What happens</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><td>Throw</td><td>Curved path, scale .35 → 1, spin 240°, easing <code>cubic-bezier(.4,0,1,1)</code></td><td>Fastest at the moment of impact, like a real throw toward the viewer</td></tr>
+      <tr><td>Impact</td><td>Ball squashes to 1.35 × .65; poster jolts 5 px and flashes; 9 chunks fly out and fall</td><td>Sells weight and contact in the first 60 ms</td></tr>
+      <tr><td>Splat</td><td>Scales .45 → 1.07 → 1 from the hit point; cool white with blue-gray shading</td><td>Bursts outward instead of popping in, and reads as snow on top of the art</td></tr>
+      <tr><td>Sound</td><td>Impact sound’s peak is 80 ms in, so it’s scheduled 80 ms early</td><td>The thud lands on the exact frame the ball hits</td></tr>
+      <tr><td>Phones</td><td>Aims at whatever part of the poster is still on screen</td><td>The button sits below the poster on phones, so the original aim missed off the top</td></tr>
+      <tr><td>Reduced motion</td><td>No throw or jolt: the splat fades in, then the form opens</td><td>Keeps the moment without the movement</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:26px">
+    <p><strong>A performance fix, not a timing fix.</strong> Part of the “hang” turned out to be the browser freezing. The splat used two drop-shadow filters on a 600 px graphic, and the flash brightened the whole poster, both expensive to redraw. Baking the shadow into the artwork and animating only position, scale and opacity removed the stall.</p>
+  </div>
+</div></section>
+
+<section class="band" id="snow"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Ambient motion</p>
+    <h2>Snow that follows you, quietly.</h2>
+    <div class="prose"><p>On desktop, a light flurry trails the pointer. It went through four rounds of feedback, each one judged against the poster rather than a blank test page.</p></div>
+  </div>
+  <div class="grid2">
+    <figure>
+      <span class="tag before">Before</span>
+      <div class="frame"><img src="a/trail-before.webp" width="1040" height="640" loading="lazy" alt="The earlier cursor trail: thin, pale curved lines crossing the poster like scratches."></div>
+      <figcaption>Thin wisps with a fast wiggle read as scratches on the art.</figcaption>
+    </figure>
+    <figure>
+      <span class="tag after">After</span>
+      <div class="frame"><img src="a/trail-after.webp" width="794" height="489" loading="lazy" alt="The final cursor trail: a scattered flutter of white specks and soft flakes drifting across the poster."></div>
+      <figcaption>No lines. Scattered specks and soft flakes sway as they fall, like real snow.</figcaption>
+    </figure>
+  </div>
+  <div class="prose" style="margin-top:30px">
+    <ul>
+      <li><strong>Quieter, then no line at all.</strong> I first rebuilt the wisps as layered haze, strands and glitter to match my references, then dialed it down and removed the strands entirely. Only the flutter was left.</li>
+      <li><strong>Subtle has a floor.</strong> Live, the white specks disappeared against the snowy poster. A faint navy rim, slightly larger specks and a longer life made them readable without getting loud.</li>
+      <li><strong>Spread, not a trail.</strong> Flakes start in a wider cloud and get thrown sideways, so the effect reads as a gust rather than a line following the cursor.</li>
+    </ul>
+  </div>
+
+  <div class="cols" style="margin-top:56px;align-items:center">
+    <figure>
+      <div class="frame" style="max-width:420px"><img src="a/tap-flutter.webp" width="700" height="660" loading="lazy" alt="On a phone, a tap on the poster releases a small burst of white specks and soft flakes."></div>
+    </figure>
+    <div class="prose">
+      <h3 style="margin-top:0">On phones, a tap instead of a trail</h3>
+      <p>Touch screens have no hover, so a tap releases a small powder burst that flutters down. The first mobile version fired on every tap but couldn’t be seen: three blurred 2 px lines, 36 px wide, gone in a second.</p>
+      <p>It ignores taps on links, buttons and form fields, stays out of the way while the snowball plays, and turns off entirely when a device asks for reduced motion.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="rsvp"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">RSVP</p>
+    <h2>A reply card, not a web form.</h2>
+    <div class="prose"><p>The form borrows from printed reply cards: ivory fields on the alpine blue, letterspaced labels, a simple yes or no, and steppers for adults and children. Choosing “Sorry, we can’t make it” removes the guest counts and dietary field instead of asking for zeros.</p></div>
+  </div>
+
+  <div class="grid2">
+    <figure>
+      <span class="tag before">Before</span>
+      <div class="frame"><img src="a/landing-before.webp" width="1600" height="911" loading="lazy" alt="Earlier landing in Safari: the form floats low on the screen under a large empty blue area, with a bright blue rectangle drawn around the whole section."></div>
+      <figcaption>After the snowball, Safari outlined the whole section in blue, and the page centered the form under a strip of empty space.</figcaption>
+    </figure>
+    <figure>
+      <span class="tag after">After</span>
+      <div class="frame"><img src="a/landing-after.webp" width="1440" height="900" loading="lazy" alt="Final landing: “Will you be there?” sits near the top of the screen and the cursor is already in the name field."></div>
+      <figcaption>The page lands on “Will you be there?” with no outline. On desktop the cursor is already in Your name. On phones it isn’t, so the keyboard doesn’t pop up unasked.</figcaption>
+    </figure>
+  </div>
+
+  <div class="cols" style="margin-top:56px">
+    <div class="prose">
+      <h3 style="margin-top:0">Hidden until you ask</h3>
+      <p>The form stays out of sight until a guest taps RSVP, so the first screen is all poster and the snowball has somewhere to lead.</p>
+      <p>I also tried a pinned RSVP bar on phones, since the button sits below the fold there. It worked, but it covered the first screen of the poster, so I took it out. The page is short enough that the real button is a quick scroll away.</p>
+    </div>
+    <div class="prose">
+      <h3 style="margin-top:0">Errors that help</h3>
+      <p>Validation matches the server’s rules: real 10-digit US mobile numbers only, and at least one guest when attending. Each error sits under its field, is linked for screen readers, and moves focus to the first problem.</p>
+    </div>
+  </div>
+
+  <div class="grid2 fig cards">
+    <figure>
+      <div class="frame"><img src="a/confirm-attending.webp" width="1240" height="1763" loading="lazy" alt="Attending confirmation card: “You’re on the guest list!”, response, guests, date and time, a demo location, Add to Calendar buttons, Get Directions and the wishlist."></div>
+      <figcaption><b>Attending.</b> Response, party size, date, location, calendar, directions and wishlist. (Demo location shown.)</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="a/confirm-declining.webp" width="1240" height="827" loading="lazy" alt="Declining confirmation card: “Thanks for letting us know.” with only the response shown."></div>
+      <figcaption><b>Declining.</b> A warm thank-you and nothing else: no address, directions or wishlist.</figcaption>
+    </figure>
+  </div>
+  <div class="grid4 fig" aria-label="Mobile screens">
+    <figure><div class="frame"><img src="a/mobile-invitation.webp" width="640" height="1385" loading="lazy" alt="Invitation on a phone, with the poster filling the first screen."></div><figcaption>Invitation</figcaption></figure>
+    <figure><div class="frame"><img src="a/mobile-form.webp" width="640" height="1385" loading="lazy" alt="The reply form on a phone."></div><figcaption>Reply card</figcaption></figure>
+    <figure><div class="frame"><img src="a/mobile-attending.webp" width="640" height="1600" loading="lazy" alt="Attending confirmation on a phone."></div><figcaption>Attending</figcaption></figure>
+    <figure><div class="frame"><img src="a/mobile-declining.webp" width="640" height="699" loading="lazy" alt="Declining confirmation on a phone."></div><figcaption>Declining</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap">
+  <div class="cols">
+    <div class="sec-head">
+      <p class="eyebrow">Privacy</p>
+      <h2>The address shows up only after you RSVP.</h2>
+    </div>
+    <div class="prose">
+      <p>The public invitation says only the city. The venue and street address live on the server and come back in the response to a submitted RSVP, along with calendar links that include them. Phone numbers are checked on the server too, and the host dashboard sits behind sign-in.</p>
+      <p>For this portfolio I rebuilt the invitation as a <strong>standalone demo with no server at all</strong>: the same artwork, components and motion, with the submission replaced by in-page validation and a simulated reply. The venue, city, calendar event and wishlist are fictional.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><b>Nothing leaves the page.</b> No network requests on submit, no analytics, no third-party fonts.</li>
+    <li><b>Nothing is stored.</b> No cookies or browser storage; refreshing starts over.</li>
+    <li><b>No real details in the build.</b> Checked for the real city, venue, registry link and production settings.</li>
+    <li><b>Open-source fonts, self-hosted.</b> Jost and Young Serif under the SIL Open Font License.</li>
+  </ul>
+  <div class="stats">
+    <div><strong>38 / 38</strong><span>automated checks passed across desktop, phone sizes, keyboard and reduced motion</span></div>
+    <div><strong>2</strong><span>complete reply paths, attending and declining, with replay</span></div>
+    <div><strong>0</strong><span>requests that send anything a visitor types</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="craft"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Accessibility and performance</p>
+    <h2>Motion that never gets in the way.</h2>
+  </div>
+  <ul class="checks">
+    <li><b>Reduced motion respected.</b> The throw, jolt and snow are off; the reply flow still works the same.</li>
+    <li><b>Keyboard all the way through.</b> RSVP, the yes/no choice, steppers and submit all work without a mouse.</li>
+    <li><b>Visible focus and real labels.</b> Every field is labeled, errors are announced, and status updates are read aloud.</li>
+    <li><b>44 px touch targets.</b> Steppers, choices and buttons are sized for thumbs.</li>
+    <li><b>Cheap to draw.</b> Only position, scale and opacity animate; snow runs on a canvas that pauses when idle.</li>
+    <li><b>Pointer or touch, not both.</b> The cursor flutter only runs with a mouse; the tap burst only on touch.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="reflection"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Reflection</p>
+    <h2>What I’d take to the next invitation.</h2>
+  </div>
+  <ul class="lessons">
+    <li><h3>Watch it frame by frame</h3><p>Describing the snowball as “not hitting right” didn’t get it fixed. Stepping through recordings showed the exact problems: a 200 ms hover, a splat that shrank instead of bursting, a one-frame disappearance.</p></li>
+    <li><h3>Some motion bugs are rendering bugs</h3><p>Part of the stutter was the browser struggling to redraw heavy filters mid-throw. Animating only cheap properties fixed what no easing curve could.</p></li>
+    <li><h3>Judge effects on the real art</h3><p>Snow that looked fine on a plain test page vanished on the snowy poster, and a focus outline that never showed in Chrome appeared in Safari. The real page, in real browsers, was always the test that mattered.</p></li>
+    <li><h3>Remove what competes with the poster</h3><p>The quieter trail, the hidden form and the removed sticky bar were all subtractions. Each one gave the illustration more room.</p></li>
+  </ul>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>Après Three case study · Jennifer Robertson</span>
+  <span><a href="#overview">Top</a> &nbsp;·&nbsp; <a href="https://jennifer-robertson-ux.framer.website/" target="_top" data-home>Portfolio</a></span>
+</div></footer>
+
+<script>
+(function () {
+  var d = document;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* in-page links: smooth scroll, move focus, no history entries (keeps the embed's back button clean) */
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var target = d.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    var bar = d.querySelector(".top");
+    var top = target.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce.matches ? "auto" : "smooth" });
+    var heading = target.querySelector("h1, h2") || target;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    try { history.replaceState(null, "", "#" + target.id); } catch (err) {}
+  });
+
+  /* Back to Portfolio: leave the Framer iframe and open the portfolio in the top window */
+  var framed;
+  try { framed = window.self !== window.top; } catch (err) { framed = true; }
+  if (framed) {
+    Array.prototype.forEach.call(d.querySelectorAll("a[data-home]"), function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var url = a.href;
+        try { window.top.location.href = url; return; } catch (err) { /* top navigation blocked by the embed's sandbox */ }
+        var w = null;
+        try { w = window.open(url, "_blank"); } catch (err) {}
+        if (w) { try { w.opener = null; } catch (err) {} }
+        else window.location.href = url;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
