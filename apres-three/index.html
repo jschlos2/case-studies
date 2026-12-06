@@ -217,6 +217,17 @@ footer a{color:var(--navy)}
 .craft-notes h3{margin:0 0 4px;font-size:clamp(19px,1.6vw,22px)}
 .craft-notes p{margin:0;color:var(--soft)}
 @media (max-width:860px){.poster-grid{grid-template-columns:1fr;gap:32px}.poster-grid figure{max-width:440px}}
+.evo-head{margin:72px 0 22px}
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.evo .frame{background:var(--poster);padding:8px}
+.evo img{display:block;width:100%;height:auto}
+.evo figcaption b{display:block;color:var(--ink);margin-bottom:2px}
+.desk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center;margin-top:56px}
+.desk img{display:block;width:100%;height:auto}
+@media (max-width:860px){
+ .evo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-inline:calc(-1 * var(--gutter,22px));padding-inline:var(--gutter,22px);scroll-padding-inline:var(--gutter,22px)}
+ .evo li{flex:0 0 62%;scroll-snap-align:start}
+ .desk{grid-template-columns:1fr;gap:28px}.desk figure{max-width:420px}}
 </style>
 </head>
 <body>
@@ -360,6 +371,28 @@ footer a{color:var(--navy)}
         <li><h3>Type as part of the picture</h3><p>The tilted lettering was composed with the scene from the start, not added on top, so the poster reads as one illustration.</p></li>
         <li><h3>Drawn to come alive</h3><p>I knew it would become an interactive page. The illustration is the foundation, and the snow, movement and RSVP were built separately in code on top of it.</p></li>
       </ul>
+    </div>
+  </div>
+
+  <div class="evo-head">
+    <h3>How it came together</h3>
+    <p class="prose" style="margin-top:8px">Straight from my Illustrator artboard, from the first composition to the finished poster. The skis changed the most.</p>
+  </div>
+  <ol class="evo" tabindex="0" aria-label="Four stages of the poster. Scrolls sideways on small screens.">
+    <li><figure><div class="frame"><img src="a/evo-1.webp" width="480" height="667" loading="lazy" alt="First composition: blue sky, a red gondola, snowy peaks and evergreens, with a pair of wide red skis close to the viewer, leaning across the lower left."></div><figcaption><b>1 · First composition</b>Gondola, peaks and trees in place, with big, wide skis up front.</figcaption></figure></li>
+    <li><figure><div class="frame"><img src="a/evo-2.webp" width="480" height="667" loading="lazy" alt="Second pass: the same scene with the wide skis and gondola repositioned."></div><figcaption><b>2 · Rebalancing</b>Moving the skis, gondola and cable around to find the balance.</figcaption></figure></li>
+    <li><figure><div class="frame"><img src="a/evo-3.webp" width="480" height="667" loading="lazy" alt="Third stage: slimmer, upright red skis with ski poles, and the tilted Après Three title and script line added above the gondola."></div><figcaption><b>3 · New skis and type</b>Slimmer, upright skis with poles, and the tilted title set into the sky.</figcaption></figure></li>
+    <li><figure><div class="frame"><img src="a/evo-4.webp" width="480" height="667" loading="lazy" alt="Finished poster on the artboard: the skis and poles tucked further left among the trees, the title and gondola balanced across the top."></div><figcaption><b>4 · Final</b>Skis tucked further back and everything tuned to work as one picture.</figcaption></figure></li>
+  </ol>
+
+  <div class="desk">
+    <figure>
+      <div class="frame"><img src="a/drawing-skis.webp" width="900" height="975" loading="lazy" alt="A photo of a laptop screen with Adobe Illustrator open on Après Three: the red skis, bindings and ski poles up close, with the Stroke panel open."></div>
+      <figcaption><b>Mid-draw.</b> Detailing the new skis, bindings and poles in Illustrator.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>The skis went through the most rounds. The first pair was wide and close to the viewer. I redrew them slimmer and more upright, added poles and bindings, and kept both versions on their own layers in the file so I could compare them as the rest of the scene came together.</p>
+      <p>The title came in with the new skis. I set it at an angle as part of the composition, not as a label added on top.</p>
     </div>
   </div>
 </div></section>
