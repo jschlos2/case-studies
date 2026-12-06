@@ -206,6 +206,17 @@ figcaption b{color:var(--ink);font-weight:600}
 footer{border-top:1px solid var(--line-2);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--navy)}
+
+/* poster */
+.poster-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;margin-top:8px}
+.poster-grid .frame{background:var(--poster);padding:14px}
+.poster-grid .frame img{display:block;width:100%;height:auto;border-radius:4px}
+.prose ul.refs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.refs li{font:500 12.5px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);border:1px solid var(--line-2);background:var(--ivory);border-radius:999px;padding:9px 13px}
+.prose ul.craft-notes{display:grid;gap:20px;margin:6px 0 0;padding:0;list-style:none}
+.craft-notes h3{margin:0 0 4px;font-size:clamp(19px,1.6vw,22px)}
+.craft-notes p{margin:0;color:var(--soft)}
+@media (max-width:860px){.poster-grid{grid-template-columns:1fr;gap:32px}.poster-grid figure{max-width:440px}}
 </style>
 </head>
 <body>
@@ -217,6 +228,7 @@ footer a{color:var(--navy)}
       <a href="#overview">Overview</a>
       <a href="#try">Try it</a>
       <a href="#brief">Brief</a>
+      <a href="#poster">Poster</a>
       <a href="#snowball">Snowball</a>
       <a href="#snow">Snow</a>
       <a href="#rsvp">RSVP</a>
@@ -232,12 +244,12 @@ footer a{color:var(--navy)}
   <p class="eyebrow">Case study · Digital invitation · 2026</p>
   <h1>An invitation you answer with a snowball.</h1>
   <div class="lede">
-    <p><strong>Après Three</strong> is the invitation for Frankie’s third birthday, built on Made to Gather, my own platform for custom digital invitations. I illustrated a retro 1960s–70s ski-resort poster, then designed the page around it so the poster stays the star and the interactions feel like part of the illustration.</p>
+    <p><strong>Après Three</strong> is the invitation for Frankie’s third birthday, built on Made to Gather, my own platform for custom digital invitations. I illustrated a retro 1960s–70s ski-resort poster in Adobe Illustrator, then designed the page around it so the poster stays the star and the interactions feel like part of the illustration.</p>
     <p>Tapping RSVP throws a snowball at the poster. Moving across the page leaves a little flutter of snow. The reply form looks like a stationery card, and the party’s address stays private until a guest says yes.</p>
   </div>
   <dl class="meta">
     <div><dt>My role</dt><dd>Illustrator, product designer, motion designer, front-end direction</dd></div>
-    <div><dt>AI collaboration</dt><dd>Code by Codex and Claude, under my direction. Illustration by me in Illustrator</dd></div>
+    <div><dt>AI collaboration</dt><dd>Code by Codex and Claude, under my direction. The illustration is all mine, drawn in Adobe Illustrator</dd></div>
     <div><dt>Stack</dt><dd>Astro, TypeScript, Web Animations API, Canvas, Web Audio, Cloudflare Pages + D1</dd></div>
     <div><dt>Timeline</dt><dd>December 2026</dd></div>
     <div><dt>Status</dt><dd>Live for guests by private link. Public demo below</dd></div>
@@ -307,7 +319,7 @@ footer a{color:var(--navy)}
     </div>
     <div class="prose">
       <p>Made to Gather started because I wanted a more personal way to design and share invitations, without forcing custom artwork into generic templates. Every event gets its own page and artwork on a shared, private RSVP system.</p>
-      <p>For Frankie’s third birthday the theme was <strong>après-ski</strong>: hot cocoa, cozy sweaters, retro ski gear. I drew the invitation as a 1960s–70s alpine resort poster, with a red gondola, crossed skis and layered blue peaks.</p>
+      <p>For my daughter Frankie’s third birthday the theme was <strong>après-ski</strong>: hot cocoa, cozy sweaters, retro ski gear. I wanted it to look like an old ski-vacation ad, not a typical kids’ party invitation.</p>
       <p>The page had three jobs: <strong>feel like the poster</strong>, collect real RSVPs from family and friends, and <strong>keep the location private</strong>, since it’s a small child’s party.</p>
     </div>
   </div>
@@ -323,6 +335,32 @@ footer a{color:var(--navy)}
   <div class="type">
     <div class="spec"><p class="eyebrow">Headings</p><p class="big">Young Serif</p><p>A sturdy, warm serif with the feel of vintage resort signage. Used for every heading, from “Will you be there?” to the confirmation.</p></div>
     <div class="spec"><p class="eyebrow">Body, labels, buttons</p><p class="big jost">Jost</p><p>A geometric sans in the Futura tradition, true to the era. Letterspaced uppercase labels and red buttons styled like ski-lift tickets.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="poster"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The illustration</p>
+    <h2>Drawn as an old ski ad, not a party invite.</h2>
+  </div>
+  <div class="poster-grid">
+    <figure>
+      <div class="frame"><img src="a/poster.webp" width="900" height="1260" loading="lazy" alt="The finished Après Three poster: tilted cream-and-red lettering reading Après Three over a deep blue sky, a red gondola on its cable, two red skis planted in the snow in the foreground, layered blue peaks and dark evergreens."></div>
+      <figcaption><b>The finished poster.</b> Drawn by hand in Adobe Illustrator, as layered vector shapes.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>I drew the poster in Adobe Illustrator, inspired by 1960s and ’70s alpine travel posters, vintage ski-resort advertising and Slim Aarons photography. Those references made skiing look like a whole social scene: colorful, glamorous, a little kitschy, and more about après-ski than the actual skiing. That’s the feeling I wanted for a three-year-old’s party.</p>
+      <ul class="refs" aria-label="References">
+        <li>Alpine travel posters</li><li>Vintage ski-resort ads</li><li>Slim Aarons</li>
+      </ul>
+      <ul class="craft-notes">
+        <li><h3>Depth from layers</h3><p>Simplified mountain silhouettes, evergreens, the red gondola and the skis in the foreground stack into a scene with real depth.</p></li>
+        <li><h3>A limited palette</h3><p>A handful of blues, a red, cream and dark green hold everything together. The same colors later became the website’s palette.</p></li>
+        <li><h3>Imperfect on purpose</h3><p>I played with scale, angles and composition to give it the slightly off, playful feel of vintage print.</p></li>
+        <li><h3>Type as part of the picture</h3><p>The tilted lettering was composed with the scene from the start, not added on top, so the poster reads as one illustration.</p></li>
+        <li><h3>Drawn to come alive</h3><p>I knew it would become an interactive page. The illustration is the foundation, and the snow, movement and RSVP were built separately in code on top of it.</p></li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
