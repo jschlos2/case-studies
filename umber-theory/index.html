@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umber Theory | Jennifer Robertson</title>
+<meta name="description" content="Umber Theory case study by Jennifer Robertson: a checkout color study that found the checkout needed fixing before the color could be tested.">
+<style>
+@font-face{font-family:Schibsted;src:url(a/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--tint:#f3f3f3;--ink:#231d19;--soft:#51463f;--umber:#5b4437;--rule:rgba(35,29,25,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tint);color:var(--ink);font:400 19px/1.55 Schibsted,"Segoe UI",Arial,sans-serif;transition:background-color .5s}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{width:min(1180px,100% - 48px);margin:auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding:26px 0}header nav{display:flex;gap:0 26px}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}header a{text-decoration:none}header a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.03em;font-weight:700}
+h1{font-size:clamp(44px,6.6vw,92px);line-height:.98;max-width:13ch}
+h2{font-size:clamp(35px,4.4vw,60px);line-height:1.03;max-width:18ch}h3{font-size:23px;line-height:1.2;letter-spacing:-.015em}
+p{margin:0;max-width:60ch}p+p{margin-top:16px}.lead{font-size:clamp(20px,1.7vw,23px);line-height:1.48}
+section{padding:clamp(64px,8vw,116px) 0;scroll-margin-top:0}
+.hero{padding:clamp(24px,4vw,56px) 0 clamp(40px,5vw,72px)}
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:32px clamp(32px,6vw,90px);align-items:end}
+.brand{font-weight:700;letter-spacing:.13em;font-size:22px;line-height:1.12;margin-bottom:22px}.brand span{display:block;color:var(--umber)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:26px 0 0;font-size:17px;line-height:1.42}dt{font-weight:700}dd{margin:0}
+/* demo */
+.demo{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
+.dh{display:grid;grid-template-columns:1.3fr 1fr;gap:20px clamp(32px,6vw,90px);align-items:end;margin-bottom:36px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;margin-bottom:18px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;font-weight:600;background:rgba(255,255,255,.35)}
+fieldset i{width:18px;height:18px;border-radius:50%;border:1px solid var(--ink)}
+fieldset input:checked+span{background:var(--ink);color:#fff}fieldset input:checked+span i{border-color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.steps span{padding:0 15px}
+.stage{position:relative;border:1px solid var(--rule);border-radius:12px;overflow:hidden;box-shadow:0 22px 50px -24px rgba(35,29,25,.5);aspect-ratio:1408/914;background:#eee}
+.stage img{position:absolute;inset:0;width:100%;height:100%}
+.res{margin-top:20px;font-size:18px;max-width:none}.say{display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center;margin-top:10px;min-height:64px}.say p{font-size:clamp(21px,2vw,27px);line-height:1.3;font-weight:600;letter-spacing:-.015em;max-width:44ch}
+button{font:600 18px/1 Schibsted,Arial,sans-serif;min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--umber);color:#fff;cursor:pointer}button:hover{background:var(--ink)}
+/* quotes */
+.dark{background:#33261f;color:#f4efeb}.dark .lead,.dark .q p{color:#d9cfc8}
+.q{display:grid;grid-template-columns:1.55fr 1fr;gap:16px clamp(32px,6vw,90px);align-items:end;padding:clamp(34px,4vw,54px) 0;border-top:1px solid #6b584c}.q:first-of-type{margin-top:clamp(40px,5vw,64px)}
+.q blockquote{margin:0;font-size:clamp(28px,3.5vw,48px);line-height:1.1;font-weight:600;letter-spacing:-.028em;text-wrap:balance}
+.n{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px clamp(20px,4vw,60px)}.n b{display:block;font-size:clamp(34px,4.4vw,60px);line-height:1.05;letter-spacing:-.035em;margin-bottom:6px}.fine{font-size:17px;margin-top:22px;color:#c9bbb1}
+/* slider */
+.white{background:#fff}.wipe{position:relative;margin-top:44px;border:1px solid #cfc9c5;border-radius:12px;overflow:hidden;--p:50%}
+.wipe img{width:100%}.wipe .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.wipe:after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:var(--umber);pointer-events:none}
+.wipe b{position:absolute;left:var(--p);top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--umber);z-index:1;pointer-events:none;display:grid;place-items:center}.wipe b svg{width:26px}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}.wipe:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.lab{display:flex;justify-content:space-between;margin-top:12px;font-weight:600;font-size:17px}
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,44px);margin-top:48px}.fx p{font-size:18px;line-height:1.45;margin-top:8px;color:var(--soft)}
+.end{display:grid;grid-template-columns:1.1fr 1fr;gap:28px clamp(32px,6vw,90px)}
+footer{border-top:1px solid var(--rule);padding:clamp(48px,6vw,80px) 0 32px}.go,.ft{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.go p{font-size:clamp(27px,2.8vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}.btn{background:var(--ink);color:#fff;padding:0 24px;border-radius:8px;text-decoration:none;min-height:50px}.btn:hover{background:var(--umber)}.ft{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule)}
+@media(max-width:820px){body{font-size:18px}.top,.dh,.q,.end{grid-template-columns:1fr}.fx{grid-template-columns:1fr 1fr}.q{gap:18px}}@media(max-width:620px){.n{grid-template-columns:1fr;gap:18px}}
+@media(max-width:560px){.w{width:calc(100% - 36px)}header nav{width:100%;justify-content:space-between;font-size:16px;gap:0}fieldset{width:100%;gap:6px}fieldset label{flex:1 1 auto}fieldset span{justify-content:center;padding:0 8px;font-size:16px;gap:7px}.steps span{padding:0 5px}.stage{border-radius:8px;margin:0 -10px}.say{grid-template-columns:1fr;align-items:start;min-height:180px}.wipe{margin-left:-10px;margin-right:-10px}.wipe b{width:44px;height:44px;margin:-22px}}
+@media(max-width:400px){.fx{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="w"><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Jennifer Robertson</a>
+<nav aria-label="Case study"><a href="#test">The test</a><a href="#said">What people said</a><a href="#fix">The fix</a></nav></header>
+<main>
+<section class="hero w"><div class="top"><h1>I set out to test color. The checkout wasn’t ready.</h1>
+<div><p class="brand" role="img" aria-label="Umber Theory">UMBER<span>THEORY</span></p>
+<p class="lead">Designers say blue builds trust and red creates urgency. I built three versions of one checkout to find out. Eleven people later, the honest answer was to fix the checkout first.</p>
+<dl><dt>Role</dt><dd>Researcher and designer</dd><dt>Setting</dt><dd>Human Systems Engineering capstone, Arizona State University, summer 2026</dd><dt>Method</dt><dd>Usability tests in Maze with 11 people, each seeing one color, plus my own heuristic review</dd><dt>Result</dt><dd>Four usability problems found and redesigned before running the color comparison</dd></dl></div></div></section>
+
+<section class="demo" id="test"><div class="w">
+<div class="dh"><h2>Change the color. Do you trust it more?</h2><p>These are the screens I tested, for a made-up home goods store. Only the color changes. My bet was on blue: more confidence, less hesitation.</p></div>
+<div class="bar"><fieldset id="color"><legend>Checkout color</legend>
+<label><input type="radio" name="c" value="n" checked><span><i style="background:#f3f3f3"></i>Neutral</span></label>
+<label><input type="radio" name="c" value="b"><span><i style="background:#abb7cb"></i>Trust</span></label>
+<label><input type="radio" name="c" value="r"><span><i style="background:#cbabac"></i>Urgency</span></label></fieldset>
+<fieldset id="step" class="steps"><legend>Checkout step</legend>
+<label><input type="radio" name="s" value="1" checked><span>Cart</span></label><label><input type="radio" name="s" value="2"><span>Shipping</span></label><label><input type="radio" name="s" value="3"><span>Payment</span></label><label><input type="radio" name="s" value="4"><span>Review</span></label></fieldset></div>
+<div class="stage"><img id="shot" src="a/n1.webp" width="1408" height="914" alt="Umber Theory cart screen in neutral"></div>
+<p class="res" id="res" aria-live="polite"></p>
+<div class="say"><p id="note" aria-live="polite"></p><button id="next" type="button">Next screen</button></div>
+</div></section>
+
+<section class="dark" id="said"><div class="w">
+<h2>The scores looked great. The comments said more.</h2>
+<ul class="n"><li><b>11 of 11</b>finished checkout</li><li><b>4.4 of 5</b>average for “clear and easy to follow”</li><li><b>1 in 3</b>clicks or more missed, in every version</li></ul>
+<p class="fine">Ten people rated clarity. Six had finished when I wrote the capstone, and five more came in after. Some missed clicks were my prototype’s fault, since only the main path was clickable.</p>
+<div class="q"><blockquote>“The interface was too dark and dull (blue), so the readability was a little hard…”</blockquote><p>So much for my bet. Blue was also the slowest version, at 44 seconds against 31 for the others. With three people that’s a hint, not a result.</p></div>
+<div class="q"><blockquote>“…the fact that most of the pages were of a similar color meant that I ‘felt’ lost a bit.”</blockquote><p>This person liked the colors and still lost their place. Tinting every page the same made the steps blur together.</p></div>
+<div class="q"><blockquote>“The only thing that caught my eye was the prices on the right side.”</blockquote><p>They wanted a bolder total, one price format, and a line that reached the edge. My own review had flagged the total and the price format too.</p></div>
+<div class="q"><blockquote>“…it gave me less time to rethink my actions lol”</blockquote><p>Quick, uninterrupted steps made this person more likely to buy. That was about pace, not color.</p></div>
+</div></section>
+
+<section class="white" id="fix"><div class="w">
+<h2>So I fixed what color couldn’t.</h2>
+<div class="wipe" id="wipe"><img src="a/n2.webp" width="1408" height="914" loading="lazy" alt="Original shipping screen with a dense form, faint progress steps and a light total"><img class="after" src="a/fix.webp" width="1408" height="914" loading="lazy" alt="Redesigned shipping screen with a checked-off step, grouped form sections, a bold total and links back to the cart and store"><b aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.5"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg></b><input type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned shipping screens"></div>
+<div class="lab"><span>Tested</span><span>Redesigned</span></div>
+<div class="fx"><div><h3>Steps you can read</h3><p>Finished steps get a check. The current one is filled in.</p></div><div><h3>A total that stands out</h3><p>Bold, with a full-width line above it and every price in the same format.</p></div><div><h3>A way out</h3><p>Continue Shopping and Return to Cart sit right above the order.</p></div><div><h3>A form in sections</h3><p>Contact, address and delivery, each under its own heading.</p></div></div>
+</div></section>
+
+<section><div class="w end"><h2>Why I didn’t pick a winning color</h2><div>
+<p>If the checkout itself loses people, a color comparison measures the confusion, not the color. And each person saw just one version, so that’s three or four people per color. That’s enough to show what’s broken, not to rank three colors.</p>
+<p>Next, I’d retest the redesign, then compare colors with a larger group. I’d also put color only where it has a job, like the current step or the total, instead of tinting the whole page.</p></div></div></section>
+</main>
+<footer class="w"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/heiwa" target="_top">Next: Heiwa</a></nav></div>
+<div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#top">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></footer>
+<script>
+const $=i=>document.getElementById(i),T={n:['#f3f3f3','neutral','4 people. 31 seconds on average. 37% of clicks missed.'],b:['#abb7cb','trust blue','3 people. 44 seconds on average. 47% of clicks missed.'],r:['#cbabac','urgency red','4 people. 31 seconds on average. 74% of clicks missed.']},
+N=['','Look for the total. It’s the number that matters most, and it isn’t bold.','Changed your mind? There’s no clear way back to the cart.','Finished steps look just like the ones you haven’t reached.','You’re on Review. The progress bar still says Payment.'],
+S=['','Cart','Shipping','Payment','Review'],val=n=>document.querySelector(`[name=${n}]:checked`).value;
+function draw(){const c=val('c'),s=+val('s');$('shot').src=`a/${c}${s}.webp`;$('shot').alt=`Umber Theory ${S[s].toLowerCase()} screen in ${T[c][1]}`;document.documentElement.style.setProperty('--tint',T[c][0]);
+$('res').textContent=T[c][2];$('note').textContent=N[s]+(c=='n'?'':' Same problem in '+(c=='b'?'blue.':'red.'));$('next').textContent=s<4?'Next screen':'Start over'}
+$('color').onchange=$('step').onchange=draw;
+$('next').onclick=()=>{const s=+val('s');document.querySelector(`[name=s][value="${s%4+1}"]`).checked=true;draw()};
+draw();addEventListener('load',()=>{for(const c of'nbr')for(let s=1;s<5;s++)new Image().src=`a/${c}${s}.webp`});
+$('wipe').querySelector('input').oninput=e=>$('wipe').style.setProperty('--p',e.target.value+'%');
+if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>a.removeAttribute('target'));
+</script>
+</body></html>
