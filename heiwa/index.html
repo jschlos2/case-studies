@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heiwa | Jennifer Robertson</title>
+<meta name="description" content="Heiwa case study by Jennifer Robertson: designing an AI family organizer that turns a school flyer into an event parents can check.">
+<style>
+@font-face{font-family:Cormorant;src:url(a/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(a/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(a/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Source;src:url(a/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Source;src:url(a/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#f3efe3;--canvas:#faf8f1;--rule:#d3cbb9;--ink:#212e40;--slate:#4f6074;--sky:#9bacbf;--sage:#b9c79e;--peach:#da9b84;--h:Cormorant,Georgia,serif;--b:Source,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.55 var(--b);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.w{width:min(1180px,100% - 48px);margin:auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding:26px 0}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}header a:hover{text-decoration:underline}
+header nav{display:flex;flex-wrap:wrap;gap:0 26px}
+h1,h2,h3{font-family:var(--h);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em;font-variant-numeric:lining-nums}
+h1{font-size:clamp(50px,7.2vw,100px);line-height:.94;max-width:14ch}
+h2{font-size:clamp(40px,5vw,66px);line-height:1;max-width:17ch}
+h3{font-size:clamp(31px,3.1vw,42px);line-height:1.06}
+p{margin:0;max-width:60ch}p+p{margin-top:16px}
+section{padding:clamp(72px,9vw,128px) 0;scroll-margin-top:10px}
+.lead{font-size:clamp(20px,1.7vw,23px);line-height:1.5;color:#36465a}h2+.lead,h2+p{margin-top:24px}
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:32px clamp(32px,6vw,90px);align-items:end}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:26px 0 0;font-size:17px;line-height:1.4}dt{font-weight:600}dd{margin:0}
+.turn{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+.fly{position:relative;transform:rotate(-2.2deg);filter:drop-shadow(0 18px 22px rgba(60,50,30,.26)) drop-shadow(0 2px 2px rgba(60,50,30,.2))}
+.fly i{position:absolute;mix-blend-mode:multiply;border-radius:3px 8px 4px 7px;transform-origin:0 50%;transform:rotate(-.35deg) skewX(-8deg)}
+.c1{background:#f0b39c}.c2{background:#c3d59c}.c3{background:#a9c4e0}
+.scr{border-radius:26px;overflow:hidden;border:1px solid var(--rule);background:#f6efe3}
+.got{padding:clamp(22px,2.4vw,32px);--gx:clamp(16px,1.7vw,22px)}
+.gh{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:22px}.gh strong{grid-column:1/-1;font:600 clamp(30px,3vw,42px)/1.05 var(--h);letter-spacing:-.01em}.gh .ed{justify-self:start;background:var(--ink);color:#fff;border-radius:10px;padding:7px 18px;font-size:17px}
+.gc{background:#fbfaf6;border:1px solid #e2e2e2;border-radius:12px;overflow:hidden}.gc>div{position:relative;display:grid;grid-template-columns:22px 1fr 32px;column-gap:14px;align-items:center;padding:20px var(--gx)}.gc>div+div{border-top:1px solid #e2e2e2}
+.gc p{grid-column:2;grid-row:1;font-size:clamp(19px,1.6vw,22px);line-height:1.35}.gc div:not(:has(.wa))>p{grid-column:2/-1}.gc small{display:block;font-size:17px;line-height:1.4;margin-top:4px;color:#42526a}.gc svg{width:22px;grid-column:1;grid-row:1}.gc .wa{width:32px;grid-column:3}
+.gc b{position:absolute;left:0;top:0;bottom:0;width:8px}
+.cap{font-size:17px;line-height:1.45;margin-top:20px;color:#42526a}
+.js .fly i{scale:0 1}.js .got b{scale:1 0;transform-origin:0 0}
+.js .go i,.js .go b{scale:1 1;transition:scale .55s cubic-bezier(.3,.7,.2,1)}
+.js .go .c2{transition-delay:.65s}.js .go .c3{transition-delay:1.3s}.js .go b.c1{transition-delay:.35s}.js .go b.c2{transition-delay:1s}.js .go b.c3{transition-delay:1.65s}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,34px);margin-top:clamp(48px,6vw,84px)}.tri img{border-radius:14px}
+/* research */
+.dark{background:var(--ink);color:var(--paper)}.dark .lead{color:#d5dbe2}
+.said{margin:clamp(44px,5vw,72px) 0 0;padding:0;list-style:none;border-top:1px solid #46566b}
+.said li{display:grid;grid-template-columns:minmax(300px,1fr) 1.25fr;gap:14px clamp(24px,5vw,72px);align-items:center;padding:26px 0;border-bottom:1px solid #46566b}
+.dots{display:flex;gap:clamp(4px,.65vw,9px)}.dots i{flex:1;max-width:25px;aspect-ratio:1;border-radius:50%;background:var(--dc);border:1.5px solid var(--dc)}.dots i.o{background:none;border-color:#65758a}
+.said p{font-size:clamp(20px,1.8vw,24px);line-height:1.35}.said strong{font:600 1.5em/1 var(--h);font-variant-numeric:lining-nums;margin-right:.12em}
+.note{font-size:17px;color:#bcc6d1;margin-top:26px}
+blockquote{margin:clamp(56px,7vw,96px) 0 0;font:500 italic clamp(44px,7vw,92px)/1 var(--h);letter-spacing:-.02em}blockquote footer{font:400 17px/1.4 var(--b);letter-spacing:0;margin-top:20px;color:#bcc6d1}
+.jr{margin-top:clamp(64px,8vw,112px)}.jt{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,7vw,110px)}.jt h3{grid-row:span 2}.jt p+p{margin:0}
+.line{position:relative;margin-top:44px}.line svg{position:absolute;left:0;top:0;width:100%;height:190px;overflow:visible}.line polyline{fill:none;stroke:#8492a3;stroke-width:2;vector-effect:non-scaling-stroke}.line .vt{display:none}
+.line ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}.line li{text-align:center;padding:0 8px}.pt{display:block;position:relative;height:190px;margin-bottom:22px}
+.pt i{position:absolute;left:50%;top:var(--y);width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--dc);box-shadow:0 0 0 6px var(--ink)}
+.line b{display:block;font:600 25px/1.1 var(--h)}.line em{display:block;font-style:normal;font-size:16px;line-height:1.35;color:var(--dc);margin-top:5px}.line li p{font-size:17px;line-height:1.35;margin-top:9px;color:#d5dbe2}
+/* decisions */
+.d{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,92px);padding-top:clamp(56px,7vw,100px)}
+.d+.d{margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--rule)}
+.d .t{position:sticky;top:32px;align-self:start}.d h3+p{margin-top:18px}
+.ba{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start}
+figure{margin:0}figcaption{font-size:16px;line-height:1.4;font-weight:600;margin-bottom:12px}.was img{border:1px solid #cfcac0;border-radius:4px}
+.zoom{border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--rule);border-bottom:0}
+.tip{position:relative;background:#fff;border:2px solid #e0a800;border-radius:14px;padding:15px 20px;font-size:20px;line-height:1.35;margin:14px 0 0;max-width:none}
+.tip:before{content:"";position:absolute;right:9.8%;top:-10px;width:15px;height:15px;background:#fff;border:2px solid #e0a800;border-width:2px 0 0 2px;transform:rotate(45deg)}
+.stack>*+*{margin-top:22px}
+.light{background:var(--canvas)}
+.week{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:40px clamp(32px,7vw,110px);align-items:start}.week .ba{margin-top:44px}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,7vw,110px);align-items:end}
+.sys ul{list-style:none;margin:0;padding:0;font:500 clamp(29px,3vw,41px)/1.22 var(--h)}
+.pal{display:flex;height:clamp(96px,12vw,170px);margin-top:clamp(40px,5vw,64px)}.pal i{flex:1}.pal i:nth-child(n+7){flex:1.7}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,7vw,110px);align-items:center;margin-top:clamp(72px,9vw,128px)}.logo .mk{width:min(100%,411px);justify-self:center}.logo h3+p{margin-top:18px}.logo .wm{width:min(60%,250px);margin-top:44px}
+.ks{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,7vw,110px);align-items:center;margin-top:clamp(72px,9vw,128px);padding-top:clamp(44px,5vw,64px);border-top:1px solid var(--rule)}.ks h3+p{margin-top:18px}.kr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,34px)}.kr img{width:100%}.kr figcaption{margin:6px 0 0;text-align:center}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,7vw,110px);margin-top:44px}.end h3{margin-bottom:14px}
+footer.w{padding:clamp(56px,7vw,96px) 0 32px}footer a{display:inline-flex;align-items:center;min-height:48px;font-weight:600}.go2,.ft{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.go2 p{font:600 clamp(31px,3.1vw,42px)/1.06 var(--h);letter-spacing:-.015em}footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}.btn{background:var(--ink);color:var(--paper);padding:0 26px;border-radius:12px;text-decoration:none}.btn:hover{background:var(--slate)}.ft{margin-top:clamp(48px,6vw,80px);padding-top:18px;border-top:1px solid var(--rule)}.hw{width:148px;margin-bottom:22px}
+@media(max-width:820px){body{font-size:18px}.top,.turn,.d,.week,.sys,.end,.logo{grid-template-columns:1fr}.ks{grid-template-columns:1fr}.logo .mk{width:min(72%,340px)}.d .t{position:static}.said li{grid-template-columns:1fr;padding:22px 0}.dots i{max-width:none}.turn{gap:44px}.fly{margin:0 6px}header nav{gap:0 20px}.week .dash{max-width:340px}.tri{grid-template-columns:1fr;gap:30px}.jt{grid-template-columns:1fr}.line .hz{display:none}.line .vt{display:block;width:92px;height:100%}.line ol{grid-template-columns:1fr;grid-auto-rows:1fr}.line li{display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:center;text-align:left;padding:12px 0}.pt{height:100%;margin:0}.pt i{left:var(--x);top:50%}}
+@media(max-width:820px){.hw{margin-top:16px}}
+@media(max-width:480px){header nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(14.5px,4.1vw,16px)}.w{width:calc(100% - 36px)}.ba{gap:12px}figcaption{font-size:15px}.tip{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fly i,.js .got b{scale:1 1;transition:none}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body id="top">
+<header class="w"><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Jennifer Robertson</a>
+<nav aria-label="Case study"><a href="#research">Research</a><a href="#intake">Magic Intake</a><a href="#trust">Trust</a><a href="#team">Team</a><a href="#outcome">Outcome</a></nav></header>
+<main>
+<section class="hero w">
+  <div class="top">
+    <h1>A school flyer shouldn’t be homework for parents.</h1>
+    <div><img class="hw" src="a/wordmark.webp" width="909" height="213" alt="Heiwa"><p class="lead">An AI family organizer. Parents hand it whatever came home in the backpack, and it gives them back an event they can check before it touches the calendar.</p>
+    <dl><dt>Role</dt><dd>Founding lead product designer. I led a 4-person design team, set the UX direction and design system, and drew the wireframes.</dd><dt>Time</dt><dd>11 weeks, April to June 2026</dd><dt>Result</dt><dd>13 of 14 parents we interviewed rated the main feature highly valuable. A 13-person team across 6 time zones built the MVP. It never reached beta.</dd></dl></div>
+  </div>
+  <div class="turn" id="turn">
+    <div><div class="fly"><img src="a/flyer.webp" width="900" height="1165" alt="Crumpled soccer academy flyer. A damp spot blurs the time next to Wednesday, June 17."><i class="c1" style="left:6.2%;top:40%;width:62.4%;height:4.1%"></i><i class="c2" style="left:6.2%;top:53.1%;width:56.6%;height:4.1%"></i><i class="c3" style="left:6.2%;top:62.6%;width:65.8%;height:4.2%"></i></div></div>
+    <figure><div class="got scr" role="img" aria-label="Heiwa’s Review Event Details screen with the name, date, place and packing list filled in. A yellow warning sits beside the date and time."><div class="gh"><strong>Review Event Details</strong><span class="ed">Edit</span><span>Event 1/3</span></div>
+    <div class="gc"><div><svg viewBox="0 0 24 24"><path d="M4 13l5 6L20 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><p>SF Soccer Academy</p></div>
+    <div><b class="c1"></b><p>June 17th, 2026<br>9:00am–1:00pm</p><svg class="wa" viewBox="0 0 24 24"><path d="M12 2.5 23 21.5H1z" fill="#f7cb45" stroke="#f7cb45" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v6M12 17.2v1.6" stroke="#fff" stroke-width="2"/></svg></div>
+    <div><b class="c2"></b><p>SF Soccer Academy<small>123 Soccer Ln., San Francisco</small></p></div>
+    <div><b class="c3"></b><p>Don’t forget to bring:<small>Soccer ball, cleats, permission slip</small></p></div></div></div>
+    <p class="cap">Heiwa pulls out the date, the place and what to bring. The time was hard to read, so it flags that line instead of guessing quietly.</p></figure>
+  </div>
+</section>
+
+<section class="dark" id="research"><div class="w">
+  <h2>We asked 14 parents how they keep up.</h2>
+  <p class="lead">Before the build, we ran voice-of-customer interviews. Parents walked us through their week, then reacted to the concept. Most were doing it alone, and doing it twice: once on paper, then again in a calendar.</p>
+  <ul class="said">
+    <li><span class="dots" style="--dc:#da9b84" data-n="11" aria-hidden="true"></span><p><strong>11</strong> of 14 carry the family’s logistics alone</p></li>
+    <li><span class="dots" style="--dc:#da9b84" data-n="12" aria-hidden="true"></span><p><strong>12</strong> of 14 retype every new flyer into a calendar</p></li>
+    <li><span class="dots" style="--dc:#b9c79e" data-n="13" aria-hidden="true"></span><p><strong>13</strong> of 14 rated Magic Intake highly valuable</p></li>
+    <li><span class="dots" style="--dc:#b9c79e" data-n="8" aria-hidden="true"></span><p><strong>8</strong> of 14 called it the top reason they’d sign up</p></li>
+  </ul>
+  <p class="note">This measured interest in a concept, not use of a finished product.</p>
+  <div class="jr"><div class="jt"><h3>The week has two low points.</h3><p>I mapped the week for Kate, a persona built from the research. She starts overwhelmed, because everything lives somewhere different. Getting it organized helps. Then two events collide and her mood drops again.</p><p>Magic Intake goes after the first dip. Catching conflicts early goes after the second.</p></div>
+  <div class="line"><svg class="hz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="8.33,87.50 25.00,62.50 41.67,12.50 58.33,37.50 75.00,62.50 91.67,12.50"/></svg><svg class="vt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="12.50,8.33 37.50,25.00 87.50,41.67 62.50,58.33 37.50,75.00 87.50,91.67"/></svg><ol><li style="--y:87.5%;--x:12.5%;--dc:#da9b84"><span class="pt"><i></i></span><div><b>Chaos</b><em>Overwhelmed</em><p>“I know I saw this somewhere…”</p></div></li><li style="--y:62.5%;--x:37.5%;--dc:#e3b08f"><span class="pt"><i></i></span><div><b>First input</b><em>Impatient</em><p>“I don’t have time to enter this right now.”</p></div></li><li style="--y:12.5%;--x:87.5%;--dc:#b9c79e"><span class="pt"><i></i></span><div><b>Organized</b><em>Relieved</em><p>“Finally, this is clear.”</p></div></li><li style="--y:37.5%;--x:62.5%;--dc:#e6d48f"><span class="pt"><i></i></span><div><b>Full picture</b><em>Cautiously in control</em><p>“Okay… now I can actually see everything.”</p></div></li><li style="--y:62.5%;--x:37.5%;--dc:#e3b08f"><span class="pt"><i></i></span><div><b>Conflict</b><em>Stressed</em><p>“Now I have to figure out what to drop.”</p></div></li><li style="--y:12.5%;--x:87.5%;--dc:#b9c79e"><span class="pt"><i></i></span><div><b>In sync</b><em>Calm</em><p>“We’re finally on the same page.”</p></div></li></ol></div>
+  <p class="note">From my journey map. The thoughts are Kate’s, written from what parents told us.</p></div>
+  <blockquote>“Planning is a part-time job.”<footer>Parent, voice-of-customer interview, April 2026</footer></blockquote>
+</div></section>
+
+<section id="intake" class="light"><div class="w">
+  <h2>Magic Intake had to earn a parent’s trust.</h2>
+  <p class="lead">Reading a flyer is the easy part to demo. The design work was in what happens around it: getting things in, catching mistakes, and not forcing a decision at the wrong moment.</p>
+
+  <div class="d"><div class="t"><h3>One box for everything was one box too vague</h3>
+    <p>My first wireframe had a single target: “Paste link or drop file.” In review, a teammate pointed out that pasting and uploading share a goal but not an interaction.</p>
+    <p>So I split them. A photo or PDF gets an upload button. A link gets a field. We added a third way in for forwarded emails and texts. Typing it yourself is still there, just quieter.</p></div>
+    <div class="ba"><figure class="was"><figcaption>My wireframe</figcaption><img src="a/w-intake.webp" width="804" height="1240" loading="lazy" alt="Gray wireframe with one dashed box labeled Paste link or drop file"></figure>
+    <figure><figcaption>Final design</figcaption><img class="scr" src="a/intake.webp" width="804" height="1468" loading="lazy" alt="Final Add a New Event sheet with separate areas to upload a file, paste a link, paste text or enter details manually"></figure></div></div>
+
+  <div class="d"><div class="t"><h3>The AI has to say when it isn’t sure</h3>
+    <p>My wireframe put a check mark at the top of every result. That’s fine until the AI misreads a pickup time and a kid is left standing on a curb.</p>
+    <p>We added a warning beside any field Heiwa wasn’t confident about, with a plain sentence behind it. The parent gets one line to check instead of the whole event.</p></div>
+    <div class="ba"><figure class="was"><figcaption>My wireframe</figcaption><img src="a/w-review.webp" width="804" height="1490" loading="lazy" alt="Gray wireframe of the review screen. Every detail looks equally certain."></figure>
+    <figure><figcaption>With the warning</figcaption><div class="zoom"><img src="a/warn.webp" width="804" height="249" loading="lazy" alt="Close-up of the event date with a yellow warning triangle beside it"></div><p class="tip">“We weren’t sure about this. Give it a quick check.”</p></figure></div></div>
+
+  <div class="d"><div class="t"><h3>“Not now” is a real answer</h3>
+    <p>The first version offered two choices: schedule it or cancel. But a camp flyer often shows up weeks before anyone has decided on camp, and canceling meant losing it.</p>
+    <p>We added Save for Later and gave those items their own tab. Cancel shrank from a button to plain text, after a reviewer worried parents would hit it by accident.</p></div>
+    <div class="ba"><figure><figcaption>Three ways to finish</figcaption><img class="scr" src="a/choose.webp" width="804" height="652" loading="lazy" alt="Who’s going checklist above an Add to Calendar button, a Save for Later button and a small Cancel link"></figure>
+    <figure><figcaption>Where “later” lives</figcaption><img class="scr" src="a/saved.webp" width="804" height="1500" loading="lazy" alt="Saved for Later tab holding a swim camp PDF, a theater email and a museum screenshot"></figure></div></div>
+</div></section>
+
+<section id="week"><div class="w">
+  <div class="week"><div><h2>Then show the week, not just the events.</h2>
+  <p class="lead">The heat map puts every kid on one screen. In interviews it earned more perfect scores than any other feature: 8 of 14 parents gave it 5 out of 5.</p>
+  <p>My wireframe asked parents to decode shades of gray with a key on the side. Color helped, but stoplight red made an ordinary week look like an emergency.</p>
+  <p>In final polish I softened the dots into quiet bars. Each child still gets a colored row, and the key sits behind an info button.</p></div>
+  <figure class="dash"><figcaption>The dashboard says it in words</figcaption><img class="scr" src="a/dash.webp" width="800" height="1590" loading="lazy" alt="Heiwa dashboard: this week feels moderately busy, followed by plain-language insights and what’s next"></figure></div>
+  <div class="tri"><figure class="was"><figcaption>My wireframe</figcaption><img src="a/w-grid.webp" width="804" height="533" loading="lazy" alt="Gray heat map grid with dots for low, medium and high complexity and a key beside it"></figure>
+  <figure><figcaption>First high-fidelity version</figcaption><img src="a/grid-color.webp" width="804" height="533" loading="lazy" alt="Heat map with bright red, yellow and green dots in a colored row for each child"></figure>
+  <figure><figcaption>After my final polish</figcaption><img src="a/grid-final.webp" width="804" height="533" loading="lazy" alt="Heat map with muted bars in place of the dots. Friday is the fullest day, with bars for all three children."></figure></div>
+  <div class="d"><div class="t"><h3>Catch the clash the night before</h3>
+    <p>Parents told us they find conflicts too late, then scramble. So I wireframed a nightly summary of tomorrow.</p>
+    <p>In high fidelity the whole day fits without scrolling, the clash is marked in red on the timeline, and conflicts moved above the packing list. The message is the plain one a parent needs: “You’re needed in two places.”</p></div>
+    <div class="ba"><figure class="was"><figcaption>My wireframe</figcaption><img src="a/w-remind.webp" width="804" height="1040" loading="lazy" alt="Gray wireframe of nightly reminders with a small scrolling timeline and conflicts below the packing list"></figure>
+    <figure><figcaption>High-fidelity version</figcaption><img class="scr" src="a/remind.webp" width="804" height="904" loading="lazy" alt="Nightly reminders with the full day’s timeline, a red marker on the 2:30 clash between piano and soccer, and the conflict explained below"></figure></div></div>
+</div></section>
+
+<section id="trust" class="light"><div class="w">
+  <h2>We ask for trust before we ask for a child’s name.</h2>
+  <p class="lead">Heiwa holds kids’ names, birthdays and schedules. So the privacy screen comes first in setup, and what a parent types stays on their device until they choose a plan and consent is verified.</p>
+  <div class="d"><div class="t"><h3>Every promise, minus the wall of text</h3>
+    <p>The first version put everything on one screen. All of it mattered. It was also a lot to read before you’d even seen the app.</p>
+    <p>After our product lead suggested letting parents choose what to open, I turned it into five plain headings. “We will never” is one tap away. So is “You are always in control.”</p></div>
+    <div class="ba"><figure class="was"><figcaption>Before</figcaption><img src="a/w-promise.webp" width="804" height="1708" loading="lazy" alt="Early privacy screen with five blocks of bulleted text"></figure>
+    <figure><figcaption>After</figcaption><img class="scr" src="a/promise.webp" width="804" height="1708" loading="lazy" alt="Final privacy screen with five short headings that open when tapped"></figure></div></div>
+</div></section>
+
+<section><div class="w"><div class="sys"><div><h2>Calm was the brief.</h2><p class="lead">Five principles run through the design system. The palette follows them: warm paper, ink instead of black, and color saved for the kids and the things that need attention.</p></div>
+  <ul><li>Calm over urgency</li><li>Clarity over density</li><li>Guidance over control</li><li>Warm, not childish</li><li>Structured, but human</li></ul></div>
+  <div class="pal" aria-hidden="true"><i style="background:#faf8f1"></i><i style="background:#ddd7cb"></i><i style="background:#9bacbf"></i><i style="background:#b9c79e"></i><i style="background:#da9b84"></i><i style="background:#4f6074"></i><i style="background:#212e40"></i></div>
+  <div class="logo"><img class="mk" src="a/logo.webp" width="411" height="430" loading="lazy" alt="Heiwa logo: a tall serif H with seven dots of different sizes and colors around it">
+  <div><h3>The logo is a week, mid-juggle</h3><p>Each of the seven dots is a day from the nursery rhyme “Monday’s Child.” Together they’re the seven overlapping days a parent has to keep in the air.</p>
+  <p>The serif letter comes from another childhood shelf: Blanche Fisher Wright’s <cite>The Real Mother Goose</cite>.</p>
+  <img class="wm" src="a/wordmark.webp" width="909" height="213" loading="lazy" alt="Heiwa wordmark in widely spaced serif letters"></div></div>
+  <div class="ks"><div><h3>It started as a K</h3><p>Heiwa was called KinHub first. The seven dots began as one size on a ring. Then the ring went, and the dots came in different sizes. When the name changed, the letter changed and the dots stayed.</p></div>
+  <div class="kr"><figure><img src="a/k1.webp" width="624" height="624" loading="lazy" alt="Early mark: a serif K with seven same-size dots on a thin ring"><figcaption>Dots sit on a ring</figcaption></figure><figure><img src="a/k4.webp" width="624" height="624" loading="lazy" alt="Early mark: the K with seven dots of different sizes spread loosely around it"><figcaption>The dots change size</figcaption></figure></div></div>
+</div></section>
+
+<section id="team" class="light"><div class="w">
+  <h2>Back the team, then make the call.</h2>
+  <p class="lead">I drew the wireframes, then divided the screens among the other designers to take into high fidelity. They came back to me for final polish.</p>
+  <div class="end"><div><h3>When there was room, I gave it</h3><p>During crunch, one set of screens fell behind, and our product lead was ready to hand it to me. I gave the designer another 24 hours instead, sent over the brand document, and asked for an update at the end of the day. By that evening two screens were done and a third was underway. The full set came in, and I brought it up to brand standards in final polish.</p></div>
+  <div><h3>When there wasn’t, I moved the work</h3><p>When another set couldn’t make the date, I reassigned it so delivery stayed on track.</p></div></div>
+</div></section>
+
+<section id="outcome" class="dark"><div class="w">
+  <h2>We built it in 11&nbsp;weeks. It never reached beta.</h2>
+  <div class="end"><div><h3>What we finished</h3><p>Three weeks of discovery and design, then eight of building, took us from interviews to an engineered MVP with Magic Intake, calendars and parental consent. Ask Heiwa, the chat assistant, was designed too, then moved past the MVP.</p><p>The beta came down to timing. Our lead PM started a full-time job and no longer had the capacity to take it forward.</p></div>
+  <div><h3>What I still want to know</h3><p>Do parents notice the warning when they’re rushing? Does Save for Later help, or does it become another pile? Interviews can’t answer that. A beta with real families could, and that’s where I’d start.</p></div></div>
+</div></section>
+</main>
+<footer class="w"><div class="go2"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/lilpreneur" target="_top">Next: LilPreneur</a></nav></div>
+<div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#top">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></footer>
+<script>
+document.querySelectorAll('.dots').forEach(d=>{for(let i=0;i<14;i++){const e=document.createElement('i');if(i>=+d.dataset.n)e.className='o';d.append(e)}});
+if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>a.removeAttribute('target'));
+const t=document.getElementById('turn');
+if('IntersectionObserver'in window)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){t.classList.add('go');o.disconnect()}},{rootMargin:'0px 0px -35% 0px'}).observe(t);else t.classList.add('go');
+</script>
+</body></html>
