@@ -54,9 +54,9 @@ dt{font:400 17px/1.5 var(--slab);color:var(--blue)}dd{margin:0}small{font-size:1
 
 /* Accordion play button: opens on play, closes on pause */
 .spread{position:relative}
-.squeeze{position:absolute;z-index:2;right:-22px;bottom:-34px;display:flex;flex-direction:row-reverse;align-items:center;gap:16px;pointer-events:none}
-.squeeze button{pointer-events:auto;width:148px;padding:0;border:0;background:none;cursor:pointer;rotate:-7deg;transition:scale .15s;filter:drop-shadow(-4px 5px 0 #0b3f63)}
-.squeeze button:hover{scale:1.06}.squeeze button:active{scale:.96}
+.squeeze{position:absolute;z-index:2;right:-22px;bottom:-34px;display:flex;flex-direction:row-reverse;align-items:center;gap:16px;cursor:pointer}
+.squeeze button{width:148px;padding:0;border:0;background:none;cursor:pointer;rotate:-7deg;transition:scale .15s;filter:drop-shadow(-4px 5px 0 #0b3f63)}
+.squeeze:hover button{scale:1.06}.squeeze:active button{scale:.96}
 .squeeze button:focus-visible{outline-color:var(--mustard)}
 .squeeze svg{display:block;width:100%;height:auto;overflow:visible;stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
 .bass>rect,.treble>rect:first-child{fill:#a8541f}.squeeze .cream{fill:var(--foam)}.fold{fill:none;stroke:var(--blue);stroke-width:2.5}.gold{fill:none;stroke:var(--mustard);stroke-width:4}
@@ -64,8 +64,7 @@ dt{font:400 17px/1.5 var(--slab);color:var(--blue)}dd{margin:0}small{font-size:1
 .bellows{transform-origin:62px 70px;transform:scaleX(.42)}.treble{transform:translateX(-44.1px)}
 .bellows,.treble{transition:transform .7s cubic-bezier(.35,0,.2,1)}
 .playing .bellows{transform:scaleX(1.08)}.playing .treble{transform:translateX(6.1px)}
-.bubble{position:relative;padding:8px 15px;border:3px solid var(--line);border-radius:13px;background:var(--foam);color:var(--line);font:400 16px/1.2 var(--slab);white-space:nowrap}
-.bubble::after{content:"";position:absolute;right:-9.5px;top:50%;width:14px;height:14px;margin-top:-7px;border:solid var(--line);border-width:3px 3px 0 0;background:var(--foam);rotate:45deg}
+.bubble{display:grid;place-items:center;width:226px;aspect-ratio:760/258;margin:0 -20px 16px 0;padding:0 32px 11px;background:url(assets/bubble.webp) center/100% 100% no-repeat;color:var(--blue);font:400 16px/1.1 var(--slab);white-space:nowrap}
 
 .rsvp{max-width:760px;margin:44px auto 0}
 .rsvp .arched{width:min(100%,520px);margin:0 auto 22px;outline-offset:8px}.rsvp .arched:focus{outline:0}

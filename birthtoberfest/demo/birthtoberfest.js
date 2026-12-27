@@ -52,7 +52,8 @@
   };
   audio.addEventListener('play', tune);
   audio.addEventListener('pause', tune);
-  key.addEventListener('click', () => {
+  /* The bubble and accordion are one target; the button inside keeps it keyboard and screen-reader friendly. */
+  squeeze.addEventListener('click', () => {
     if (audio.paused) audio.play().catch(() => { tune(); bubble.textContent = 'No sound in this browser'; });
     else audio.pause();
   });
