@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Tuna | Jennifer Robertson</title>
+<meta name="claude:search" content="Product design case study for Tiny Tuna, a sushi-ordering concept with a handheld virtual pet to feed while you wait. Readers press the pet's buttons to step through its six screens. Aquarium blues, salmon and kelp.">
+<meta name="description" content="Tiny Tuna: a sushi-ordering concept that gives you a virtual pet to feed while you wait for delivery.">
+<style>
+@font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:500;font-display:swap;src:url(a/f/m-plus-rounded-1c-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(a/f/m-plus-rounded-1c-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(a/f/m-plus-rounded-1c-latin-800-normal.woff2) format("woff2")}
+
+/* Her brand board: Aquarium Glass, Tuna Teal, Bubble Cream, Salmon, Midnight Kelp. The page sinks from surface to sea floor. */
+:root{color-scheme:light;--glass:#ddf4f7;--teal:#3688c1;--cream:#f7f4ed;--salmon:#ff7364;--kelp:#16324a;--deep:#1d4b68}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--glass);color:var(--kelp);font:500 17px/1.6 "M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}p{margin:0;max-width:62ch}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.08;text-wrap:balance}h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.02em}h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.015em}h3{font-size:21px;line-height:1.3}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+:focus-visible{outline:3px solid var(--salmon);outline-offset:4px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body id="top">
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px}header a{text-decoration:none;font-weight:700;padding:10px 0}header nav{display:flex;gap:24px}header a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(56px,7vw,96px)}
+.hero p.in{font-size:clamp(18px,1.6vw,21px);margin-top:22px}dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:28px 0 0}dt{font-weight:800}dd{margin:0}
+.pet{position:relative;max-width:520px;margin:auto}.pet img{width:100%;filter:drop-shadow(0 26px 30px #16324a40)}
+.pet button.k{position:absolute;width:11%;aspect-ratio:1;border:0;border-radius:50%;background:transparent;cursor:pointer;transform:translate(-50%,-50%)}.pet button.k:hover{box-shadow:0 0 0 4px #fff8}
+.say{text-align:center;margin:18px auto 0;min-height:3.2em;max-width:34ch}.say b{display:block;font-weight:800;font-size:20px}
+.go1{display:block;margin:12px auto 0;font:inherit;font-weight:800;color:var(--kelp);background:var(--cream);border:0;border-radius:99px;min-height:48px;padding:0 28px;box-shadow:0 4px 0 var(--teal);cursor:pointer}.go1:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal)}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="w"><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Jennifer Robertson</a><nav aria-label="Case study"><a href="#prompt">Prompt</a><a href="#order">Order</a><a href="#next">Next test</a></nav></header>
+<main><section class="w hero"><div><h1>Your sushi is 25 minutes away. Feed the fish.</h1>
+<p class="in">Tiny Tuna is a sushi-ordering concept. Once you check out, the order tracker turns into a handheld virtual pet, and it needs you.</p>
+<dl><dt>Role</dt><dd>Concept, brand, UX and UI, interaction</dd><dt>Type</dt><dd>Self-started concept from a one-line design prompt</dd><dt>Status</dt><dd>High-fidelity design, not built or tested</dd></dl></div>
+<div><div class="pet"><img id="pet" src="a/idle.webp" width="758" height="748" alt="Blue egg-shaped handheld pet. On its gray screen a pixel tuna, held by chopsticks, floats between seaweed.">
+<button class="k" style="left:28.9%;top:79.5%" aria-label="Pet button 1"></button><button class="k" style="left:43.4%;top:82.4%" aria-label="Pet button 2"></button><button class="k" style="left:59.4%;top:82.4%" aria-label="Pet button 3"></button><button class="k" style="left:74%;top:79.8%" aria-label="Pet button 4"></button></div>
+<p class="say" id="say" aria-live="polite"><b>Idle</b>It’s waiting too.</p><button class="go1" id="nx">Pick a snack</button></div></section>
+<style>
+.prompt{background:var(--salmon)}.prompt .w{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(48px,6vw,84px)}
+.prompt p{font-size:18px}.prompt q{display:block;font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.12;quotes:"“" "”"}
+@media(max-width:800px){.prompt .w{grid-template-columns:1fr}}
+</style>
+<section class="prompt" id="prompt"><div class="w"><q>Design an app icon for a sushi restaurant and try Early Modern styling.</q><p>That was the whole prompt, from Sharpen. I started with the icon, then got curious about the part of ordering nobody designs: the wait. You’ve paid, you’re hungry, and all you have is a progress bar.</p></div></section>
+<style>
+.order{background:linear-gradient(#a9d4e3,#62a1c0);padding-block:clamp(56px,7vw,104px)}.order .hd{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(28px,4vw,48px)}
+.step{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:center}.step+.step{margin-top:clamp(36px,5vw,72px)}.step img{border-radius:14px;box-shadow:0 24px 50px -20px #0d2436}.step div{display:grid;gap:10px}
+@media(max-width:800px){.step{grid-template-columns:1fr}}
+</style>
+<section class="order" id="order"><div class="w"><div class="hd"><h2>The silly part comes after the serious part.</h2><p>Hungry people don’t want to learn a new way to buy lunch. So the menu and checkout work the way you’d expect, and the fish stays small until the order is in.</p></div>
+<div class="step"><img src="a/menu.webp" width="1383" height="868" loading="lazy" alt="Tiny Tuna menu: eight sushi items in a grid, each with a photo, price and plus button, over an aquarium background"><div><h3>Pick your food</h3><p>Categories on the left, prices in plain sight, one button to add. The pet is just the logo here.</p></div></div>
+<div class="step"><img src="a/checkout.webp" width="1383" height="868" loading="lazy" alt="Checkout with delivery details, a checkbox to save my Tiny Tuna, delivery time and the order total on one page"><div><h3>Give people a reason to make an account</h3><p>Everything is on one page, with the total always showing. The account box doesn’t say “save time next time.” It says you get to keep your tuna.</p></div></div>
+<div class="step"><img src="a/confirmed.webp" width="1383" height="868" loading="lazy" alt="Order confirmed: the handheld pet fills the page and its screen reads, Your order is confirmed! Your tuna could use attention while you wait."><div><h3>Then the fish takes over</h3><p>The confirmation arrives on the pet’s own screen, along with the news that your tuna could use some attention.</p></div></div></div></section>
+<style>
+.end{background:var(--kelp);color:var(--glass);padding-block:clamp(56px,7vw,100px)}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}.two>div{display:grid;gap:16px;align-content:start}.two ul{margin:0;padding-left:1.1em;display:grid;gap:10px}.two li::marker{color:var(--salmon)}
+.sw{display:flex;height:72px;border-radius:14px;overflow:hidden;margin-top:6px}.sw i{flex:1}
+footer{background:var(--kelp);color:var(--glass);border-top:1px solid #ffffff2b}footer .go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px;padding-block:36px 24px}footer .go p{font-size:24px;font-weight:800}footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}footer a{padding:10px 0}.btn{background:var(--salmon);color:var(--kelp);font-weight:800;text-decoration:none;border-radius:99px;padding:12px 26px!important}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-bottom:28px;font-size:15px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<section class="end" id="next"><div class="w two"><div><h2>A toy you’d have begged for in 1997</h2><p>The case borrows from keychain virtual pets: a chunky shell, four buttons, a gray pixel screen. The rest of the brand lives in the tank with it, in glass blues, kelp and one loud salmon.</p><div class="sw" role="img" aria-label="Palette: pale blue, blue, cream, LCD green, salmon and dark navy"><i style="background:#ddf4f7"></i><i style="background:#3688c1"></i><i style="background:#f7f4ed"></i><i style="background:#b7c89a"></i><i style="background:#ff7364"></i><i style="background:#2d6f98"></i></div></div>
+<div><h2>What I’d test next</h2><p>This is a concept, so I don’t know yet whether it works. I’d want to learn:</p><ul><li>Does the wait feel shorter, or do people just want the driver’s location?</li><li>Is the delivery time still easy to find once the fish takes over?</li><li>Is it still fun on the fifth order?</li></ul></div></div></section></main>
+<footer><div class="w"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/unlikelymail" target="_top">Next: Unlikely Mail</a></nav></div>
+<div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#top">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></div></footer>
+<script>{
+const S=[['idle','Idle','It’s waiting too.','Pick a snack','A pixel tuna floats between seaweed.'],['food','Select food','Four snacks to choose from.','Feed it','The screen says Select food above four snacks.'],['eat','Eating','Down it goes.','See if it liked that','The tuna reaches for a snack.'],['happy','Happy','Hearts everywhere.','Collect the reward','Hearts float around the tuna.'],['reward','Reward','Something to come back for next order.','Let it rest','The screen says plus new reward.'],['sleep','Sleeping','Your food should be close.','Start again','The tuna sleeps, with three Zs above it.']];
+const $=i=>document.getElementById(i);let n=0;
+const show=()=>{const s=S[n];$('pet').src=`a/${s[0]}.webp`;$('pet').alt='Tiny Tuna handheld pet. '+s[4];$('say').innerHTML=`<b>${s[1]}</b>${s[2]}`;$('nx').textContent=s[3]};
+const go=()=>{n=(n+1)%S.length;show()};$('nx').onclick=go;document.querySelectorAll('.k').forEach(b=>b.onclick=go);
+addEventListener('load',()=>S.forEach(s=>new Image().src=`a/${s[0]}.webp`));
+if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>a.removeAttribute('target'));
+}</script></body></html>

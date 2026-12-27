@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace | Jennifer Robertson</title>
+<meta name="claude:search" content="Product design case study for Trace, a nightlife concept that plans a four-stop route from the kind of night you want. Readers pick a mood to see the shape of that night. Dark, with neon street photos and a paper receipt.">
+<meta name="description" content="Trace: a nightlife concept that asks what kind of night you want, then plans the route one stop at a time.">
+<style>
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(a/f/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(a/f/geist-mono-latin-wght-normal.woff2) format("woff2")}
+
+/* From her brand board: asphalt, diner cream, matchbook orange, taillight, rainlight blue; Geist and Geist Mono. */
+:root{color-scheme:dark;--bg:#111;--cream:#f5e9d8;--soft:#bdb4a7;--match:#e0713f;--rain:#40566b;--tail:#8a3b2b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}p{margin:0;max-width:60ch}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(42px,6.4vw,88px)}h2{font-size:clamp(32px,4.2vw,56px)}h3{font-size:23px;letter-spacing:-.02em;line-height:1.25}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}section{padding-block:clamp(56px,8vw,112px)}
+:focus-visible{outline:3px solid var(--match);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body id="top">
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px}header a{text-decoration:none;font-weight:500;padding:10px 0}header nav{display:flex;gap:24px}header a:hover{text-decoration:underline}
+.hero{padding-block:clamp(28px,5vw,72px) clamp(56px,7vw,96px)}.top{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}.top p{font-size:clamp(18px,1.6vw,21px)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0}dt{color:var(--match);font-weight:500}dd{margin:0}
+.shot{border-radius:12px;outline:1px solid #ffffff24}@media(max-width:820px){.top{grid-template-columns:1fr}}
+</style>
+<header class="w"><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Jennifer Robertson</a><nav aria-label="Case study"><a href="#mood">Mood</a><a href="#route">Route</a><a href="#receipt">Receipt</a></nav></header>
+<main><section class="hero w"><div class="top"><h1>Planning a night out shouldn’t feel like a spreadsheet.</h1><div><p>Trace doesn’t show you a list of bars. It asks what kind of night you want, plans four stops, and tells you about them one at a time.</p><dl><dt>Role</dt><dd>Concept, UX, visual system, interface</dd><dt>Status</dt><dd>Self-started concept, not built or tested</dd></dl></div></div>
+<img class="shot" src="a/route.webp" width="1386" height="866" alt="Trace route screen: stop 1 of 4, a receipt with the next stop hidden, and a glowing jukebox in a dark bar"></section>
+<style>
+#mood{background:var(--rain)}.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,52px)}
+fieldset{border:0;margin:0;padding:0;display:grid}legend{position:absolute;clip-path:inset(50%)}.pick label{cursor:pointer;border-top:1px solid #ffffff3d;padding:11px 0;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;min-height:48px}.pick label:last-child{border-bottom:1px solid #ffffff3d}.pick input{position:absolute;opacity:0}.pick b{font-weight:600;font-size:21px;letter-spacing:-.02em}.pick label:has(:checked){background:var(--cream);color:#1b2630;padding-inline:14px}.pick label:has(:focus-visible){outline:3px solid var(--match)}
+#wave{width:100%;overflow:visible}#wave path{fill:none;stroke:var(--cream);stroke-width:5;stroke-linecap:round;transition:d .5s ease}#wave text{font:15px "Geist Mono",monospace;fill:var(--cream)}#wave line{stroke:#ffffff30}
+.why{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(20px,5vw,72px)}@media(max-width:820px){.pick,.why{grid-template-columns:1fr}}
+</style>
+<section id="mood"><div class="w"><div class="why"><h2>Pick a mood, not a place</h2><p>“Where should we go?” takes a group chat an hour. “What kind of night is it?” is easier to answer. I borrowed the words from sheet music, because they already describe how energy moves over time.</p></div>
+<div class="pick"><fieldset id="moods"><legend>Kind of night</legend></fieldset><svg id="wave" viewBox="0 0 640 330" role="img" aria-label="Energy across the night"><g id="ax"></g><path id="ln" d=""/></svg></div></div></section>
+<style>.scr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}.scr figure{margin:0;display:grid;gap:18px;align-content:start}.scr figcaption{display:grid;gap:8px;color:var(--soft)}.scr h3{color:var(--cream)}#route h2{margin-bottom:clamp(28px,4vw,52px);max-width:16ch}@media(max-width:820px){.scr{grid-template-columns:1fr}}</style>
+<section id="route"><div class="w"><h2>One stop at a time</h2><div class="scr">
+<figure><img class="shot" src="a/mood.webp" width="1386" height="866" loading="lazy" alt="What kind of night are you looking for? Six moods, each over a street photo"><figcaption><h3>Six answers, in plain words</h3><p>Every musical term comes with a translation. If you don’t know what fantasia means, “i trust you, surprise me” does the job.</p></figcaption></figure>
+<figure><img class="shot" src="a/stop.webp" width="1358" height="884" loading="lazy" alt="Stop 1, Lobby Weather: a drink to try, why Trace picked it, and a prompt to find the greenest light in the room"><figcaption><h3>Say why, then get out of the way</h3><p>Each stop has something to order, the reason Trace picked it, and one small thing to look for. The next place stays hidden until you ask, so you stay in the one you’re in.</p></figcaption></figure></div></div></section>
+<style>
+#receipt{background:var(--tail);padding-bottom:0}.rc{display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(28px,6vw,100px)}.rc>div{display:grid;gap:18px;align-content:center;padding-bottom:clamp(48px,7vw,96px)}.rc>.im{display:block;padding-bottom:0;height:clamp(420px,58vw,700px);overflow:hidden}.rc img{width:100%;transform:rotate(2deg);filter:drop-shadow(0 20px 40px #0008)}
+#open{padding-block:clamp(56px,8vw,104px)}ul{margin:0;padding-left:1.1em;display:grid;gap:12px;font-size:19px}li::marker{color:var(--match)}
+footer{border-top:1px solid #ffffff2b}footer .go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px;padding-block:36px 24px}footer .go p{font-size:25px;font-weight:600;letter-spacing:-.02em}footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}footer a{padding:10px 0}.btn{background:var(--cream);color:#111;font-weight:600;text-decoration:none;padding:12px 24px!important;border-radius:6px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-bottom:28px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.rc{grid-template-columns:1fr}.rc>div:first-child{padding-bottom:0}.rc .im{padding-inline:8%}}
+</style>
+<section id="receipt"><div class="w rc"><div><h2>What you find in your coat pocket the next day</h2><p>Every route prints itself onto a receipt: where you were, and when. It’s the plan while you’re out and the memory afterward. The torn paper and typewriter numbers carry through the rest of the interface.</p></div><div class="im"><img src="a/receipt.webp" width="690" height="1545" loading="lazy" alt="Crumpled receipt listing four stops from 7:00 PM to 10:30 PM: Lobby Weather, The Velvet Ledger, After the Whistle and Third Window"></div></div></section>
+<section id="open"><div class="w why"><h2>What I’d need to find out</h2><div><ul><li>Will people follow a route when they can’t see the next stop? Hiding it is the most fun idea here, and the riskiest.</li><li>What happens when a place is full, closed, or just wrong for the group?</li><li>Can you read it on a sidewalk? I designed these for a laptop. A night out happens on a phone, so that version comes first.</li></ul></div></div></section></main>
+<footer><div class="w"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/tiny-tuna" target="_top">Next: Tiny Tuna</a></nav></div>
+<div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#top">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></div></footer>
+<script>{
+const M=[['crescendo','starts quiet and gets louder',[250,205,130,45]],['decrescendo','starts loud and gets quieter',[45,120,200,250]],['swell','starts quiet, gets loud, and quiets back down',[245,70,65,245]],['comodo legato','low key and chill',[215,200,215,205]],['con brio','high energy, with spirit',[70,50,75,45]],['fantasia','i trust you, surprise me',[190,60,235,90]]];
+const X=[40,226,412,598],T=['7:00','8:30','9:30','10:30'],$=i=>document.getElementById(i);
+$('moods').insertAdjacentHTML('beforeend',M.map((m,i)=>`<label><input type="radio" name="m" value="${i}"${i?'':' checked'}><b>${m[0]}</b><span>${m[1]}</span></label>`).join(''));
+$('ax').innerHTML=X.map((x,i)=>`<line x1="${x}" x2="${x}" y1="20" y2="285"/><text x="${x}" y="318" text-anchor="middle">${T[i]}</text>`).join('')+'<text x="54" y="16">loud</text><text x="54" y="282">quiet</text>';
+const draw=()=>{const m=M[document.querySelector('[name=m]:checked').value],y=m[2];let d=`M${X[0]} ${y[0]}`;for(let i=1;i<4;i++){const c=(X[i-1]+X[i])/2;d+=`C${c} ${y[i-1]} ${c} ${y[i]} ${X[i]} ${y[i]}`}
+$('ln').setAttribute('d',d);$('ln').style.d=`path("${d}")`;$('ln').style.strokeDasharray=m[0]=='fantasia'?'2 16':'';$('wave').setAttribute('aria-label',`Energy across the night for ${m[0]}: ${m[1]}`)};
+$('moods').onchange=draw;draw();
+if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>a.removeAttribute('target'));
+}</script></body></html>
