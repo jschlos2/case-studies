@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthtoberfest · Interactive portfolio demo</title>
+<meta name="claude:search" content="Interactive demo of an Oktoberfest-themed first birthday invitation. An illustrated poster sits beside a matching beer-hall menu card with party details, a pretend RSVP form with a rising beer transition, and an after-the-party keepsake view.">
+<meta name="description" content="Interactive portfolio demo of Birthtoberfest, a custom digital first-birthday invitation by Jennifer Robertson.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f5583">
+<link rel="icon" href="assets/pretzel.png">
+<link rel="stylesheet" href="birthtoberfest.css">
+</head>
+<body>
+
+<!-- Shared arched lettering: blue slab on a mustard drop, outlined like the poster title -->
+<template id="arch"><svg class="arch" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path fill="none"/><g class="drop"><text><textPath startOffset="50%" text-anchor="middle"></textPath></text></g><g class="face"><text><textPath startOffset="50%" text-anchor="middle"></textPath></text></g></svg></template>
+
+<header class="top">
+  <strong>Made to Gather</strong>
+  <div class="views" role="group" aria-label="Choose a view">
+    <button type="button" data-view="invite" aria-pressed="true">Invitation</button>
+    <button type="button" data-view="keepsake" aria-pressed="false">Keepsake</button>
+  </div>
+  <span>Portfolio demo</span>
+</header>
+
+<main>
+  <div class="spread">
+    <figure class="poster">
+      <img src="assets/poster.webp" width="1484" height="2086" fetchpriority="high" alt="Otto’s First Birthtoberfest. Prost to one year! A blue-and-white stein marked with a 1, a salted pretzel and an edelweiss, framed by Bavarian blue diamonds. Saturday, October 9th 2027, 1 PM, The Little Biergarten. Lederhosen optional.">
+    </figure>
+
+    <!-- Before the party -->
+    <article class="card" id="invite" aria-labelledby="invite-title">
+      <h1 class="sr" id="invite-title">Otto’s First Birthday · Birthtoberfest</h1>
+      <p class="verse">Raise a stein and shout hooray,<br>Otto is ONE on this special day!<br>With pretzels, pints and plenty of cheer,<br>come help us toast his very first year.</p>
+      <div class="rule"><img src="assets/pretzel.png" alt="" width="89" height="77"></div>
+      <dl class="menu">
+        <div><dt>When</dt><dd>Saturday, October 9, 2027<br>1–5:30 PM</dd></div>
+        <div><dt>Where</dt><dd>The Little Biergarten<br><small>Address shared after you RSVP</small></dd></div>
+        <div><dt>Food</dt><dd>Brats, pretzels and festive sips for all ages</dd></div>
+        <div><dt>Attire</dt><dd>Lederhosen optional</dd></div>
+      </dl>
+      <a class="slab" href="#rsvp" data-pour>RSVP</a>
+      <div class="extras">
+        <button type="button" class="link" data-note="wish-note" aria-expanded="false" aria-controls="wish-note">Otto’s wishlist</button>
+      </div>
+      <p class="note" id="wish-note" hidden>On the real invitation this opens the family’s wishlist. It isn’t linked in the demo.</p>
+    </article>
+
+    <!-- After the party -->
+    <article class="card" id="keepsake" aria-labelledby="keep-title" hidden>
+      <h1 class="arched" id="keep-title" data-arch="Danke!" data-w="300"><span class="sr">Danke! Remembering Otto’s First Birthday</span></h1>
+      <p class="sub">Remembering Otto’s First Birthday</p>
+      <p class="lede">An afternoon of brats, pretzels and festive sips, all to toast one very first year.</p>
+      <div class="rule"><img src="assets/pretzel.png" alt="" width="89" height="77"></div>
+      <h2 id="songs-title">The party playlist</h2>
+      <ol class="songs" tabindex="0" aria-labelledby="songs-title">
+        <li><b>Auf der Sonnenalm</b><span>Sepp Stadler</span></li>
+        <li><b>Sunnblick-Landler</b><span>Tiroler Kirchtagmusig</span></li>
+        <li><b>Märchenwalzer</b><span>Blaskapelle Makos</span></li>
+        <li><b>Zither Landler</b><span>Inngauer Zithermusi</span></li>
+        <li><b>Am Würmsee</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Hackbrett-Polka</b><span>Walser Stubenmusik</span></li>
+        <li><b>Schöne Stunden mit Musik</b><span>Musikkapelle Mittenwald</span></li>
+        <li><b>Auf der Hauseralm</b><span>Mühlviertler Musikanten</span></li>
+        <li><b>Simsgau Walzer</b><span>Innleit’n Musi</span></li>
+        <li><b>Rosl-Walzer</b><span>Aidlinger Saitenmusik</span></li>
+        <li><b>Kuschelwalzer</b><span>Peter Schad und seine Oberschwäbischen Dorfmusikanten</span></li>
+        <li><b>Tölzer Kirta</b><span>Hochleitner Volksmusikgruppe</span></li>
+        <li><b>Böhmischer Traum</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Amsel Polka</b><span>Innleit’n Musi</span></li>
+        <li><b>Egerländer Musikantenmarsch</b><span>Ernst Mosch und seine Original Egerländer Musikanten</span></li>
+        <li><b>Rosamunde</b><span>Ernst Mosch und seine Original Egerländer Musikanten</span></li>
+        <li><b>Brunntaler Polka</b><span>Die Brunntaler Dorfmusik</span></li>
+        <li><b>Kuckucks-Polka</b><span>Willi Huber und die Linderhofmusikanten</span></li>
+        <li><b>Burgrainer Polka</b><span>Pollinger Blasmusik</span></li>
+        <li><b>Feierabend Walzer</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Laubener Schnellpolka</b><span>Blaskapelle Machland</span></li>
+        <li><b>Lausbuben-Polka</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Haushamer Landler</b><span>Karl Barthel</span></li>
+        <li><b>Milada-Polka</b><span>Die Egerländer Musikanten</span></li>
+        <li><b>Vecerka - Polka</b><span>Blaskapelle Makos</span></li>
+        <li><b>Löffel-Polka</b><span>Ernst Mosch und seine Original Egerländer Musikanten</span></li>
+        <li><b>Hühner-Polka</b><span>Blaskapelle Makos</span></li>
+        <li><b>Tiroler Holzhackerbuam - Marsch</b><span>Musikkapelle Scheffau</span></li>
+        <li><b>Jarmilka Polka</b><span>Bergschützenkapelle Anger</span></li>
+        <li><b>Vor der Almhütt’n</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Böhmisches Gold</b><span>Pollinger Blasmusik</span></li>
+        <li><b>Kärntner Liedermarsch</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Polka-Maus</b><span>Peter Schad und seine Oberschwäbischen Dorfmusikanten</span></li>
+        <li><b>Tiroler Adler Marsch</b><span>Musikkapelle Villnöss</span></li>
+        <li><b>Jasbergler Polka</b><span>Die Blaskapelle Baiernrain</span></li>
+        <li><b>Pilsen Polka</b><span>Die Egerländer Musikanten</span></li>
+        <li><b>Böhmisch klingt’s am schönsten</b><span>Kurt Pascher und seine Original Böhmerwälder Musikanten</span></li>
+        <li><b>Katharinen Polka</b><span>Blaskapelle Machland</span></li>
+        <li><b>Toni Polka</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Bayerischer Defiliermarsch</b><span>Original Münchner Blaskapelle/ Ltg.Bert Himmer</span></li>
+        <li><b>Kuschel-Polka</b><span>Peter Schad und seine Oberschwäbischen Dorfmusikanten</span></li>
+        <li><b>Spatzen Polka</b><span>Die Schwindligen 15</span></li>
+        <li><b>Von Freund zu Freund</b><span>Viera Blech</span></li>
+        <li><b>Daheim im Egerland - Walzer Potpourri</b><span>Ernst Mosch und seine Original Egerländer Musikanten</span></li>
+        <li><b>Tiroler Landler</b><span>Tiroler Kirchtagmusig</span></li>
+        <li><b>Brennersee Walzer</b><span>Innleit’n Musi</span></li>
+        <li><b>Hansen Landler</b><span>Stubenmusik Geschwister Wackersberger</span></li>
+        <li><b>Oster-Polka</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Pfarrwirt Walzer</b><span>Sölktaler Volksmusik Trio</span></li>
+        <li><b>Erinnerung an Mayerhofen - Walzer</b><span>Innleit’n Musi</span></li>
+        <li><b>Schneidhaggl Boarischer</b><span>Boarische Almmusi</span></li>
+        <li><b>Polka für Zwei (Polka pro dva)</b><span>Musikkapelle Wallgau</span></li>
+        <li><b>Weilheimer Walzer</b><span>Holzkamer Saitenmusik</span></li>
+        <li><b>Heidrun-Polka</b><span>Blaskapelle Machland</span></li>
+        <li><b>Hochzeits-Walzer</b><span>Stoaberg Musi</span></li>
+        <li><b>Na Malinach - Walzer</b><span>Innleit’n Musi</span></li>
+        <li><b>Berchtesgadener-Landler</b><span>Lind’n Zither-Musi</span></li>
+        <li><b>Vogerl-Polka</b><span>Narringer Hackbrett-Musi</span></li>
+        <li><b>Klarinetten-Polka</b><span>Slavko Avsenik und das Original Oberkrainer Quintett</span></li>
+      </ol>
+      <button type="button" class="slab" data-note="photo-note" aria-expanded="false" aria-controls="photo-note">See the photos</button>
+      <p class="note" id="photo-note" hidden>On the real page this opens the guests’ private photo album.</p>
+    </article>
+  </div>
+
+  <!-- RSVP -->
+  <section class="card rsvp" id="rsvp" aria-labelledby="rsvp-title" hidden>
+    <div data-ask>
+      <h2 class="arched" id="rsvp-title" tabindex="-1" data-arch="Will you be there?" data-w="640"><span class="sr">Will you be there?</span></h2>
+      <form novalidate>
+        <div class="f full"><label for="name">Your name</label><input id="name" autocomplete="off" maxlength="120" required><p class="err" id="name-err" hidden>Add your name so we know who’s coming.</p></div>
+        <div class="f full"><label for="mobile">Mobile number <span>(optional)</span></label><input id="mobile" type="tel" inputmode="tel" autocomplete="off" maxlength="24"></div>
+        <fieldset class="full"><legend>Your response</legend>
+          <label class="pick"><input type="radio" name="going" id="going-yes" value="yes" checked><span>Prost! We’ll be there</span></label>
+          <label class="pick"><input type="radio" name="going" id="going-no" value="no"><span>Sorry, we can’t make it</span></label>
+        </fieldset>
+        <div class="f party"><label for="adults">Adults</label><div class="count"><button type="button" data-step="-1" aria-label="Fewer adults">−</button><input id="adults" type="number" inputmode="numeric" min="1" max="12" value="1"><button type="button" data-step="1" aria-label="More adults">+</button></div></div>
+        <div class="f party"><label for="kids">Children</label><div class="count"><button type="button" data-step="-1" aria-label="Fewer children">−</button><input id="kids" type="number" inputmode="numeric" min="0" max="12" value="0"><button type="button" data-step="1" aria-label="More children">+</button></div></div>
+        <div class="f full party"><label for="diet">Dietary restrictions <span>(optional)</span></label><input id="diet" autocomplete="off" maxlength="500"></div>
+        <div class="f full"><label for="msg">A note for the family <span>(optional)</span></label><textarea id="msg" rows="3" maxlength="1000"></textarea></div>
+        <button class="slab full" type="submit">Send RSVP</button>
+        <p class="note full">Portfolio demo: your RSVP isn’t sent or saved anywhere.</p>
+      </form>
+    </div>
+    <div data-done hidden>
+      <h2 class="arched" id="done-title" tabindex="-1" data-arch="See you there!" data-w="560"><span class="sr"></span></h2>
+      <p class="sub" data-thanks></p>
+      <dl class="menu">
+        <div data-yes><dt>Guests</dt><dd data-party></dd></div>
+        <div data-yes><dt>When</dt><dd>Saturday, October 9, 2027<br>1–5:30 PM</dd></div>
+        <div data-yes><dt>Where</dt><dd>The Little Biergarten<br>17 Edelweiss Lane, Maple Hollow<br><small>Demo location, not a real address</small></dd></div>
+      </dl>
+      <div class="pretzels" aria-hidden="true"></div>
+      <div class="extras"><button type="button" class="link" data-again>Replay from the invitation</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="pour" aria-hidden="true" hidden>
+  <div class="beer">
+    <svg class="foam" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMin slice"><path d="M-20 200V92C-14 48 44 34 78 62 96 14 178 6 206 52 240 22 296 30 312 66 338 8 436 2 462 54 496 24 560 28 578 68 604 10 700 0 730 50 764 20 822 28 842 66 868 12 960 4 988 54 1020 24 1078 30 1094 64 1124 34 1200 38 1220 92V200Z"/></svg>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="prost" data-arch="Prost!" data-w="300"></div>
+  </div>
+</div>
+<script src="birthtoberfest.js"></script>
+</body>
+</html>

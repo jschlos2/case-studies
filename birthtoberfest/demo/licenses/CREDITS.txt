@@ -1,0 +1,8 @@
+Birthtoberfest: interactive portfolio demo
+Invitation illustration and design: Jennifer Robertson (Made to Gather).
+
+Fonts (self-hosted, subset, SIL Open Font License 1.1, https://scripts.sil.org/OFL):
+  Alfa Slab One: Copyright 2016 The Alfa Slab One Project Authors (info@jmsole.cl)
+  Lora: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic)
+
+This demo sends and stores nothing. Name, date, venue and address are placeholders.
