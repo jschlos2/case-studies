@@ -5,4 +5,6 @@ Fonts (self-hosted, subset, SIL Open Font License 1.1, https://scripts.sil.org/O
   Alfa Slab One: Copyright 2016 The Alfa Slab One Project Authors (info@jmsole.cl)
   Lora: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic)
 
+Music: oompah.mp3, from the original invitation.
+
 This demo sends and stores nothing. Name, date, venue and address are placeholders.

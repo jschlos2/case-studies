@@ -41,6 +41,22 @@
     b.setAttribute('aria-expanded', String(!note.hidden));
   }));
 
+  /* The accordion plays and pauses the song. Music only ever starts on a tap. */
+  const audio = $('audio'), squeeze = $('.squeeze'), key = $('[data-music]'), bubble = $('.bubble');
+  audio.volume = 0.6;
+  const tune = () => {
+    const on = !audio.paused;
+    squeeze.classList.toggle('playing', on);
+    key.setAttribute('aria-pressed', String(on));
+    bubble.textContent = on ? 'Pause the oompah' : 'Play the oompah!';
+  };
+  audio.addEventListener('play', tune);
+  audio.addEventListener('pause', tune);
+  key.addEventListener('click', () => {
+    if (audio.paused) audio.play().catch(() => { tune(); bubble.textContent = 'No sound in this browser'; });
+    else audio.pause();
+  });
+
   /* The pour. window.scrollTo keeps a portfolio page around an embedded demo from jumping. */
   const pour = $('.pour'), beer = $('.beer');
   $$('.beer i').forEach((b, i) => { b.style.setProperty('--x', 6 + i * 11); b.style.setProperty('--s', 12 + (i * 7) % 22 + 'px'); });

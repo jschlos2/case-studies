@@ -32,6 +32,18 @@
       <img src="assets/poster.webp" width="1484" height="2086" fetchpriority="high" alt="Otto’s First Birthtoberfest. Prost to one year! A blue-and-white stein marked with a 1, a salted pretzel and an edelweiss, framed by Bavarian blue diamonds. Saturday, October 9th 2027, 1 PM, The Little Biergarten. Lederhosen optional.">
     </figure>
 
+    <!-- The accordion is the play button -->
+    <div class="squeeze">
+      <button type="button" data-music aria-pressed="false" aria-label="Play the oompah">
+        <svg viewBox="0 0 204 140" aria-hidden="true">
+          <g class="bellows"><path class="cream" d="M62 18L71.5 24L81.0 18L90.5 24L100.0 18L109.5 24L119.0 18L128.5 24L138.0 18L138.0 122L128.5 116L119.0 122L109.5 116L100.0 122L90.5 116L81.0 122L71.5 116L62.0 122Z"/><g class="fold"><path d="M71.5 24V116"/><path d="M81.0 18V122"/><path d="M90.5 24V116"/><path d="M100.0 18V122"/><path d="M109.5 24V116"/><path d="M119.0 18V122"/><path d="M128.5 24V116"/></g></g>
+          <g class="bass"><rect x="8" y="12" width="54" height="116" rx="9"/><path class="gold" d="M14 26h42M14 114h42"/><g class="dots"><circle cx="22" cy="40" r="3.6"/><circle cx="22" cy="55" r="3.6"/><circle cx="22" cy="70" r="3.6"/><circle cx="22" cy="85" r="3.6"/><circle cx="22" cy="100" r="3.6"/><circle cx="33" cy="40" r="3.6"/><circle cx="33" cy="55" r="3.6"/><circle cx="33" cy="70" r="3.6"/><circle cx="33" cy="85" r="3.6"/><circle cx="33" cy="100" r="3.6"/><circle cx="44" cy="40" r="3.6"/><circle cx="44" cy="55" r="3.6"/><circle cx="44" cy="70" r="3.6"/><circle cx="44" cy="85" r="3.6"/><circle cx="44" cy="100" r="3.6"/></g></g>
+          <g class="treble"><rect x="138" y="12" width="40" height="116" rx="9"/><path class="lz" d="M157 34l11 16-11 16-11-16ZM157 74l11 16-11 16-11-16Z"/><rect class="cream" x="176" y="24" width="18" height="92" rx="2"/><g class="fold"><path d="M176 37h16"/><path d="M176 50h16"/><path d="M176 63h16"/><path d="M176 76h16"/><path d="M176 89h16"/><path d="M176 102h16"/></g><rect x="176" y="33" width="9" height="7" class="k"/><rect x="176" y="46" width="9" height="7" class="k"/><rect x="176" y="72" width="9" height="7" class="k"/><rect x="176" y="85" width="9" height="7" class="k"/><rect x="176" y="98" width="9" height="7" class="k"/></g>
+        </svg>
+      </button>
+      <span class="bubble" aria-hidden="true">Play the oompah!</span>
+    </div>
+
     <!-- Before the party -->
     <article class="card" id="invite" aria-labelledby="invite-title">
       <h1 class="sr" id="invite-title">Otto’s First Birthday · Birthtoberfest</h1>
@@ -163,6 +175,7 @@
     <div class="prost" data-arch="Prost!" data-w="300"></div>
   </div>
 </div>
+<audio src="assets/oompah.mp3" loop preload="none"></audio>
 <script src="birthtoberfest.js"></script>
 </body>
 </html>
