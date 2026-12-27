@@ -1,0 +1,13 @@
+/* Fits each desk into half a page: smaller room art, the letter or directory first, the shared plan below it.
+   The sample already says which desk is which, so the room code and page chrome go. */
+.site-header,.app-shell>footer,.room-code,.landing,.shift-bar .um-chip{display:none!important}
+.is-working .shift-bar{min-height:0!important;padding:8px 12px!important;justify-content:flex-end}
+.bench-role-heading{padding:8px 12px!important}
+.bench-room{aspect-ratio:3.4/1!important;width:100%!important}
+.bench-room-art{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 46%}
+[data-desk=archivist] .bench-room-art{object-position:50% 52%}
+.workstation{--action-height:104px!important}
+.workstation .bench-body{display:flex!important;flex-direction:column}
+.bench-panel{order:1}.shift-planning{order:2}
+.result-screen{padding-top:28px!important}
+@media(max-width:480px){.workstation{--action-height:124px!important}.bench-room{aspect-ratio:4.4/1!important}}

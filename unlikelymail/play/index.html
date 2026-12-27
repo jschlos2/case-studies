@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlikely Mail: one-person sample</title>
+<meta name="description" content="Play both desks of Unlikely Mail, a two-player co-op postal puzzle game by Jennifer Robertson.">
+<style>
+@font-face{font-family:Teko;src:url(../a/f/teko-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url(../a/f/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#151B22;color:#F0E7D5;font:400 16px/1.45 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.bar{display:flex;gap:10px 20px;align-items:center;padding:12px 16px;border-bottom:1px solid #3A4452}
+.hint{flex:1;min-width:0;margin:0;min-height:2.9em;display:flex;align-items:center;gap:12px}
+.who{flex:none;font:500 20px/1 Teko,Inter,sans-serif;padding:7px 10px 4px;border-radius:4px;background:#7FB89A;color:#14202A;min-width:84px;text-align:center}
+.who.a{background:#A9C9C3}.who.b{background:#F2D58A}
+.btns{display:flex;gap:8px;flex:none}
+button{font:600 15px/1 Inter,system-ui,sans-serif;color:#F0E7D5;background:#262F3B;border:1px solid #6E7A88;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#2F3946}:focus-visible{outline:3px solid #F2D58A;outline-offset:2px}
+.desks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3A4452;min-height:0}
+.desk{display:grid;grid-template-rows:auto minmax(0,1fr);background:#1E2630;min-width:0;min-height:0}
+.desk h2{margin:0;padding:11px 16px 7px;font:500 24px/1 Teko,Inter,sans-serif;display:flex;gap:10px;align-items:baseline;background:#1E2630}
+.desk h2 span{font:400 14px/1.2 Inter,system-ui,sans-serif;color:#B5BCC6}
+iframe{border:0;width:100%;height:100%;display:block;background:#1E2630}
+.tabs{display:none}
+@media(max-width:759px){
+ body{grid-template-rows:auto auto minmax(0,1fr) auto}
+ .bar{display:contents}.hint{padding:10px 12px;order:1}.tabs{order:2}.desks{order:3}.btns{order:4;padding:8px 12px;border-top:1px solid #3A4452}
+ .hint{font-size:15px}.btns button{min-height:36px;flex:1;font-size:14px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}
+ .tabs button[aria-pressed=true]{background:#F0E7D5;color:#1E2630;border-color:#F0E7D5}
+ .tabs button.turn::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#F2D58A;margin-left:8px;box-shadow:0 0 0 2px #1E2630}
+ .desks{display:block;position:relative;background:none}.desk{position:absolute;inset:0;grid-template-rows:minmax(0,1fr)}.desk h2{display:none}
+ .desk[data-off]{visibility:hidden}
+}
+</style></head><body>
+<div class="bar"><p class="hint" role="status"><span class="who" id="who">Clerk</span><span id="say">Opening the post office…</span></p><div class="btns"><button type="button" id="snd" aria-pressed="false">Sound off</button><button type="button" id="again">Start over</button></div></div>
+<div class="tabs" role="group" aria-label="Switch desks"><button type="button" data-to="clerk" aria-pressed="true">Clerk’s desk</button><button type="button" data-to="archivist" aria-pressed="false">Archivist’s desk</button></div>
+<div class="desks">
+ <section class="desk" id="d-clerk"><h2>Player 1 <span>Only the Clerk sees the letter</span></h2><iframe title="The Clerk’s desk" src="desk.html?desk=clerk"></iframe></section>
+ <section class="desk" id="d-archivist" data-off><h2>Player 2 <span>Only the Archivist sees the records</span></h2><iframe title="The Archivist’s desk" src="desk.html?desk=archivist"></iframe></section>
+</div>
+<script src="g/shift.js"></script>
+<script>
+/* The game's own delivery rules, moved from its server into the page so one person can try it. Nothing is sent or saved. */
+let r,done;
+const $=s=>document.querySelector(s),frames={clerk:$('#d-clerk iframe'),archivist:$('#d-archivist iframe')};
+const fresh=()=>({id:'sample',code:'SAMPLE',version:1,phase:'playing',ruleset:'replay_cases_v2',clerk_id:'clerk',archivist_id:'archivist',letter_index:0,score:0,mistakes:0,tube:'empty',destination:null,authorized_postage:null,authorized_route:null,authorized_service:null,slip_id:null,sent_at:null,applied_stamps:[],result_stamps:[],last_result:null,postage_used:0,adjustment_delivery:null,clerk_ack:true,archivist_ack:true});
+const cut={destination:null,authorized_postage:null,authorized_route:null,authorized_service:null,slip_id:null,sent_at:null};
+const plans=(i,left,allow)=>{if(left<0)return 0;if(i>=3)return 1;const c=SHIFT.cases[i];let t=plans(i+1,left-c.standard/10,allow);if(c.adjusted!=null&&allow)t+=plans(i+1,left-c.adjusted/10,0);return t};
+const fail=m=>{throw Error(m)};
+const short='This route leaves too little postage. Consult Routing regulations with your colleague.';
+const acts={
+ continue(v,clerk){if(!clerk||r.phase!=='result')fail('The Clerk continues after a delivery result.');const over=r.score===3||r.mistakes===3;Object.assign(r,cut,{phase:over?'finished':'playing',letter_index:!over&&r.last_result.correct?r.letter_index+1:r.letter_index,tube:'empty',applied_stamps:[],result_stamps:[],last_result:over?r.last_result:null})},
+ acknowledge(){},
+ research(v,clerk){if(clerk)fail('The Archivist confirms routing conditions.');done.add(v)},
+ send(v,clerk){if(clerk||r.tube!=='empty')fail('The tube is not ready for an authorization slip.');const {destination,route}=JSON.parse(v),d=SHIFT.directory.find(x=>x.id===destination)||fail('Choose a directory record.');if(!done.has(destination))fail('Confirm the selected routing condition before issuing an authorization.');const adj=route==='consolidated';if(adj&&(d.condition.adjusted==null||r.adjustment_delivery!=null))fail('This service cannot use the routing allowance.');const price=adj?d.condition.adjusted:d.condition.standard;if(plans(r.letter_index+1,5-r.postage_used-price/10,r.adjustment_delivery==null&&!adj?1:0)<1)fail(short);
+  Object.assign(r,{destination,authorized_postage:price,authorized_route:route,authorized_service:{name:d.name,title:d.condition.title,standard:d.condition.standard,condition_id:d.condition.id},slip_id:'slip-'+r.version,tube:'arrived',sent_at:new Date().toISOString()})},
+ collect(v){if(r.tube!=='arrived')fail('There is no slip to collect.');r.tube='collected'},
+ revise_slip(){Object.assign(r,cut,{tube:'empty'})},
+ add_stamp(v){if(r.postage_used+r.applied_stamps.length>=5)fail('No stamps available. Remove a draft stamp to return it to stock.');r.applied_stamps=[...r.applied_stamps,v]},
+ remove_stamp(v){r.applied_stamps=r.applied_stamps.filter((_,i)=>i!==+v)},
+ dispatch(){if(r.tube!=='collected')fail('Collect an authorization slip before dispatching.');const c=SHIFT.cases[r.letter_index],adj=r.authorized_route==='consolidated',n=r.applied_stamps.length,ok=r.destination===c.destination&&n*10===r.authorized_postage;
+  if(ok&&plans(r.letter_index+1,5-r.postage_used-n,r.adjustment_delivery==null&&!adj?1:0)<1)fail(short);
+  Object.assign(r,{phase:'result',score:r.score+ok,mistakes:r.mistakes+!ok,last_result:{correct:ok,message:ok?c.result:'The address or postage did not match. Compare your clues and try again.'}});
+  if(ok){r.postage_used+=n;r.result_stamps=r.applied_stamps;r.applied_stamps=[];if(adj)r.adjustment_delivery=r.letter_index}}
+};
+const clerkOnly=['collect','revise_slip','dispatch','add_stamp','remove_stamp'];
+const rpc={
+ mail_heartbeat:()=>null,
+ mail_leave:()=>fail('Use Start over to play again.'),
+ mail_snapshot_v2(desk){const clerk=desk==='clerk';return{room:{...r},role:desk,partner_online:true,letter:clerk?SHIFT.cases[r.letter_index].letter:null,directory:clerk?null:SHIFT.directory.map(d=>({...d,confirmed:done.has(d.id)})).sort((a,b)=>a.id<b.id?-1:1),inventory:{grant:5,available:5-r.postage_used-r.applied_stamps.length},...(clerk?{}:{manifest:SHIFT.cases.map(c=>c.standard),regulations:SHIFT.regulations})}},
+ mail_action_v2(desk,{p_version,p_action,p_value}){if(p_version!==r.version)fail('The desk has changed. Refresh and try again.');const clerk=desk==='clerk';if(clerkOnly.includes(p_action)&&!clerk)fail('Only the Clerk can do that.');if(p_action!=='continue'&&r.phase!=='playing')fail('Prepare this action during play.');(acts[p_action]||(()=>fail('Unknown desk action.')))(p_value,clerk);r.version++;tell();return null}
+};
+const post=(k,m)=>frames[k].contentWindow.postMessage({um:1,...m},'*');
+addEventListener('message',e=>{const k=Object.keys(frames).find(k=>frames[k].contentWindow===e.source);if(!k||!e.data||e.data.um!==1)return;if(e.data.restart)return $('#again').click();if(!e.data.name)return;let out;try{out={data:structuredClone((rpc[e.data.name]||(()=>null))(k,e.data.args))}}catch(x){out={error:x.message}}post(k,{id:e.data.id,...out})});
+/* One line of coaching, since the other half of the conversation is missing. */
+const FIRST=['Read the letter, then find that address in the Archivist’s directory.','New letter. Find its address. Stamps are running short, so look for a cheaper route.','Last letter. Find its address.'];
+function coach(){const i=r.letter_index,p=r.authorized_postage,n=r.applied_stamps.length*10;
+ if(r.phase==='finished')return['b',r.score===3?'That’s a full shift. In the real game, you’d have done it by talking.':'Three mistakes closes the post office. Start over to try again.','both'];
+ if(r.phase==='result')return['c',r.last_result.correct?r.score===3?'All three delivered. Open the shift summary.':'Delivered. Bring in the next letter from the Clerk’s desk.':'Returned. Try the letter again from the Clerk’s desk.','clerk'];
+ if(r.tube==='arrived')return['c','The slip came through the tube. Open Tube and collect it.','clerk'];
+ if(r.tube==='collected')return n===p?['c','Postage matches. Dispatch the letter.','clerk']:n>p?['c',`That’s ${n}¢ and the slip says ${p}¢. Take a stamp off.`,'clerk']:['c',`Open Stamps and add ${p-n}¢.`,'clerk'];
+ return['b',FIRST[i]+' Confirm that record, then send the slip.','archivist']}
+function tell(){const[c,t,turn]=coach();$('#who').className='who '+c;$('#who').textContent={c:'Clerk',a:'Archivist',b:'Both'}[c];$('#say').textContent=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('turn',b.dataset.to===turn&&b.getAttribute('aria-pressed')==='false'));Object.keys(frames).forEach(k=>post(k,{changed:1}))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));Object.keys(frames).forEach(k=>$('#d-'+k).toggleAttribute('data-off',k!==b.dataset.to));tell()});
+$('#again').onclick=()=>{r=fresh();done=new Set;Object.values(frames).forEach(f=>f.src=f.getAttribute('src'));tell()};
+$('#snd').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Sound on':'Sound off';Object.keys(frames).forEach(k=>post(k,{sound:on}))};
+r=fresh();done=new Set;tell();
+</script></body></html>

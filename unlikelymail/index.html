@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unlikely Mail Case Study</title>
-<meta name="description" content="Unlikely Mail case study by Jennifer Robertson: a two-player cooperative puzzle game, from art direction to a hosted six-case MVP.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<title>Unlikely Mail | Jennifer Robertson</title>
+<meta name="claude:search" content="Product design case study for Unlikely Mail, a two-player co-op puzzle game set in a tiny post office. Covers how the roles split information, the letters, scarce stamps, the miniature world and what changed in testing. Night navy with cream letters.">
+<meta name="description" content="Unlikely Mail: a two-player co-op puzzle game about delivering strange letters, designed by Jennifer Robertson.">
 <style>
+@font-face{font-family:"Teko";font-style:normal;font-weight:300 700;font-display:swap;src:url(a/f/teko-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(a/f/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(a/f/newsreader-latin-wght-italic.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(a/f/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url(a/f/courier-prime-latin-700-normal.woff2) format("woff2")}
+
 /* Layout: portfolio case-study rhythm (uppercase eyebrow, Teko statement headline, Inter body) on the game's night-shift navy, with one cream "paper" band where the letters live. */
 :root{
   --navy:#1B232D; --panel:#232D39; --well:#2C3846; --line:#3B4757;
@@ -247,406 +251,101 @@ tr:last-child td{border-bottom:0}
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px;color:var(--dim)}
 footer a{color:var(--soft);text-decoration:none;font-weight:600}
-</style>
+
+/* contact footer, shared with the other case studies */
+footer .wrap{display:block;color:inherit;padding-block:36px 28px;font-size:16px}.go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px;padding-bottom:24px}.go p{font:500 34px/1 var(--f-display);color:inherit;margin:0}footer{color:inherit}footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}footer a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:10px 0}footer .btn{background:var(--green);color:#14202A;text-decoration:none;font-weight:600;border-radius:6px;padding:12px 24px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:15px}
+.play .stage{position:relative;scroll-margin-top:76px}.play .stage iframe{display:block;width:100%;height:min(820px,calc(100vh - 100px));min-height:560px;border:1px solid var(--line);border-radius:14px;background:#151B22}.play .stage iframe+img,.play .stage img[hidden]{display:none}.play-row{display:flex;align-items:center;gap:16px 24px;margin-top:20px}.play-row p{margin:0;max-width:66ch;color:var(--ink-2,#B5BCC6)}.play-row a{color:var(--green)}.play-btn{flex:none;font:500 28px/1 var(--f-display);background:var(--green);color:#14202A;border:0;border-radius:6px;min-height:54px;padding:6px 26px 2px;cursor:pointer}.play-btn:hover{background:#97CBAF}.play-btn:focus-visible{outline:3px solid #F2D58A;outline-offset:3px}@media(max-width:760px){.play-row{display:grid}.play-btn{width:100%}.play.on .stage{position:fixed;inset:0;z-index:999;background:#151B22;display:grid;grid-template-rows:auto minmax(0,1fr)}.play.on .stage iframe{height:100%;border:0;border-radius:0}.play .stage .shut{justify-self:end}}.shut{font:600 15px/1 var(--f-body,Inter,sans-serif);color:#F0E7D5;background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;display:none}@media(max-width:760px){.play.on .shut{display:block}}.m4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:960px){.m4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.m4{grid-template-columns:1fr}}h2{max-width:20ch}.phones{max-width:860px}.phones .frame{aspect-ratio:900/1754}.phones img{width:100%;height:100%;object-fit:cover;object-position:top}@media(max-width:760px){.phones{max-width:380px}}.cast.two{grid-template-columns:1fr 1fr 1.5fr;align-items:center}.cast.two .prose{padding-left:24px}@media(max-width:860px){.cast.two{grid-template-columns:1fr 1fr}.cast.two .prose{grid-column:1/-1;padding:8px 0 0}}.letter h4{line-height:1.05}.ledger{margin:4px 0}.ledger b{white-space:nowrap}.fix .ba{align-items:start}.dim,.loop li::before{color:#9aa5b2}figcaption{color:#9aa5b2}body{margin:0}.paper figcaption{color:var(--paper-soft)}</style>
 </head>
 <body>
 
 
 <header class="top"><div class="wrap">
   <a class="name" href="https://jennifer-robertson-ux.framer.website/" target="_top">JENNIFER ROBERTSON</a>
-  <nav class="toc" aria-label="Case study sections">
-    <a href="#overview">Overview</a><a href="#glance">At a glance</a><a href="#world">World</a><a href="#characters">Characters</a><a href="#loop">Loop</a><a href="#planning">Planning</a><a href="#cases">Cases</a><a href="#testing">Accessibility</a><a href="#evidence">Evidence</a><a href="#lessons">Lessons</a>
-  </nav>
+  <nav class="toc" aria-label="Case study sections"><a href="#play">Play</a><a href="#loop">How it plays</a><a href="#cases">Letters</a><a href="#planning">Stamps</a><a href="#world">World</a><a href="#testing">Fixes</a></nav>
 </div></header>
 
 <main>
+
 <section class="hero" id="overview"><div class="wrap">
-  <p class="eyebrow">Two-player cooperative puzzle game · 2026</p>
   <h1>A post office for two, where neither desk can deliver alone.</h1>
-  <div class="lede">
-    <p>Unlikely Mail is a cooperative puzzle game for two people in two browsers. One player is the <strong>Correspondence Clerk</strong>, who reads strange letters addressed to places that probably should not exist. The other is the <strong>Directory Archivist</strong>, who holds the records that say where those places are and what it costs to reach them. They cannot see each other's desk. To deliver a letter, they have to talk.</p>
-    <p>I conceived, designed and art-directed the game for Handshake's multiplayer game challenge and built it as a hosted MVP, with AI coding tools doing the implementation. The current version has six authored cases, three curated shift templates and a shared, limited supply of stamps that the two players have to plan around together.</p>
-  </div>
-  <dl class="meta">
-    <div><dt>My role</dt><dd>Creator, product designer, UX/UI designer, visual designer, art director</dd></div>
-    <div><dt>AI collaboration</dt><dd>Code by Codex and Claude, artwork generated with ChatGPT, all under my direction and review</dd></div>
-    <div><dt>Stack</dt><dd>React, Vite, TypeScript, Supabase, Cloudflare Pages</dd></div>
-    <div><dt>Documented timeline</dt><dd>October 8 to 21, 2026</dd></div>
-    <div><dt>Status</dt><dd>Six-case MVP on hosted staging. Production stays on the earlier three-case build.</dd></div>
+  <div class="lede"><p>Unlikely Mail is a co-op puzzle game played in two browsers. One person reads a strange letter. The other has the records that say where it goes. Neither can see the other’s screen, so they have to talk.</p></div>
+  <dl class="meta m4">
+    <div><dt>My role</dt><dd>Concept, game and product design, UX and UI, art direction</dd></div>
+    <div><dt>AI collaboration</dt><dd>Codex and Claude wrote the code. ChatGPT generated the artwork. I directed and reviewed all of it.</dd></div>
+    <div><dt>Timeline</dt><dd>Two weeks, October 2026, for Handshake’s multiplayer game challenge</dd></div>
+    <div><dt>Result</dt><dd>A playable six-letter MVP. AI agents played full shifts, then I tested it with friends.</dd></div>
   </dl>
-  <figure class="hero-art"><img src="a/cover.webp" width="1500" height="1000" alt="Unlikely Mail cover: the Clerk's and Archivist's desks shown as two tilted cards, the prairie dog and grouse characters at either edge, four commemorative stamps with a Form 7½ postmark, and the line The mail must go through."><figcaption><b>Handshake cover.</b> Built from real workstation captures, the approved character renders and four of the game's twelve stamp designs.</figcaption></figure>
-</div></section>
-
-<section class="band glance" id="glance"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">At a glance</p>
-    <h2>Three decisions that shaped the game.</h2>
-  </div>
-  <ol class="decisions">
-    <li>
-      <span class="dnum">01</span>
-      <h3>Split the knowledge so both players are needed</h3>
-      <p class="dwhat">The Clerk sees the letter and stamps. The Archivist sees the directory, routing rules and shift postage. Neither screen holds the answer, so every delivery takes a conversation.</p>
-      <p class="dresult"><b>Result</b> A full recorded two-player shift on staging: 3 of 3 letters delivered, 0 mistakes, both roles doing real work.</p>
-      <a class="dlink" href="#loop">See the interaction model</a>
-    </li>
-    <li>
-      <span class="dnum">02</span>
-      <h3>Give the pair a shared resource to plan around</h3>
-      <p class="dwhat">Five shared 10¢ stamps for postage that costs more, plus one optional adjustment the Archivist can research. Six authored cases rotate through three shift templates.</p>
-      <p class="dresult"><b>Result</b> 18 supported shift orders, with all 36 valid stamp plans checked for solvability on PostgreSQL.</p>
-      <a class="dlink" href="#planning">See the cooperative mechanics</a>
-    </li>
-    <li class="d-a11y">
-      <span class="dnum">03</span>
-      <h3>Let accessibility testing reshape the interface</h3>
-      <p class="dwhat">I replaced overhead camera views with a fixed eye-level view, and fixed what testing found: lost keyboard focus, a Send button that ignored clicks during sync, small targets and mobile overlap.</p>
-      <p class="dresult"><b>Result</b> Focus now lands on the result after 8 key actions, key controls are at least 44 px, Escape closes menus, and both roles fit at 390 and 360 px wide (emulated, not yet on a physical phone).</p>
-      <a class="dlink" href="#testing">See the accessibility fixes</a>
-    </li>
-  </ol>
-</div></section>
-
-<section class="band" id="question"><div class="wrap cols">
-  <div>
-    <p class="eyebrow">The design problem</p>
-    <p class="question">How do you design a cooperative game where communication is essential, but neither player feels like they are simply waiting for instructions?</p>
-  </div>
-  <div class="prose">
-    <p>I did not start with a formal research hypothesis. I started with a feeling I wanted two people to share: the small, specific satisfaction of figuring something out together that neither of you could have figured out alone. The product requirements I wrote put it as a north star in the players' own words, <strong>"We actually figured that out together."</strong></p>
-    <p>That goal set the constraints for everything else. Knowledge had to be split so that each player held something the other needed. Each role had to have real work to do, not just a screen to read aloud. Neither player could be allowed to solve a case alone. And because the premise is a bureaucracy that delivers mail to impossible places, the rules had to be playful without becoming a wall of forms. The world could be strange. The interface could not be confusing.</p>
+  <div class="hero-art play" id="play"><div class="stage"><img src="a/cover.webp" width="2400" height="1600" alt="Unlikely Mail cover: the two players’ desks as tilted cards, a prairie dog and a grouse at either edge, four stamps, and the line The mail must go through."></div>
+    <div class="play-row"><button type="button" class="play-btn" id="go">Play both desks</button><p>Three letters, a few minutes. The real game needs two people, so this version puts both desks on one screen for you. Nothing is saved. <a href="play/index.html" target="_blank" rel="noopener">Open it full screen</a></p></div>
   </div>
 </div></section>
-
-<section class="band" id="world"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Art direction</p>
-    <h2>Building a world you can sit inside.</h2>
-  </div>
-  <div class="prose">
-    <p>The world began with real, very remote post offices: the kind of small civic building that still has a counter and a stack of forms. I wanted the game to feel like one of those places rendered as a handmade miniature, as if you were looking into a hobbyist's scale model with its front wall removed. The direction I locked on October 8 described it as 95 percent ordinary civic building and 5 percent quietly impossible.</p>
-    <p>One of those buildings I knew long before this project. I lived in Kadoka, South Dakota, for three years, so when the miniature needed an architectural direction, I started from a post office I already knew rather than one I found through research. What I carried over was the building itself: a low rectangular box with horizontal banded masonry, a metal roofline, a plain entrance and one distinctive rounded corner. It looks like it was built to do a job, and I wanted that seriousness underneath all the whimsy.</p>
-  </div>
-
-  <figure class="inspire" aria-label="Architectural inspiration comparison">
-    <div class="inspire-grid">
-      <div class="inspire-col">
-        <span class="inspire-tag">The real building · Kadoka, South Dakota</span>
-        <div class="frame mapframe"><iframe src="https://www.google.com/maps/embed?pb=!4v1792685012861!6m8!1m7!1sNIiarJ0jm_FCGaRPLjfcDA!2m2!1d43.83269811442067!2d-101.5101819345758!3f264.03122!4f-2.437775000000002!5f0.7820865974627469" title="Google Street View of the Kadoka, South Dakota post office" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=1001%20Main%20St%2C%20Kadoka%2C%20SD%2057543&amp;query_place_id=ChIJV83pNOxXfocRy4aetInWWf4">Open in Google Maps</a>
-      </div>
-      <div class="inspire-col">
-        <span class="inspire-tag">Approved miniature render · Unlikely Mail</span>
-        <div class="frame"><img src="a/extboard.webp" width="631" height="405" alt="Approved miniature render of the Unlikely Mail post office: a low building with a rounded corner, corrugated metal roofline, forest green upper band over cream masonry, an Unlikely Mail sign, a green door with an Open sign and a bench out front."></div>
-      </div>
-    </div>
-    <figcaption class="inspire-cap">From memory to miniature. Having lived in Kadoka for three years, I drew on the familiar architecture of its post office when developing the fictional world of Unlikely Mail.</figcaption>
-  </figure>
-
-  <figure class="fig"><div class="frame"><img src="a/cutaway.webp" width="1400" height="788" alt="Final two-room cutaway with the front wall removed: the Correspondence Room counter and pigeonholes on the left, the Directory and Archive room with map and filing cabinets on the right, separated by a wall with a brass tube passing through it."></div><figcaption><b>Final two-room cutaway.</b> The front wall comes off to reveal two separate workspaces joined by one tube. This is the environment players see on the landing page and in the lobby.</figcaption></figure>
-
-  <div class="keep">
-    <div><h4>What we kept</h4><p>The low rectangular footprint, the single rounded corner, the horizontal banding between an upper and lower wall, the corrugated metal roofline, the plain entrance and restrained windows, and the roadside civic scale.</p></div>
-    <div><h4>What we reinterpreted</h4><p>Blue and white became forest green over warm cream. The federal signage became an original Unlikely Mail sign; the art direction I handed off prohibited the town name, its ZIP code, USPS marks and the eagle emblem. The real building became a handmade model photographed as if through a macro lens. Unlikely Mail is a fictional post office and is not set in Kadoka.</p></div>
-    <div><h4>Why two asymmetric rooms</h4><p>A real post office of that size is mostly one open room. The Clerk and the Archivist hold deliberately different information, so I gave them physically different places to work: a public counter for correspondence and a separate records room for research and routing. The tube through the dividing wall is the only way a slip travels between desks, which makes the game's central rule visible.</p></div>
-  </div>
-
-  <h3>Moving the camera to eye level</h3>
-  <div class="prose" style="margin-top:18px">
-    <p>Early room exploration used top-down and three-quarter overhead views, the kind common in management and miniature games. I found that treatment uncomfortable and visually disorienting, and I suspected I would not be the only one. I replaced it with a locked, straight-on dollhouse cutaway at roughly room height, with no orbiting, panning, parallax or camera movement during play. Close inspection happens in flat, readable overlays rather than by moving the camera toward an object.</p>
-    <p>This was an accessibility decision before it was an aesthetic one, and it turned out to suit the world. A fixed frontal view reads like a museum display or a stage set. Each player gets a stable picture of their own room, and both rooms share one camera standard, so they feel like halves of the same building.</p>
-  </div>
-  <figure class="fig"><div class="frame"><img src="a/board.webp" width="1400" height="933" alt="Approved two-room direction board: the green exterior, the full cutaway with its tube, close views of the correspondence and archive rooms, and material swatches."></div><figcaption><b>Approved two-room direction board, October 8.</b> Exterior, full cutaway, each room and the material palette. The board's slight photographic angle was illustrative; gameplay uses the frontal view.</figcaption></figure>
-
-  <h3>A desk first, a scene second</h3>
-  <div class="prose" style="margin-top:18px">
-    <p>An early version led with a large scenic illustration and layered the controls onto and beneath it. It was pretty, but it read as a hero image with a form attached, and players had to look past the art to find the letter, the stamps and the tube.</p>
-    <p>I reworked the layout around the desk as a working surface. The room art moved to the side, at a size that still sets the mood, and the work panel became the center of attention, with a tab for each station. Status such as <strong>Tube ready</strong> and <strong>Slip collected</strong> is anchored to the room art, so the picture stays meaningful rather than decorative.</p>
-  </div>
-  <div class="evo">
-    <figure><span class="tag">Earlier · light theme</span><div class="frame"><img src="a/w1.webp" width="1200" height="675" alt="Earlier light-theme Clerk desk with a Daylight toggle, the room picture top left and letter, slip and three destination stamps in a row below."></div><figcaption>Daylight toggle, a picture above a strip of controls, and the first stamp choice: one stamp per destination.</figcaption></figure>
-    <figure><span class="tag">MVP workstation · dark</span><div class="frame"><img src="a/w2.webp" width="1200" height="750" alt="Dark-theme Clerk desk with the room picture centered above a tabbed work surface showing the twelve commemorative stamps."></div><figcaption>Permanent dark theme and a tabbed work surface, with the scene still stacked on top.</figcaption></figure>
-    <figure><span class="tag">Final polish · desk first</span><div class="frame"><img src="a/w3.webp" width="1440" height="900" alt="Final Clerk desk: the room art on the left with a Slip collected label and the work panel on the right showing stamps and a Postage matches status."></div><figcaption>Scene and work surface side by side. Captured from a local review build, which labels itself in the top bar.</figcaption></figure>
-  </div>
-
-  <h3>A civic interface, not a parchment one</h3>
-  <div class="prose" style="margin-top:18px">
-    <p>Some explorations drifted toward overly parchment-colored screens that looked like a generic AI-generated interface rather than a post office. I rejected that direction, made a dark navy interface permanent on October 9 and applied a full brand standard on October 11.</p>
-    <p>The system is restrained on purpose: navy surfaces, postal green for confirmation and progress, a soft gold reserved for keyboard focus, and paper texture only where something really is paper, such as the letter, the slip and the stamps. Typography has jobs. A serif sets the letters and the voice of the world, a sans serif handles instructions and controls, and a typewriter face is used for forms and slips. I raised instructions and primary actions to a 16 pixel minimum so the bureaucracy would never be the hard part to read.</p>
-    <p>The balance I wanted is that the world gets to be odd and the interface never does. A letter can be addressed to a house that is always a day behind, but the button that sends the slip should look and behave like a button.</p>
-  </div>
-</div></section>
-
-<section class="band" id="characters"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Characters</p>
-    <h2>Two characters who give the procedure a face.</h2>
-  </div>
-  <div class="prose">
-    <p>My first visual direction said no animal characters. I wanted the building to carry the charm on its own. Once the workstations worked, though, the game felt procedural in a way I did not like: two people filling in forms for each other. The roles needed someone to be.</p>
-    <p>I chose a prairie dog for the Clerk and a grouse for the Archivist. The Clerk carries a satchel of letters and holds one up to read; the Archivist holds a thick ledger with notes tucked inside. I approved both on October 14. I did not draw them myself. I art-directed ChatGPT, which generated the images: I wrote the direction, judged each result and asked for revisions until the characters felt right. What I was steering toward was domestic warmth and gentle eccentricity, characters who seem to have a life outside the counter, without imitating anyone else's characters or tipping the world into a toy aisle. The same process produced two treatments of each character, an illustrated portrait and a soft miniature render.</p>
-  </div>
-  <div class="cast">
-    <figure><img src="a/cp.webp" width="480" height="480" alt="Illustrated portrait of the prairie dog Clerk with a waistcoat and satchel, reading a letter."><figcaption><b>Clerk portrait.</b> Illustrated, with restrained color.</figcaption></figure>
-    <figure><img src="a/ap.webp" width="480" height="480" alt="Illustrated portrait of the grouse Archivist wearing a coat and holding a ledger."><figcaption><b>Archivist portrait.</b> Used on lobby role cards.</figcaption></figure>
-    <figure><img src="a/cm.webp" width="560" height="560" alt="Soft miniature render of the prairie dog Clerk with a felt-like texture, blue waistcoat and leather satchel."><figcaption><b>Clerk miniature.</b> Static render for the hero.</figcaption></figure>
-    <figure><img src="a/am.webp" width="560" height="560" alt="Soft miniature render of the speckled grouse Archivist in a green coat holding a red ledger."><figcaption><b>Archivist miniature.</b> Placed beside the building.</figcaption></figure>
-  </div>
-  <div class="assets">
-    <div><h4>Illustrated portraits</h4><p>Lobby role cards, cropped tightly at small sizes where line and expression matter more than volume.</p></div>
-    <div><h4>Transparent assets</h4><p>Cut-out PNG and WebP files, so each figure can sit on the navy interface or over the building without a box around it.</p></div>
-    <div><h4>Miniature renders</h4><p>Stand either side of the post office in the landing hero. They are static images, not animated or playable 3D models.</p></div>
-    <div><h4>Role integration</h4><p>Whoever starts a shift is the Clerk and whoever joins is the Archivist. I chose not to add a role picker for the MVP.</p></div>
-    <div><h4>Responsive scaling</h4><p>I compared alternative sizing treatments across six screen sizes from 360 by 800 to 1920 by 1080, and approved figures at 40 percent of the hero height on desktop, 42.5 on tablet and 47.5 on mobile.</p></div>
-  </div>
-  <div class="hero-pair">
-    <figure><div class="frame"><img src="a/herodesk.webp" width="1200" height="758" alt="Desktop landing page: headline The mail must go through, the two-room cutaway below it, and the two miniature characters standing at its lower corners."></div><figcaption><b>Landing hero, desktop.</b> Approved sizing review at 1440 by 900.</figcaption></figure>
-    <figure><div class="frame"><img src="a/heromob.webp" width="375" height="760" alt="Mobile landing page with the headline above the cutaway and both characters visible."></div><figcaption><b>Live, 390 wide.</b></figcaption></figure>
-  </div>
-  <div class="prose" style="margin-top:28px"><p>The characters did something the mechanics could not. They gave each role an identity players can take on, so "you be the Clerk" means something before anyone has read a rule.</p></div>
-</div></section>
-
 <section class="band" id="loop"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Interaction model</p>
-    <h2>How a delivery works.</h2>
-  </div>
   <div class="cols">
-    <div class="prose">
-      <p>A shift is three letters. Two people join the same room with a short room code. The creator becomes the Clerk and the second player becomes the Archivist.</p>
-      <p><strong>Role privacy is the core of the design.</strong> Neither screen contains the answer. The Clerk has the human details and the Archivist has the institutional ones, and the right destination is the one where both sets of facts agree. That split is what makes the conversation necessary rather than polite.</p>
-    </div>
+    <div><h2>Give each player half the answer</h2><div class="prose" style="margin-top:24px"><p>Plenty of co-op games end up with one person deciding and the other clicking. I wanted both people to feel, in the words I wrote into the requirements, <strong>“We actually figured that out together.”</strong></p><p>So the Clerk gets the human details and the Archivist gets the institutional ones. The right address is the only place where both sets of facts agree.</p></div></div>
     <ol class="loop">
-      <li><span class="who c">Clerk</span><span>Opens an incoming letter. It is personal and never names its destination outright.</span></li>
-      <li><span class="who a">Archivist</span><span>Searches a directory of twelve records, several plausible for any letter.</span></li>
-      <li><span class="who b">Both</span><span>Talk it through until they agree which record matches.</span></li>
-      <li><span class="who a">Archivist</span><span>Investigates and confirms that destination's routing condition.</span></li>
-      <li><span class="who b">Both</span><span>Agree a postage plan for the shift and each acknowledge it.</span></li>
+      <li><span class="who c">Clerk</span><span>Opens a letter that never names its destination.</span></li>
+      <li><span class="who a">Archivist</span><span>Searches twelve records. Several look right.</span></li>
+      <li><span class="who b">Both</span><span>Talk until one record fits every detail.</span></li>
       <li><span class="who a">Archivist</span><span>Sends an authorization slip through the pneumatic tube.</span></li>
-      <li><span class="who c">Clerk</span><span>Collects the slip, matches its postage exactly with stamps and dispatches.</span></li>
-      <li><span class="who b">Both</span><span>See the result and move on to the next letter.</span></li>
+      <li><span class="who c">Clerk</span><span>Matches the postage with stamps and sends the letter off.</span></li>
     </ol>
   </div>
-  <div class="privacy">
-    <div><h4 style="color:var(--green)">The Clerk sees</h4><ul><li>The letter and its sender</li><li>The shared stamp supply</li><li>The incoming slip and the dispatch counter</li></ul></div>
-    <div><h4 style="color:var(--arch)">The Archivist sees</h4><ul><li>The full directory of records</li><li>Routing regulations and conditions</li><li>The shift manifest of postage totals, which the Clerk does not</li></ul></div>
-  </div>
-  <figure class="fig annot-fig">
-    <div class="frame annot"><img src="a/w3.webp" width="1440" height="900" alt="Clerk desk annotated with five numbered points.">
-      <span class="pin" style="left:25.5%;top:54%">1</span><span class="pin" style="left:61%;top:17%">2</span><span class="pin" style="left:67%;top:52%">3</span><span class="pin" style="left:57%;top:93%">4</span><span class="pin" style="left:91%;top:85%">5</span>
-    </div>
-    <ol class="notes" aria-label="Annotations">
-      <li><b>1</b><span>Room art stays visible and carries live status such as Slip collected.</span></li>
-      <li><b>2</b><span>One tab per station keeps each step on a single, predictable surface.</span></li>
-      <li><b>3</b><span>Twelve interchangeable 10¢ designs. The art is decorative; only the count matters.</span></li>
-      <li><b>4</b><span>The envelope summary states the slip's destination and whether postage matches.</span></li>
-      <li><b>5</b><span>Dispatch sits in a fixed position so adding a stamp no longer moves it.</span></li>
-    </ol>
-    <figcaption><b>Clerk desk, final polish build.</b> Local review capture at 1440 by 900.</figcaption>
-  </figure>
-  <figure class="fig"><div class="frame"><img src="a/archres.webp" width="1280" height="720" alt="Archivist Directory Desk with the archive room art on the left and, on the right, the five-stamp planning note, a shift manifest listing three deliveries and a collapsed routing regulations disclosure."></div><figcaption><b>Archivist desk.</b> The shift manifest and routing regulations live only here. Captured during local cooperative-postage testing, October 14.</figcaption></figure>
-</div></section>
-
-<section class="band" id="planning"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Cooperative mechanics</p>
-    <h2>Giving the players something to plan.</h2>
-  </div>
-  <div class="cols">
-    <div class="prose">
-      <p>The first playable game had three fixed deliveries in a fixed order and a simple stamp choice, one illustrated stamp per destination. A later version, which is still the one in production, let the Clerk build exact postage from twelve decorative 10¢ designs. Both worked. Neither gave the players much to decide together once the address was found. The Archivist named a destination, the Clerk stamped it, and the second half of every delivery was a formality.</p>
-      <p>On October 14 I introduced cooperative postage planning. Each shift now has <strong>five shared 10¢ stamps</strong> for three deliveries whose standard postage adds up to more than that. The Archivist can research a routing condition that allows <strong>one authorized postage adjustment per shift</strong>, and using it is optional.</p>
-    </div>
-    <div class="prose">
-      <p>I want to be candid about the first version. With three fixed letters there were exactly two valid plans, and both saved the same 10¢ by using the adjustment on a different letter. I treated that release as a test of whether the planning step produced conversation at all, not as a deep strategy system. It needed variety to become one, which is what the replayability work set out to add.</p>
-      <div class="ledger" aria-label="First planning version">
-        <span>STANDARD POSTAGE &nbsp;10¢ + 20¢ + 30¢ = <b>60¢</b></span>
-        <span>SHARED SUPPLY &nbsp;&nbsp;&nbsp;5 × 10¢ = <b>50¢</b></span>
-        <span>PLAN A &nbsp;10 · 10 · 30 &nbsp;&nbsp;PLAN B &nbsp;10 · 20 · 20</span>
-      </div>
-    </div>
-  </div>
-  <ul class="mech">
-    <li><strong>Planning before spending</strong>Both players acknowledge a postage plan for the whole shift, so the first stamp is a shared decision.</li>
-    <li><strong>Research with a purpose</strong>The Archivist confirms each destination's routing condition before an authorization goes out, which decides whether the adjustment can apply.</li>
-    <li><strong>Revisable paperwork</strong>The Clerk can ask for a revised slip and the Archivist can reissue it through the tube.</li>
-    <li><strong>Exact dispatch</strong>Postage must match the slip. Placing a stamp reserves it, removing it returns it, and only a correct dispatch consumes it.</li>
-    <li><strong>Private forward knowledge</strong>Upcoming postage is visible only to the Archivist, so the Clerk depends on a colleague to plan ahead.</li>
-    <li><strong>A server that protects the shift</strong>An authorization that would leave the rest of the shift impossible is refused, so a bad early choice cannot quietly trap the players.</li>
-  </ul>
-  <div class="grid3 fig">
-    <figure><div class="frame"><img src="a/cond.webp" width="390" height="844" alt="Archivist mobile view of the Cloud Conservatory record with Condition details expanded and a Confirm routing condition button."></div><figcaption><b>Archivist, 390 wide.</b> Confirm the routing condition before sending.</figcaption></figure>
-    <figure><div class="frame"><img src="a/auth.webp" width="689" height="853" alt="Clerk tube panel showing the planning acknowledgment buttons and an approved authorization slip for Cloud Conservatory listing a shared weather bag and allowance."></div><figcaption><b>Clerk, tube.</b> The plan acknowledgment and an approved slip using the adjustment.</figcaption></figure>
-    <figure><div class="frame"><img src="a/stamps.webp" width="360" height="800" alt="Clerk mobile stamp grid with twelve 10 cent designs and a Dispatch letter button showing postage matches."></div><figcaption><b>Clerk, 360 wide.</b> Exact postage, ready to dispatch.</figcaption></figure>
+  <div class="grid2 fig">
+    <figure><div class="frame"><img src="a/desk-clerk.webp" width="2000" height="1139" loading="lazy" alt="The Clerk’s desk: room art on the left, an open letter called A Letter for Tomorrow on the right"></div><figcaption><b>The Clerk’s desk.</b> The only place the letter shows up.</figcaption></figure>
+    <figure><div class="frame"><img src="a/desk-arch.webp" width="2000" height="1139" loading="lazy" alt="The Archivist’s desk: a records room on the left, the directory open to Cloud Conservatory on the right"></div><figcaption><b>The Archivist’s desk.</b> Twelve records, their rules and their rates.</figcaption></figure>
   </div>
 </div></section>
-
 <section class="band paper" id="cases"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Replayability and narrative</p>
-    <h2>Six letters, eighteen shifts.</h2>
-  </div>
-  <div class="prose">
-    <p>I expanded the game to six cases. The original three stayed exactly as written: A Letter for Tomorrow, delivered to Tomorrow House; The Rain Collector, delivered to the Cloud Conservatory; and The Lighthouse Keeper, delivered to the Sunken Lighthouse. Three new cases were designed to ask for different kinds of reasoning.</p>
-  </div>
+  <div class="sec-head"><h2>Ordinary letters to impossible places</h2><div class="prose"><p>The bureaucracy is absurd, so the people had to be real. If the letters were whimsical too, the whole thing would be a joke. These are the three newest of the six.</p></div></div>
   <div class="letters">
-    <article class="letter">
-      <span class="form">Case 04 · Railway branch</span>
-      <h4>The Last Stop</h4>
-      <blockquote>"Mum says they've taken the station off the timetable. I don't suppose that changes much about Thursdays."</blockquote>
-      <p>Elsie writes to her grandfather about the weekly crossword. The case is about being remembered after the timetable has moved on.</p>
-      <p class="records">Three Bell records: an active station with an Ada Bell, a closed crossing kept by Arthur Bell, and a retired station whose parcels desk is still registered to A. Bell and still collects every Thursday. Only one fits every detail.</p>
-    </article>
-    <article class="letter">
-      <span class="form">Case 05 · Intercounty register</span>
-      <h4>The House Between Mile Markers</h4>
-      <blockquote>"East County says to turn back at their last marker. West County says your house is before their first one."</blockquote>
-      <p>June writes to Winnie about returning a blue casserole dish, and mentions that both counties send Winnie a bill.</p>
-      <p class="records">Each county route looks right and each excludes her house. The answer is a separate intercounty registration, which means telling who collects an assessment apart from who delivers.</p>
-    </article>
-    <article class="letter">
-      <span class="form">Case 06 · Department of Mislaid Things</span>
-      <h4>The Unclaimed Apology</h4>
-      <blockquote>"You were right about what happened. I knew it then, too. I should have said so."</blockquote>
-      <p>A short apology from A. to M., filed as a personal effect. We rewrote it to be shorter and less articulate, like a letter started many times. It never says what happened or whether M. forgives anyone.</p>
-      <p class="records">Property returns, the register of M. Ellis's annual inquiries, and the correspondence desk where the letter belongs all share one file number.</p>
-    </article>
+    <article class="letter"><h4>The Last Stop</h4><blockquote>“Mum says they’ve taken the station off the timetable. I don’t suppose that changes much about Thursdays.”</blockquote><p>Three stations have a Bell on file. One is retired, but its parcels desk still collects every Thursday.</p></article>
+    <article class="letter"><h4>The House Between Mile Markers</h4><blockquote>“East County says to turn back at their last marker. West County says your house is before their first one.”</blockquote><p>Both county routes look right, and both leave her house out.</p></article>
+    <article class="letter"><h4>The Unclaimed Apology</h4><blockquote>“You were right about what happened. I knew it then, too. I should have said so.”</blockquote><p>We kept cutting this one until it read like a letter someone had started many times. It never says what happened.</p></article>
   </div>
-  <div class="prose" style="margin-top:40px">
-    <p>The personal stories are understated so the institutions can be absurd around them. If the letters were whimsical too, the cases would turn into jokes. Because Elsie, June and A. sound like real people writing ordinary letters, the bureaucracy reads as gently ridiculous, and the delivery feels like it matters.</p>
-  </div>
-  <div class="counts" aria-label="Replayability structure">
-    <div><b>6</b><span>authored cases</span></div>
-    <div><b>3</b><span>curated templates of three cases</span></div>
-    <div><b>6</b><span>orders per template</span></div>
-    <div><b>18</b><span>supported ordered shifts</span></div>
-    <div><b>36</b><span>valid postage allocations across those shifts</span></div>
-  </div>
-  <div class="prose" style="margin-top:28px">
-    <p>Those numbers describe supported combinations, not content. There are six stories, not eighteen, and thirty-six allocations are not thirty-six distinct puzzles. What the structure buys is variation I could author and verify: each shift changes which letters appear, in what order, at what price and where the adjustment is worth using, and every supported combination was checked to be solvable. I chose that over procedural generation because a handwritten letter is the heart of each case, and I would rather have six letters I trust than an endless supply I cannot read.</p>
-  </div>
-  <figure class="fig" style="max-width:420px"><div class="frame"><img src="a/laststop.webp" width="674" height="834" alt="Result screen reading Right where it belongs, Delivered to A. Bell, Thursday collection completed, three letters delivered and zero mistakes."></div><figcaption><b>The Last Stop, delivered.</b> Local replayability build, October 19.</figcaption></figure>
 </div></section>
-
+<section class="band" id="planning"><div class="wrap">
+  <div class="cols">
+    <div><h2>The second half was a formality, so I made stamps scarce</h2></div>
+    <div class="prose"><p>In the first version, once you’d worked out the address, the Archivist named it and the Clerk stamped it. There was nothing left to talk about.</p><p>Now the pair shares five 10¢ stamps for three letters that can cost 60¢. The Archivist can look for a rule that lowers one letter’s postage, but only once per shift. They have to agree on a plan before anyone spends a stamp.</p>
+    <div class="ledger"><span>Full postage &nbsp;10¢ + 20¢ + 30¢ = <b>60¢</b></span><span>What you have &nbsp;5 × 10¢ = <b>50¢</b></span></div>
+    <p>Six letters rotate through 18 possible shifts. Automated checks confirmed that every one can be solved, so a bad draw never traps the players.</p></div>
+  </div>
+  <div class="grid3 fig phones">
+    <figure><div class="frame"><img src="a/ph-send.webp" width="900" height="1754" loading="lazy" alt="Archivist on a phone-size screen: a message says the slip was sent and the Clerk handles the postage from here"></div><figcaption>The Archivist sends a slip.</figcaption></figure>
+    <figure><div class="frame"><img src="a/ph-slip.webp" width="900" height="1754" loading="lazy" alt="Clerk on a phone-size screen: an approved slip for Cloud Conservatory, postage lowered from 20 to 10 cents"></div><figcaption>The slip arrives, 10¢ cheaper.</figcaption></figure>
+    <figure><div class="frame"><img src="a/ph-stamps.webp" width="900" height="1754" loading="lazy" alt="Clerk on a phone-size screen: twelve stamp designs and a Dispatch letter button"></div><figcaption>The Clerk matches the postage.</figcaption></figure>
+  </div>
+</div></section>
+<section class="band" id="world"><div class="wrap">
+  <div class="cols">
+    <div><h2>I already knew this post office</h2></div>
+    <div class="prose"><p>I lived in Kadoka, South Dakota, for three years. Its post office is a low box with banded masonry, a metal roofline and one odd rounded corner. It looks like it was built to do a job, and I wanted that seriousness under all the whimsy. The game isn’t set there, but the building came with me. <a href="https://www.google.com/maps/search/?api=1&amp;query=1001%20Main%20St%2C%20Kadoka%2C%20SD%2057543" target="_blank" rel="noopener">See the real one on Google Maps</a>.</p><p>My early rooms used the tilted overhead view you see in a lot of management games. It made me dizzy, and I guessed I wasn’t the only one. Now you look straight in, like a dollhouse, and the camera never moves.</p></div>
+  </div>
+  <figure class="fig"><div class="frame"><img src="a/cutaway.webp" width="1672" height="941" loading="lazy" alt="The miniature post office with its front wall removed: a mail counter on the left, a records room on the right, joined by a brass tube through the wall"></div><figcaption><b>Two rooms, one tube.</b> The wall between them is the rule of the game.</figcaption></figure>
+  <div class="cast two"><figure><img src="a/cm.webp" width="900" height="900" loading="lazy" alt="Miniature prairie dog in a blue waistcoat with a leather satchel"><figcaption><b>The Clerk</b></figcaption></figure><figure><img src="a/am.webp" width="900" height="900" loading="lazy" alt="Miniature speckled grouse in a green coat holding a red ledger"><figcaption><b>The Archivist</b></figcaption></figure>
+  <div class="prose"><p>My first direction said no animals. Then the desks worked, and it still felt like two people filling in forms for each other. The roles needed someone to be. I chose a prairie dog and a grouse, wrote the direction, and sent ChatGPT’s versions back until they felt like they had lives outside the counter.</p></div></div>
+</div></section>
 <section class="band" id="testing"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Accessibility and usability</p>
-    <h2>Where testing changed the design.</h2>
-  </div>
-  <div class="prose"><p>Much of the iteration came from testing, including two-player sessions where an AI agent drove both browsers and recorded what happened. These are the changes I care most about.</p></div>
-  <div style="margin-top:32px">
-    <div class="fix">
-      <div><h4>Keyboard focus was getting lost</h4><p>Sending or collecting a slip returned focus to the top of the page, which strands anyone using a keyboard. We fixed focus after sending and collecting slips, adding and removing stamps, dispatching, acknowledging plans, retrying a letter and moving to the next one. Each action now lands on the status message or heading that describes its result.</p></div>
-      <div style="display:grid;gap:18px">
-        <div class="ba">
-          <figure><span class="tag">Before · Collect</span><div class="frame"><img src="a/btube.webp" width="906" height="813" alt="Clerk tube panel before the fix, with a slip waiting to be collected and no focus target."></div></figure>
-          <figure><span class="tag after">After · Collect</span><div class="frame"><img src="a/atube.webp" width="906" height="813" alt="Clerk tube panel after the fix, with a gold focus outline on the tube terminal reading Slip collected."></div></figure>
-        </div>
-        <div class="ba" style="max-width:460px">
-          <figure><span class="tag">Before · Send</span><div class="frame"><img src="a/bsend.webp" width="390" height="844" alt="Archivist mobile view before the fix, with no focus on the sent message."></div></figure>
-          <figure><span class="tag after">After · Send</span><div class="frame"><img src="a/asend.webp" width="390" height="844" alt="Archivist mobile view after the fix, with a gold focus outline on the message Slip sent, the Clerk handles the postage from here."></div></figure>
-        </div>
-        <figcaption><b>Focus fix, October 15.</b> Local captures at 906 wide and 390 wide.</figcaption>
-      </div>
-    </div>
-    <div class="fix">
-      <div><h4>Send slip sometimes ignored a click</h4><p>Testing caught Send slip disabled for about 200 to 250 milliseconds while the game refreshed its data, so some clicks seemed to do nothing. We kept Send available during healthy read-only refreshes, left every write protected by the existing locks and server checks, and added no automatic retry.</p></div>
-      <div><h4>Dialogs, menus and targets</h4><p>The shift menu now closes on Escape and returns focus to where it came from. The leave confirmation traps focus correctly. Focus rings use one consistent gold token, and controls such as the room code and route selector have a 44 pixel minimum height.</p></div>
-    </div>
-    <div class="fix">
-      <div><h4>Mobile layout had real collisions</h4><p>At 390 and 360 pixels, Collect slip could sit half behind the sticky action bar. We gave it clear room, stabilized Dispatch so adding a stamp no longer shifts it, and raised two small disclosures to 44 pixels.</p></div>
-      <figure style="max-width:240px"><div class="frame"><img src="a/collect.webp" width="390" height="844" alt="Clerk mobile tube panel with the Collect slip button fully visible above the sticky action bar."></div><figcaption>Collect slip clear of the bar at 390 wide, after the October 21 polish.</figcaption></figure>
-    </div>
-  </div>
-  <p class="limit">These mobile checks ran at phone widths in desktop browsers. No physical phone was tested, so touch behavior on real devices is still unverified.</p>
-
-  <h3>Keeping two browsers honest</h3>
-  <div class="prose" style="margin-top:18px">
-    <p>I made the product decisions and AI coding tools did the implementation, so my job included asking the right questions about reliability. Most of them were player questions in technical clothing. What happens when both players click at once? What happens if one of them loses Wi-Fi for a minute? Can a stale screen send an outdated slip?</p>
-    <p>The answers shaped the experience. Every action is checked by the server against the current version of the room, so a stale action is rejected with a plain message: "The desk has changed. Refresh and try again." Dispatch is protected against double clicks and concurrent windows. Realtime updates prompt an immediate sync, with polling as a fallback. If a player drops out, their colleague sees the shift paused rather than broken, and on return the shift picks up where it was. The Archivist's private manifest and research are kept out of the shared room data the Clerk's screen receives.</p>
-    <p>The biggest lesson was the difference between a feature that works and a release that is ready. Real time went into migration safety, preserving rooms already in progress, backup and restore planning and keeping staging and production separate. That work is why the six-case version runs on its own staging environment.</p>
-  </div>
+  <div class="sec-head"><h2>What changed because something felt wrong</h2></div>
+  <div class="fix"><div><h4>The art was in the way</h4><p>An early desk led with a big picture and tucked the controls underneath. It was pretty, and you had to look past it to find the letter. Now the work sits in the middle and the room keeps you company.</p></div><div class="ba"><figure><span class="tag">Earlier</span><div class="frame"><img src="a/w1.webp" width="1200" height="675" loading="lazy" alt="Earlier light desk: a large picture with small controls beneath it"></div></figure><figure><span class="tag after">Now</span><div class="frame"><img src="a/desk-clerk.webp" width="2000" height="1139" loading="lazy" alt="Final dark desk: work panel at the center, room art beside it"></div></figure></div></div>
+  <div class="fix"><div><h4>Keyboard players got lost</h4><p>Sending or collecting a slip threw keyboard focus back to the top of the page. Each action now lands on the message that tells you what happened.</p></div><div class="ba"><figure><span class="tag">Before</span><div class="frame"><img src="a/btube.webp" loading="lazy" alt="Tube panel with a slip waiting and nothing in focus"></div></figure><figure><span class="tag after">After</span><div class="frame"><img src="a/atube.webp" loading="lazy" alt="Tube panel after the fix: a gold outline sits on the message Slip collected"></div></figure></div></div>
+</div></section>
+<section class="band" id="next"><div class="wrap cols">
+  <div><h2>The hard part was knowing when to stop building</h2></div>
+  <div class="prose"><p>AI tools made every reliability question feel cheap to chase. Some of that mattered, like making sure two people can’t send the same letter twice. Some of it was me putting off the moment when other people would play.</p><p>The 142 automated tests and the AI-run shifts told me it works. Then a pair of friends played it. They liked it and finished, but they were confused at first. The route records had a lot of text that didn’t make sense to them, and no automated test was ever going to tell me that.</p><p><strong>I don’t want it to be easy. I want it to be figure-out-able.</strong> So clearer route records come first in version two, and then more pairs who’ve never seen it.</p></div>
 </div></section>
 
-<section class="band" id="evidence"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Testing and evidence</p>
-    <h2>What the evidence says, and what it does not.</h2>
-  </div>
-  <div class="prose"><p>I want every number here to mean what it says. Everything below is self-testing: my own play, AI-operated browser runs I directed, and automated suites. Playtesting with outside players is starting now, and no results are in yet.</p></div>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="Evidence table">
-    <table>
-      <thead><tr><th>Result</th><th>What it actually represents</th><th>Kind</th></tr></thead>
-      <tbody>
-        <tr><td>142 automated tests passed</td><td>Code-level checks on the final frontend polish build, run locally. They are not players.</td><td><span class="kind k-auto">Automated</span></td></tr>
-        <tr><td>All 18 orders and 36 allocations validated</td><td>Native PostgreSQL 17.6 campaigns covering cooperative postage, replayability and environment checks. The hosted staging database runs 17.11.</td><td><span class="kind k-auto">Automated</span></td></tr>
-        <tr><td>Hosted shifts completed 3 of 3</td><td>After the staging migration, four new-format rooms covering all three templates and one older-format room each delivered three of three; all six cases appeared.</td><td><span class="kind k-codex">AI-operated · Codex</span></td></tr>
-        <tr><td>Recorded shift, 0 mistakes</td><td>A side-by-side recording of both roles completing one template A shift on staging.</td><td><span class="kind k-ai">AI-operated · Claude</span></td></tr>
-        <tr><td>Realtime ahead of polling</td><td>The Clerk's screen showed Slip arrived about one second before its next scheduled poll.</td><td><span class="kind k-ai">AI-operated · Claude</span></td></tr>
-        <tr><td>Duplicate dispatch rejected</td><td>Two windows dispatching together produced one accepted and one rejected request; a fast triple click produced one dispatch.</td><td><span class="kind k-ai">AI-operated · Claude</span></td></tr>
-        <tr><td>Offline recovery kept progress</td><td>After about three minutes offline the colleague saw the paused state; on reconnection both desks were staffed again within a second, with the same identity and progress.</td><td><span class="kind k-ai">AI-operated · Claude</span></td></tr>
-        <tr><td>Existing rooms preserved</td><td>Rooms, plans and identities already on staging matched exactly after migration.</td><td><span class="kind k-codex">AI-operated · Codex</span></td></tr>
-        <tr><td>Mobile 390 and 360 wide</td><td>Both roles at phone widths in desktop browsers, with no horizontal overflow. No physical device.</td><td><span class="kind k-ai">Emulated</span></td></tr>
-        <tr><td>External playtests</td><td>Starting now with pairs who have not seen the game. No results yet.</td><td><span class="kind k-none">In progress</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="video">
-    <video controls muted playsinline preload="metadata" poster="a/poster.webp" width="1000" height="900"><source src="a/full-shift.mp4" type="video/mp4">Your browser cannot play this recording.</video>
-    <figcaption><b>One full shift, both desks at once.</b> Clerk on the left, Archivist on the right, recorded on staging on October 21. A time-lapse with one frame per action; the clock bar shows real time. 110 seconds, no sound.</figcaption>
-  </figure>
-</div></section>
-
-<section class="band" id="outcome"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Outcome</p>
-    <h2>A playable, hosted six-case MVP.</h2>
-  </div>
-  <div class="prose"><p>Unlikely Mail runs on its own staging environment, separate from the original production build, which still plays the earlier three fixed letters. The two have not been merged.</p></div>
-  <ul class="outs">
-    <li>The cooperative loop works end to end in two browsers, from room code to shift summary.</li>
-    <li>The Clerk and the Archivist are distinct roles with private information and real work on both sides.</li>
-    <li>The miniature post office, the characters and the civic interface give the game its own identity.</li>
-    <li>Eighteen supported shifts give returning players different letters, orders and postage decisions.</li>
-    <li>Keyboard, focus, target size and mobile issues found in testing were fixed and retested.</li>
-    <li>The layout holds from 1440 pixels down to 360.</li>
-  </ul>
-</div></section>
-
-<section class="band" id="lessons"><div class="wrap cols">
-  <div>
-    <p class="eyebrow">Reflection</p>
-    <p class="pull">The hardest part was knowing when to stop engineering.</p>
-  </div>
-  <div class="prose">
-    <p>Getting a multiplayer game to work was hard. Deciding when it worked well enough to stop was harder. Every reliability question had a more thorough answer available, and AI tools made each one feel cheap to pursue. Some of that work was essential, like making sure two people could never deliver the same letter twice. Some of it was me postponing the moment when other people would play the game.</p>
-    <p>I also kept cutting anything that let one player solve a case alone. Every time a screen gave away a little too much, the conversation got shorter. The game is at its best when both players are slightly unsure and have to ask.</p>
-    <p>And I learned how much work understatement does. The letters that land hardest are the plainest ones.</p>
-  </div>
-</div></section>
-
-<section class="band" id="next"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Roadmap</p>
-    <h2>What comes next.</h2>
-  </div>
-  <span class="planned">Planned · not built</span>
-  <ul class="next">
-    <li><strong>External playtesting</strong>, starting now with pairs who have never seen the game, focused on whether the planning step produces real discussion.</li>
-    <li><strong>Rebuilding the miniature world in Blender.</strong> The MVP is deliberately 2.5D, with generated room images and HTML controls on top. Modeling the post office in Blender is the next step toward a more physical, consistent world.</li>
-    <li><strong>More destinations and complications</strong>, including cases where using the adjustment early is the wrong call.</li>
-    <li><strong>More routing conditions</strong> and strategies that make the shared stamp supply matter more.</li>
-    <li><strong>Environmental storytelling</strong> and workstation interactions built into the room art, such as working the tube or the stamp drawer directly.</li>
-    <li><strong>Greater character involvement</strong>, including animation.</li>
-    <li><strong>Touch interactions</strong> verified on real phones, and longer-term progression across shifts.</li>
-  </ul>
-</div></section>
 </main>
 
-<footer><div class="wrap">
-  <span>Unlikely Mail case study · Jennifer Robertson</span>
-  <span><a href="#overview">Top</a> &nbsp;·&nbsp; <a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></span>
-</div></footer>
+<footer><div class="wrap"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/schlosselectronics" target="_top">Next: SCHLOSS 3232</a></nav></div><div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#overview">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></div></footer>
+<script>if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>{a.removeAttribute('target');a.removeAttribute('data-home')})</script>
 
+<script>{
+/* The sample loads only when asked. On phones it opens over the page. */
+const box=document.getElementById('play'),go=document.getElementById('go'),st=box.querySelector('.stage'),im=st.querySelector('img');let f,x;
+const shut=()=>{box.classList.remove('on');f.remove();x.remove();f=null;im.hidden=false;document.documentElement.style.overflow='';go.textContent='Play both desks';go.focus()};
+go.onclick=()=>{if(f)return shut();f=document.createElement('iframe');f.src='play/index.html';f.title='Unlikely Mail, playable sample with both desks';x=document.createElement('button');x.type='button';x.className='shut';x.textContent='Close the game';x.onclick=shut;im.hidden=true;st.prepend(x,f);box.classList.add('on');go.textContent='Put it away';const small=matchMedia('(max-width:760px)').matches;if(small){document.documentElement.style.overflow='hidden';x.focus()}else st.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&f)shut()});
+}</script>
 </body>
 </html>

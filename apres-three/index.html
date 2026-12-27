@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Après Three Case Study</title>
-<meta name="description" content="Après Three case study by Jennifer Robertson: an illustrated digital birthday invitation with a snowball RSVP, ambient snow, and a private-by-default reply flow. Includes a live interactive demo.">
+<title>Après Three | Jennifer Robertson</title>
+<meta name="claude:search" content="Design case study for Après Three, an illustrated ski-poster party invitation. Readers can play the invitation: tap RSVP and a snowball hits the poster. Covers the drawing, the motion timing and privacy. Alpine blue, navy and lift-ticket red.">
+<meta name="description" content="Après Three: an illustrated ski-poster invitation you answer by throwing a snowball, by Jennifer Robertson.">
 <meta name="theme-color" content="#DCE9F4">
 <link rel="preload" href="a/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+
 /* Self-hosted open-source fonts (SIL OFL, licenses in a/fonts/). No third-party requests. */
 @font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(a/fonts/young-serif-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(a/fonts/jost-latin-400-normal.woff2) format("woff2")}
@@ -228,197 +230,60 @@ footer a{color:var(--navy)}
  .evo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-inline:calc(-1 * var(--gutter,22px));padding-inline:var(--gutter,22px);scroll-padding-inline:var(--gutter,22px)}
  .evo li{flex:0 0 62%;scroll-snap-align:start}
  .desk{grid-template-columns:1fr;gap:28px}.desk figure{max-width:420px}}
-</style>
+
+/* contact footer, shared with the other case studies */
+footer .wrap{display:block;color:inherit;padding-block:36px 28px;font-size:16px}.go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px;padding-bottom:24px}.go p{font:400 26px/1.2 var(--f-head);color:inherit;margin:0}footer{color:inherit}footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}footer a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:10px 0}footer .btn{background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:6px;padding:12px 24px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:15px}
+.m4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}@media(max-width:980px){.m4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.m4{grid-template-columns:1fr}}.hero{padding-block:56px 44px}.prose h2{color:var(--navy)}.toc{mask-image:none;-webkit-mask-image:none;padding-right:0}.replay{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;align-items:start}.replay .timing{margin-top:28px}.replay video{display:block;width:100%;height:auto}.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}.ctl button,.ctl span{font:600 15px/1 var(--f-body);color:var(--navy);min-height:44px;padding:0 18px;display:inline-flex;align-items:center;background:var(--ivory);border:1px solid var(--navy);cursor:pointer}.ctl button{border-radius:4px;min-width:84px;justify-content:center}.ctl fieldset{border:0;margin:0;padding:0;display:flex}.ctl legend{position:absolute;clip-path:inset(50%)}.ctl input{position:absolute;opacity:0}.ctl label:first-of-type span{border-radius:4px 0 0 4px}.ctl label:last-of-type span{border-radius:0 4px 4px 0;border-left:0}.ctl :checked+span{background:var(--navy);color:#fff}.ctl :focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}.timing .scale{margin-left:148px}.timing .scale span:first-child{transform:none}.timing .scale span:last-child{transform:translateX(-100%)}.rows li{grid-template-columns:140px 1fr}.scrub{margin-left:148px}.scrub input{display:block;width:calc(100% + 18px);margin:0 -9px 6px;height:32px;accent-color:var(--red);cursor:pointer}.rows{position:relative}.track::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--now,0%);width:2px;background:var(--red)}.rows li{transition:opacity .15s}.rows li.off{opacity:.45}@media(max-width:1000px){.replay{grid-template-columns:1fr}.replay .timing{margin-top:0}}@media(max-width:640px){.timing .scale,.scrub{margin-left:0}.rows li{grid-template-columns:1fr}}.checks{max-width:none;gap:0 26px;margin-top:40px}.checks li{padding:16px 0;border-top:1px solid var(--line-2)}.checks li::before{content:none}.checks b{display:block}</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
     <a class="back" href="https://jennifer-robertson-ux.framer.website/" target="_top" data-home><span aria-hidden="true">←</span><span class="long">Back to Portfolio</span><span class="short">Portfolio</span></a>
-    <nav class="toc" aria-label="Case study sections">
-      <a href="#overview">Overview</a>
-      <a href="#try">Try it</a>
-      <a href="#brief">Brief</a>
-      <a href="#poster">Poster</a>
-      <a href="#snowball">Snowball</a>
-      <a href="#snow">Snow</a>
-      <a href="#rsvp">RSVP</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+    <nav class="toc" aria-label="Case study sections"><a href="#try">Try it</a><a href="#poster">Poster</a><a href="#snowball">Snowball</a><a href="#privacy">Privacy</a></nav>
   </div>
 </header>
 
 <main>
 
 <section class="hero" id="overview"><div class="wrap">
-  <p class="eyebrow">Case study · Digital invitation · 2026</p>
   <h1>An invitation you answer with a snowball.</h1>
-  <div class="lede">
-    <p><strong>Après Three</strong> is the invitation for Frankie’s third birthday, built on Made to Gather, my own platform for custom digital invitations. I illustrated a retro 1960s–70s ski-resort poster in Adobe Illustrator, then designed the page around it so the poster stays the star and the interactions feel like part of the illustration.</p>
-    <p>Tapping RSVP throws a snowball at the poster. Moving across the page leaves a little flutter of snow. The reply form looks like a stationery card, and the party’s address stays private until a guest says yes.</p>
-  </div>
-  <dl class="meta">
-    <div><dt>My role</dt><dd>Illustrator, product designer, motion designer, front-end direction</dd></div>
-    <div><dt>AI collaboration</dt><dd>Code by Codex and Claude, under my direction. The illustration is all mine, drawn in Adobe Illustrator</dd></div>
-    <div><dt>Stack</dt><dd>Astro, TypeScript, Web Animations API, Canvas, Web Audio, Cloudflare Pages + D1</dd></div>
+  <div class="lede"><p>For my daughter’s third birthday, I drew a 1970s-style ski poster and built the invitation around it. Tap RSVP and a snowball hits the poster. Try it below.</p></div>
+  <dl class="meta m4">
+    <div><dt>My role</dt><dd>Illustration, product design, motion design, front-end direction</dd></div>
+    <div><dt>AI collaboration</dt><dd>Codex and Claude wrote the code. The illustration is all mine, drawn in Adobe Illustrator.</dd></div>
     <div><dt>Timeline</dt><dd>December 2026</dd></div>
-    <div><dt>Status</dt><dd>Live for guests by private link. Public demo below</dd></div>
+    <div><dt>Result</dt><dd>Live for our guests by private link, on Made to Gather, my own invitation platform</dd></div>
   </dl>
-  <figure class="hero-art">
-    <div class="frame"><img src="a/hero.webp" width="1440" height="900" alt="The Après Three invitation on desktop: the illustrated poster of a red gondola, crossed skis and snowy peaks on the left, and the party details with a red RSVP button on the right." fetchpriority="high"></div>
-  </figure>
 </div></section>
-
-<section class="band demo-band" id="try"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Try it</p>
-    <h2>The real invitation, with a pretend RSVP.</h2>
-  </div>
-  <ol class="tryit">
-    <li><b>Move</b> your pointer across the poster, or tap it on a phone.</li>
-    <li><b>Tap RSVP</b> and watch the snowball land.</li>
-    <li><b>Reply</b> yes or no, then use “Replay from the invitation” to try the other path.</li>
-  </ol>
-  <div class="demo-shell">
-    <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>Après Three · portfolio demo</span></div>
-    <div class="demo-frame">
-      <iframe src="demo/" title="Après Three interactive invitation demo" loading="lazy" allow="autoplay" referrerpolicy="no-referrer"></iframe>
-    </div>
-  </div>
-  <div class="demo-actions">
-    <a class="ticket" href="demo/" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-    <p class="demo-note">Same artwork, code and motion as the live invitation. The venue, calendar event and wishlist are fictional, and nothing you type is sent or saved.</p>
-  </div>
+<section class="demo-band" id="try" style="padding-bottom:92px"><div class="wrap">
+  <div class="demo-shell"><div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>Tap RSVP, then reply yes or no</span></div><div class="demo-frame"><iframe src="demo/index.html" title="Après Three interactive invitation demo" allow="autoplay" referrerpolicy="no-referrer"></iframe></div></div>
+  <div class="demo-actions"><a class="ticket" href="demo/index.html" target="_blank" rel="noopener">Open full screen</a><p class="demo-note">The art and motion are the real thing. The name, venue and wishlist are made up, and nothing you type is sent or saved.</p></div>
 </div></section>
-
-<section class="band" id="glance"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">At a glance</p>
-    <h2>Three decisions that shaped it.</h2>
-  </div>
-  <ol class="decisions">
-    <li>
-      <span class="dnum">01</span>
-      <h3>Make replying the memorable moment</h3>
-      <p class="dwhat">Instead of a plain jump to a form, the RSVP tap throws a snowball at the poster. It splats, slides off, and the reply card rises into view.</p>
-      <p class="dresult"><b>Result</b> One continuous motion from tap to form, cut from about 1.9 seconds in the first version to about 1 second, with a reduced-motion version that skips the throw.</p>
-      <a class="dlink" href="#snowball">See how the snowball works</a>
-    </li>
-    <li>
-      <span class="dnum">02</span>
-      <h3>Keep the poster quiet until you touch it</h3>
-      <p class="dwhat">Nothing moves on its own. Snow appears only where the guest moves or taps, and the form stays hidden until they ask for it.</p>
-      <p class="dresult"><b>Result</b> The first screen is just the illustration and the details. The motion responds to the guest instead of competing with the art.</p>
-      <a class="dlink" href="#snow">See the ambient snow</a>
-    </li>
-    <li>
-      <span class="dnum">03</span>
-      <h3>Private by default</h3>
-      <p class="dwhat">The public page shows only the city. The venue and street address come back from the server only after a guest sends an RSVP.</p>
-      <p class="dresult"><b>Result</b> A shared link alone doesn’t reveal where the party is. The portfolio demo goes further: no server at all, and fictional details.</p>
-      <a class="dlink" href="#privacy">See the privacy approach</a>
-    </li>
-  </ol>
-</div></section>
-
-<section class="band" id="brief"><div class="wrap">
-  <div class="cols">
-    <div class="sec-head">
-      <p class="eyebrow">The brief</p>
-      <h2>A ski poster for a three-year-old.</h2>
-    </div>
-    <div class="prose">
-      <p>Made to Gather started because I wanted a more personal way to design and share invitations, without forcing custom artwork into generic templates. Every event gets its own page and artwork on a shared, private RSVP system.</p>
-      <p>For my daughter Frankie’s third birthday the theme was <strong>après-ski</strong>: hot cocoa, cozy sweaters, retro ski gear. I wanted it to look like an old ski-vacation ad, not a typical kids’ party invitation.</p>
-      <p>The page had three jobs: <strong>feel like the poster</strong>, collect real RSVPs from family and friends, and <strong>keep the location private</strong>, since it’s a small child’s party.</p>
-    </div>
-  </div>
-
-  <h3>A visual system lifted from the poster</h3>
-  <div class="swatches" role="list">
-    <div class="sw" role="listitem"><div style="background:#DCE9F4"></div><p><b>Alpine sky</b>#DCE9F4 · page</p></div>
-    <div class="sw" role="listitem"><div style="background:#1E3553"></div><p><b>Navy</b>#1E3553 · ink</p></div>
-    <div class="sw" role="listitem"><div style="background:#CC3421"></div><p><b>Lift-ticket red</b>#CC3421 · actions</p></div>
-    <div class="sw" role="listitem"><div style="background:#FFF9EC"></div><p><b>Ivory</b>#FFF9EC · reply card</p></div>
-    <div class="sw" role="listitem"><div style="background:#F2E4C7"></div><p><b>Poster cream</b>#F2E4C7 · mat</p></div>
-  </div>
-  <div class="type">
-    <div class="spec"><p class="eyebrow">Headings</p><p class="big">Young Serif</p><p>A sturdy, warm serif with the feel of vintage resort signage. Used for every heading, from “Will you be there?” to the confirmation.</p></div>
-    <div class="spec"><p class="eyebrow">Body, labels, buttons</p><p class="big jost">Jost</p><p>A geometric sans in the Futura tradition, true to the era. Letterspaced uppercase labels and red buttons styled like ski-lift tickets.</p></div>
-  </div>
-</div></section>
-
 <section class="band" id="poster"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">The illustration</p>
-    <h2>Drawn as an old ski ad, not a party invite.</h2>
-  </div>
   <div class="poster-grid">
-    <figure>
-      <div class="frame"><img src="a/poster.webp" width="900" height="1260" loading="lazy" alt="The finished Après Three poster: tilted cream-and-red lettering reading Après Three over a deep blue sky, a red gondola on its cable, two red skis planted in the snow in the foreground, layered blue peaks and dark evergreens."></div>
-      <figcaption><b>The finished poster.</b> Drawn by hand in Adobe Illustrator, as layered vector shapes.</figcaption>
-    </figure>
-    <div class="prose">
-      <p>I drew the poster in Adobe Illustrator, inspired by 1960s and ’70s alpine travel posters, vintage ski-resort advertising and Slim Aarons photography. Those references made skiing look like a whole social scene: colorful, glamorous, a little kitschy, and more about après-ski than the actual skiing. That’s the feeling I wanted for a three-year-old’s party.</p>
-      <ul class="refs" aria-label="References">
-        <li>Alpine travel posters</li><li>Vintage ski-resort ads</li><li>Slim Aarons</li>
-      </ul>
-      <ul class="craft-notes">
-        <li><h3>Depth from layers</h3><p>Simplified mountain silhouettes, evergreens, the red gondola and the skis in the foreground stack into a scene with real depth.</p></li>
-        <li><h3>A limited palette</h3><p>A handful of blues, a red, cream and dark green hold everything together. The same colors later became the website’s palette.</p></li>
-        <li><h3>Imperfect on purpose</h3><p>I played with scale, angles and composition to give it the slightly off, playful feel of vintage print.</p></li>
-        <li><h3>Type as part of the picture</h3><p>The tilted lettering was composed with the scene from the start, not added on top, so the poster reads as one illustration.</p></li>
-        <li><h3>Drawn to come alive</h3><p>I knew it would become an interactive page. The illustration is the foundation, and the snow, movement and RSVP were built separately in code on top of it.</p></li>
-      </ul>
-    </div>
+    <figure><div class="frame"><img src="a/poster.webp" width="900" height="1260" loading="lazy" alt="The finished Après Three poster: a red gondola, two red skis planted in the snow, blue peaks and tilted cream-and-red lettering"></div></figure>
+    <div class="prose"><h2>Drawn like an old ski ad, not a kid’s party invite</h2>
+      <p>I looked at alpine travel posters, vintage resort ads and Slim Aarons photos. They made skiing look like a social scene: glamorous, a little kitschy, and more about the après than the ski. That seemed right for a three-year-old.</p>
+      <p>The skis took the most rounds. My first pair was wide and right up against the viewer. I redrew them slimmer and upright, gave them poles, and tucked them back into the trees so the title had room.</p>
+      <p>Everything on the page comes from the poster. The buttons are lift tickets. The form is a printed reply card.</p></div>
   </div>
-
-  <div class="evo-head">
-    <h3>How it came together</h3>
-    <p class="prose" style="margin-top:8px">Straight from my Illustrator artboard, from the first composition to the finished poster. The skis changed the most.</p>
-  </div>
-  <ol class="evo" tabindex="0" aria-label="Three stages of the poster. Scrolls sideways on small screens.">
-    <li><figure><div class="frame"><img src="a/evo-1.webp" width="480" height="667" loading="lazy" alt="First composition: blue sky, a red gondola, snowy peaks and evergreens, with a pair of wide red skis close to the viewer, leaning across the lower left."></div><figcaption><b>1 · First composition</b>Gondola, peaks and trees in place, with big, wide skis up front.</figcaption></figure></li>
-    <li><figure><div class="frame"><img src="a/evo-3.webp" width="480" height="667" loading="lazy" alt="Third stage: slimmer, upright red skis with ski poles, and the tilted Après Three title and script line added above the gondola."></div><figcaption><b>2 · New skis and type</b>Slimmer, upright skis with poles, and the tilted title set into the sky.</figcaption></figure></li>
-    <li><figure><div class="frame"><img src="a/evo-4.webp" width="480" height="667" loading="lazy" alt="Finished poster on the artboard: the skis and poles tucked further left among the trees, the title and gondola balanced across the top."></div><figcaption><b>3 · Final</b>Skis tucked further back and everything tuned to work as one picture.</figcaption></figure></li>
+  <ol class="evo" style="margin-top:56px" tabindex="0" aria-label="Three stages of the poster. Scrolls sideways on small screens.">
+    <li><figure><div class="frame"><img src="a/evo-1.webp" width="480" height="667" loading="lazy" alt="First composition with wide red skis close to the viewer"></div><figcaption><b>First composition</b>Big, wide skis up front.</figcaption></figure></li>
+    <li><figure><div class="frame"><img src="a/evo-3.webp" width="480" height="667" loading="lazy" alt="Slimmer, upright skis with poles, and the tilted title in the sky"></div><figcaption><b>New skis and type</b>Slimmer, with poles. The title goes in.</figcaption></figure></li>
+    <li><figure><div class="frame"><img src="a/evo-4.webp" width="480" height="667" loading="lazy" alt="Finished poster with the skis tucked further back among the trees"></div><figcaption><b>Final</b>Skis tucked back so it reads as one picture.</figcaption></figure></li>
   </ol>
-
-  <div class="desk">
-    <figure>
-      <div class="frame"><img src="a/drawing-skis.webp" width="900" height="975" loading="lazy" alt="A photo of a laptop screen with Adobe Illustrator open on Après Three: the red skis, bindings and ski poles up close, with the Stroke panel open."></div>
-      <figcaption><b>Mid-draw.</b> Detailing the new skis, bindings and poles in Illustrator.</figcaption>
-    </figure>
-    <div class="prose">
-      <p>The skis went through the most rounds. The first pair was wide and close to the viewer. I redrew them slimmer and more upright, added poles and bindings, and kept both versions on their own layers in the file so I could compare them as the rest of the scene came together.</p>
-      <p>The title came in with the new skis. I set it at an angle as part of the composition, not as a label added on top.</p>
-    </div>
-  </div>
 </div></section>
-
 <section class="band" id="snowball"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Signature moment</p>
-    <h2>Making a snowball land.</h2>
-    <div class="prose"><p>The first version had all the right pieces, but it didn’t feel like a hit. I reviewed screen recordings frame by frame and rebuilt the timing around a single rule: <strong>a thrown thing never slows down before it hits.</strong></p></div>
-  </div>
-
-  <figure class="fig">
-    <span class="tag before">First version</span>
-    <div class="frame strip" tabindex="0" role="region" aria-label="First version, four frames. Scrolls sideways on small screens."><img src="a/snowball-v1.webp" width="1680" height="488" loading="lazy" alt="Four frames from the first version: the snowball rises from the button, hangs in the middle of the poster, a flat cream splat appears at full size, then the poster is empty again."></div>
-    <figcaption><b>What was wrong.</b> The ball flew, then hovered for about 200 ms before hitting. The splat appeared at full size in one frame, matched the page’s cream so it read as a hole, then vanished in a single frame, followed by about 300 ms of nothing before the form.</figcaption>
-  </figure>
-
-  <figure class="fig">
-    <span class="tag after">Final</span>
-    <div class="frame strip" tabindex="0" role="region" aria-label="Final version, four frames. Scrolls sideways on small screens."><img src="a/snowball-final.webp" width="1680" height="488" loading="lazy" alt="Four frames from the final version: the snowball arcs in mid-flight, a shaded white splat bursts out from the impact point, the splat sags slightly, then slides down and fades off the poster."></div>
-    <figcaption><b>Throw, hit, sag, slide.</b> The ball accelerates along a slight arc, squashes on impact while the poster jolts and flashes, the splat bursts outward with flying chunks, then slides off as the reply form rises in.</figcaption>
-  </figure>
-
-  <div class="timing" role="group" aria-labelledby="timing-title">
-    <h4 id="timing-title">Final timeline, in milliseconds from the tap</h4>
+  <div class="sec-head"><h2>Making a snowball land</h2><div class="prose"><p>The first version had all the right pieces and still didn’t feel like a hit. So I went through screen recordings frame by frame, and found a rule: <strong>a thrown thing never slows down before it hits.</strong></p></div></div>
+  <figure class="fig"><span class="tag before">First version</span><div class="frame strip" tabindex="0" role="region" aria-label="First version, four frames. Scrolls sideways on small screens."><img src="a/snowball-v1.webp" width="1680" height="488" loading="lazy" alt="Four frames: the snowball hangs in the middle of the poster, then a flat splat appears all at once"></div><figcaption>The ball hovered for about 200 milliseconds before it hit. The splat popped in at full size and looked like a hole in the page.</figcaption></figure>
+  <div class="replay fig" id="replay">
+    <figure><span class="tag after">Final</span><div class="frame"><video id="thr" src="a/throw.mp4" poster="a/throw.webp" width="1000" height="800" muted loop playsinline preload="auto" aria-label="The final snowball: it arcs up from the RSVP button, bursts across the poster, sags and slides off"></video></div>
+    <div class="ctl"><button type="button" id="pp">Pause</button><fieldset><legend>Speed</legend><label><input type="radio" name="sp" value="1" checked><span>Slow motion</span></label><label><input type="radio" name="sp" value="4"><span>Real speed</span></label></fieldset></div></figure>
+    <div class="timing" role="group" aria-labelledby="timing-title">
+    <h4 id="timing-title">Milliseconds from the tap</h4>
     <div class="scale" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">350</span><span style="left:50%">700</span><span style="left:75%">1050</span><span style="left:100%">1400</span></div>
-    <ul class="rows">
+    <div class="scrub"><input type="range" id="sc" min="0" max="1400" step="8" value="0" aria-label="Move through the throw, in milliseconds"></div><ul class="rows">
       <li><span class="lbl">Throw<small>accelerating arc, 340 ms</small></span><span class="track"><span class="bar" style="left:4.3%;width:24.3%"></span></span></li>
       <li><span class="lbl">Impact<small>squash, jolt, flash, sound</small></span><span class="track"><span class="bar hit" style="left:28.6%;width:12.9%"></span></span></li>
       <li><span class="lbl">Splat<small>burst with overshoot, 170 ms</small></span><span class="track"><span class="bar hit" style="left:29.6%;width:12.1%"></span></span></li>
@@ -426,175 +291,29 @@ footer a{color:var(--navy)}
       <li><span class="lbl">Slide off<small>ease-in, 480 ms</small></span><span class="track"><span class="bar soft" style="left:59.6%;width:34.3%"></span></span></li>
       <li><span class="lbl">Form appears<small>at about 0.94 s, overlapping the slide</small></span><span class="track"><span class="bar" style="left:66.8%;width:33.2%"></span></span></li>
     </ul>
-    <p class="foot">The form starts while the snow is still moving, so there’s never an empty beat.</p>
+    <p class="foot">Drag to step through it. The form starts to rise while the snow is still sliding.</p>
   </div>
-
-  <h3>The details that made it feel physical</h3>
-  <div class="table-scroll">
-  <table class="specs">
-    <caption>Motion spec</caption>
-    <thead><tr><th scope="col">Beat</th><th scope="col">What happens</th><th scope="col">Why</th></tr></thead>
-    <tbody>
-      <tr><td>Throw</td><td>Curved path, scale .35 → 1, spin 240°, easing <code>cubic-bezier(.4,0,1,1)</code></td><td>Fastest at the moment of impact, like a real throw toward the viewer</td></tr>
-      <tr><td>Impact</td><td>Ball squashes to 1.35 × .65; poster jolts 5 px and flashes; 9 chunks fly out and fall</td><td>Sells weight and contact in the first 60 ms</td></tr>
-      <tr><td>Splat</td><td>Scales .45 → 1.07 → 1 from the hit point; cool white with blue-gray shading</td><td>Bursts outward instead of popping in, and reads as snow on top of the art</td></tr>
-      <tr><td>Sound</td><td>Impact sound’s peak is 80 ms in, so it’s scheduled 80 ms early</td><td>The thud lands on the exact frame the ball hits</td></tr>
-      <tr><td>Phones</td><td>Aims at whatever part of the poster is still on screen</td><td>The button sits below the poster on phones, so the original aim missed off the top</td></tr>
-      <tr><td>Reduced motion</td><td>No throw or jolt: the splat fades in, then the form opens</td><td>Keeps the moment without the movement</td></tr>
-    </tbody>
-  </table>
   </div>
-  <div class="prose" style="margin-top:26px">
-    <p><strong>A performance fix, not a timing fix.</strong> Part of the “hang” turned out to be the browser freezing. The splat used two drop-shadow filters on a 600 px graphic, and the flash brightened the whole poster, both expensive to redraw. Baking the shadow into the artwork and animating only position, scale and opacity removed the stall.</p>
-  </div>
+  <div class="prose" style="margin-top:30px"><p>Tap to form went from about 1.9 seconds to about 1. Some of the hang wasn’t timing at all: the browser was choking on heavy shadows. Baking them into the artwork fixed what no easing curve could.</p></div>
 </div></section>
-
-<section class="band" id="snow"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Ambient motion</p>
-    <h2>Snow that follows you, quietly.</h2>
-    <div class="prose"><p>On desktop, a light flurry trails the pointer. It went through four rounds of feedback, each one judged against the poster rather than a blank test page.</p></div>
-  </div>
+<section class="band" id="quiet"><div class="wrap">
+  <div class="sec-head"><h2>Everything else got quieter</h2></div>
   <div class="grid2">
-    <figure>
-      <span class="tag before">Before</span>
-      <div class="frame"><img src="a/trail-before.webp" width="1040" height="640" loading="lazy" alt="The earlier cursor trail: thin, pale curved lines crossing the poster like scratches."></div>
-      <figcaption>Thin wisps with a fast wiggle read as scratches on the art.</figcaption>
-    </figure>
-    <figure>
-      <span class="tag after">After</span>
-      <div class="frame"><img src="a/trail-after.webp" width="794" height="489" loading="lazy" alt="The final cursor trail: a scattered flutter of white specks and soft flakes drifting across the poster."></div>
-      <figcaption>No lines. Scattered specks and soft flakes sway as they fall, like real snow.</figcaption>
-    </figure>
+    <figure><span class="tag before">Before</span><div class="frame"><img src="a/trail-before.webp" width="1040" height="640" loading="lazy" alt="Early cursor trail: thin pale lines that look like scratches on the poster"></div><figcaption>The snow that follows your cursor started as wisps. They looked like scratches on the art.</figcaption></figure>
+    <figure><span class="tag after">After</span><div class="frame"><img src="a/trail-after.webp" width="794" height="489" loading="lazy" alt="Final cursor trail: scattered flakes drifting across the poster"></div><figcaption>Now it’s only flakes. Each has a faint navy edge, so it still shows up against white snow.</figcaption></figure>
   </div>
-  <div class="prose" style="margin-top:30px">
-    <ul>
-      <li><strong>Quieter, then no line at all.</strong> I first rebuilt the wisps as layered haze, strands and glitter to match my references, then dialed it down and removed the strands entirely. Only the flutter was left.</li>
-      <li><strong>Subtle has a floor.</strong> Live, the white specks disappeared against the snowy poster. A faint navy rim, slightly larger specks and a longer life made them readable without getting loud.</li>
-      <li><strong>Spread, not a trail.</strong> Flakes start in a wider cloud and get thrown sideways, so the effect reads as a gust rather than a line following the cursor.</li>
-    </ul>
-  </div>
-
-  <div class="cols" style="margin-top:56px;align-items:center">
-    <figure>
-      <div class="frame" style="max-width:420px"><img src="a/tap-flutter.webp" width="700" height="660" loading="lazy" alt="On a phone, a tap on the poster releases a small burst of white specks and soft flakes."></div>
-    </figure>
-    <div class="prose">
-      <h3 style="margin-top:0">On phones, a tap instead of a trail</h3>
-      <p>Touch screens have no hover, so a tap releases a small powder burst that flutters down. The first mobile version fired on every tap but couldn’t be seen: three blurred 2 px lines, 36 px wide, gone in a second.</p>
-      <p>It ignores taps on links, buttons and form fields, stays out of the way while the snowball plays, and turns off entirely when a device asks for reduced motion.</p>
-    </div>
-  </div>
+  <ul class="checks"><li><b>Nothing moves until you do.</b> The first thing guests see is the poster.</li><li><b>I took out the sticky RSVP bar.</b> It worked, but it covered the art on phones.</li><li><b>Motion is optional.</b> If your device asks for less of it, the throw and the snow turn off and the reply still works.</li><li><b>It works without a mouse.</b> You can do the whole reply from a keyboard.</li></ul>
 </div></section>
-
-<section class="band" id="rsvp"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">RSVP</p>
-    <h2>A reply card, not a web form.</h2>
-    <div class="prose"><p>The form borrows from printed reply cards: ivory fields on the alpine blue, letterspaced labels, a simple yes or no, and steppers for adults and children. Choosing “Sorry, we can’t make it” removes the guest counts and dietary field instead of asking for zeros.</p></div>
-  </div>
-
-  <div class="grid2">
-    <figure>
-      <span class="tag before">Before</span>
-      <div class="frame"><img src="a/landing-before.webp" width="1600" height="911" loading="lazy" alt="Earlier landing in Safari: the form floats low on the screen under a large empty blue area, with a bright blue rectangle drawn around the whole section."></div>
-      <figcaption>After the snowball, Safari outlined the whole section in blue, and the page centered the form under a strip of empty space.</figcaption>
-    </figure>
-    <figure>
-      <span class="tag after">After</span>
-      <div class="frame"><img src="a/landing-after.webp" width="1440" height="900" loading="lazy" alt="Final landing: “Will you be there?” sits near the top of the screen and the cursor is already in the name field."></div>
-      <figcaption>The page lands on “Will you be there?” with no outline. On desktop the cursor is already in Your name. On phones it isn’t, so the keyboard doesn’t pop up unasked.</figcaption>
-    </figure>
-  </div>
-
-  <div class="cols" style="margin-top:56px">
-    <div class="prose">
-      <h3 style="margin-top:0">Hidden until you ask</h3>
-      <p>The form stays out of sight until a guest taps RSVP, so the first screen is all poster and the snowball has somewhere to lead.</p>
-      <p>I also tried a pinned RSVP bar on phones, since the button sits below the fold there. It worked, but it covered the first screen of the poster, so I took it out. The page is short enough that the real button is a quick scroll away.</p>
-    </div>
-    <div class="prose">
-      <h3 style="margin-top:0">Errors that help</h3>
-      <p>Validation matches the server’s rules: real 10-digit US mobile numbers only, and at least one guest when attending. Each error sits under its field, is linked for screen readers, and moves focus to the first problem.</p>
-    </div>
-  </div>
-
-  <div class="grid2 fig cards">
-    <figure>
-      <div class="frame"><img src="a/confirm-attending.webp" width="1240" height="1763" loading="lazy" alt="Attending confirmation card: “You’re on the guest list!”, response, guests, date and time, a demo location, Add to Calendar buttons, Get Directions and the wishlist."></div>
-      <figcaption><b>Attending.</b> Response, party size, date, location, calendar, directions and wishlist. (Demo location shown.)</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><img src="a/confirm-declining.webp" width="1240" height="827" loading="lazy" alt="Declining confirmation card: “Thanks for letting us know.” with only the response shown."></div>
-      <figcaption><b>Declining.</b> A warm thank-you and nothing else: no address, directions or wishlist.</figcaption>
-    </figure>
-  </div>
-  <div class="grid4 fig" aria-label="Mobile screens">
-    <figure><div class="frame"><img src="a/mobile-invitation.webp" width="640" height="1385" loading="lazy" alt="Invitation on a phone, with the poster filling the first screen."></div><figcaption>Invitation</figcaption></figure>
-    <figure><div class="frame"><img src="a/mobile-form.webp" width="640" height="1385" loading="lazy" alt="The reply form on a phone."></div><figcaption>Reply card</figcaption></figure>
-    <figure><div class="frame"><img src="a/mobile-attending.webp" width="640" height="1600" loading="lazy" alt="Attending confirmation on a phone."></div><figcaption>Attending</figcaption></figure>
-    <figure><div class="frame"><img src="a/mobile-declining.webp" width="640" height="699" loading="lazy" alt="Declining confirmation on a phone."></div><figcaption>Declining</figcaption></figure>
-  </div>
-</div></section>
-
 <section class="band" id="privacy"><div class="wrap">
-  <div class="cols">
-    <div class="sec-head">
-      <p class="eyebrow">Privacy</p>
-      <h2>The address shows up only after you RSVP.</h2>
-    </div>
-    <div class="prose">
-      <p>The public invitation says only the city. The venue and street address live on the server and come back in the response to a submitted RSVP, along with calendar links that include them. Phone numbers are checked on the server too, and the host dashboard sits behind sign-in.</p>
-      <p>For this portfolio I rebuilt the invitation as a <strong>standalone demo with no server at all</strong>: the same artwork, components and motion, with the submission replaced by in-page validation and a simulated reply. The venue, city, calendar event and wishlist are fictional.</p>
-    </div>
-  </div>
-  <ul class="checks">
-    <li><b>Nothing leaves the page.</b> No network requests on submit, no analytics, no third-party fonts.</li>
-    <li><b>Nothing is stored.</b> No cookies or browser storage; refreshing starts over.</li>
-    <li><b>No real details in the build.</b> Checked for the real city, venue, registry link and production settings.</li>
-    <li><b>Open-source fonts, self-hosted.</b> Jost and Young Serif under the SIL Open Font License.</li>
-  </ul>
-  <div class="stats">
-    <div><strong>38 / 38</strong><span>automated checks passed across desktop, phone sizes, keyboard and reduced motion</span></div>
-    <div><strong>2</strong><span>complete reply paths, attending and declining, with replay</span></div>
-    <div><strong>0</strong><span>requests that send anything a visitor types</span></div>
-  </div>
+  <div class="cols"><div class="prose"><h2>The address comes after the yes</h2><p>It’s a small child’s party, so a forwarded link shouldn’t tell a stranger where it is. The invitation names only the city. The venue comes from the server after someone replies that they’re coming. If they can’t make it, they get a thank-you and nothing else.</p></div>
+  <div class="grid2 cards" style="align-items:start"><figure><div class="frame"><img src="a/confirm-attending.webp" width="1240" height="1763" loading="lazy" alt="Yes reply: You’re on the guest list, with date, a made-up venue, calendar and directions"></div><figcaption><b>Yes.</b> The made-up demo venue is shown.</figcaption></figure><figure><div class="frame"><img src="a/confirm-declining.webp" width="1240" height="827" loading="lazy" alt="No reply: Thanks for letting us know, with no address"></div><figcaption><b>No.</b> No address.</figcaption></figure></div></div>
 </div></section>
-
-<section class="band" id="craft"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Accessibility and performance</p>
-    <h2>Motion that never gets in the way.</h2>
-  </div>
-  <ul class="checks">
-    <li><b>Reduced motion respected.</b> The throw, jolt and snow are off; the reply flow still works the same.</li>
-    <li><b>Keyboard all the way through.</b> RSVP, the yes/no choice, steppers and submit all work without a mouse.</li>
-    <li><b>Visible focus and real labels.</b> Every field is labeled, errors are announced, and status updates are read aloud.</li>
-    <li><b>44 px touch targets.</b> Steppers, choices and buttons are sized for thumbs.</li>
-    <li><b>Cheap to draw.</b> Only position, scale and opacity animate; snow runs on a canvas that pauses when idle.</li>
-    <li><b>Pointer or touch, not both.</b> The cursor flutter only runs with a mouse; the tap burst only on touch.</li>
-  </ul>
-</div></section>
-
-<section class="band" id="reflection"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Reflection</p>
-    <h2>What I’d take to the next invitation.</h2>
-  </div>
-  <ul class="lessons">
-    <li><h3>Watch it frame by frame</h3><p>Describing the snowball as “not hitting right” didn’t get it fixed. Stepping through recordings showed the exact problems: a 200 ms hover, a splat that shrank instead of bursting, a one-frame disappearance.</p></li>
-    <li><h3>Some motion bugs are rendering bugs</h3><p>Part of the stutter was the browser struggling to redraw heavy filters mid-throw. Animating only cheap properties fixed what no easing curve could.</p></li>
-    <li><h3>Judge effects on the real art</h3><p>Snow that looked fine on a plain test page vanished on the snowy poster, and a focus outline that never showed in Chrome appeared in Safari. The real page, in real browsers, was always the test that mattered.</p></li>
-    <li><h3>Remove what competes with the poster</h3><p>The quieter trail, the hidden form and the removed sticky bar were all subtractions. Each one gave the illustration more room.</p></li>
-  </ul>
-</div></section>
+<section class="band" id="reflection"><div class="wrap cols"><h2>What I’d take to the next one</h2><div class="prose"><p>“It doesn’t hit right” never got anything fixed. Stepping through the frames did. And I learned to judge every effect on the real poster, because snow that looked great on a blank test page disappeared the moment it had something to land on.</p></div></div></section>
 
 </main>
 
-<footer><div class="wrap">
-  <span>Après Three case study · Jennifer Robertson</span>
-  <span><a href="#overview">Top</a> &nbsp;·&nbsp; <a href="https://jennifer-robertson-ux.framer.website/" target="_top" data-home>Portfolio</a></span>
-</div></footer>
+<footer><div class="wrap"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/bumptobloom" target="_top">Next: BumpToBloom</a></nav></div><div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#overview">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></div></footer>
+<script>if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>{a.removeAttribute('target');a.removeAttribute('data-home')})</script>
 
 <script>
 (function () {
@@ -636,5 +355,21 @@ footer a{color:var(--navy)}
   }
 })();
 </script>
+<script>{
+/* Snowball replay: the video is the real animation at quarter speed, tied to the timeline beside it. */
+const v=document.getElementById('thr'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),box=document.getElementById('replay');
+const rows=[...box.querySelectorAll('.rows li')].map(li=>{const b=li.querySelector('.bar').style;return[li,parseFloat(b.left),parseFloat(b.left)+parseFloat(b.width)]});
+let held=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+const paint=()=>{const p=v.duration?v.currentTime/v.duration*100:0;box.style.setProperty('--now',p+'%');if(document.activeElement!==sc||!v.paused)sc.value=p*14;rows.forEach(([li,a,b])=>li.classList.toggle('off',p<a||p>b))};
+const tick=()=>{paint();if(!v.paused)requestAnimationFrame(tick)};
+const sync=()=>{if(seen&&!held)v.play().catch(()=>{});else v.pause()};
+v.onplay=()=>{pp.textContent='Pause';tick()};v.onpause=()=>{pp.textContent='Play';paint()};v.onseeked=paint;v.onloadedmetadata=paint;
+pp.onclick=()=>{held=!v.paused;seen=true;sync()};
+sc.oninput=()=>{held=true;v.pause();v.currentTime=Math.min(sc.value/1400*v.duration,v.duration-.02)};
+box.querySelector('fieldset').onchange=e=>{v.playbackRate=+e.target.value;held=false;sync()};
+/* Load the clip whole, so stepping through it works on any host. */
+fetch('a/throw.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const t=v.currentTime,r=v.playbackRate;v.src=URL.createObjectURL(b);v.onloadeddata=()=>{v.onloadeddata=null;v.playbackRate=r;v.currentTime=t;sync()}}).catch(()=>{});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()},{threshold:.35}).observe(v);paint();
+}</script>
 </body>
 </html>

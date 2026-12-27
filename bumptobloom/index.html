@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BumpToBloom Case Study</title>
+<title>BumpToBloom | Jennifer Robertson</title>
+<meta name="claude:search" content="Product design case study for BumpToBloom, a parenting companion app for first-time moms. Covers four interviews, the logo rounds, scrollable phone screens, early concepts and launch videos. Warm paper, moss green and honey.">
 <meta name="description" content="BumpToBloom case study by Jennifer Robertson: brand identity, product design and launch videos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:"Petrona";font-style:normal;font-weight:100 900;font-display:swap;src:url(a/f/petrona-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Karla";font-style:normal;font-weight:200 800;font-display:swap;src:url(a/f/karla-latin-wght-normal.woff2) format("woff2")}
+
 /* Layout: one reading column with wide "plates" for phones and video; the product's own paper, moss and honey carry the page. Single light theme on purpose, to match the brand and sit cleanly inside a portfolio embed. */
 :root{
   --paper:#FEFBF6; --card:#FFFFFF; --moss:#33502F; --moss-2:#4A6B45; --moss-tint:#E7EFDF;
@@ -163,7 +164,10 @@ html{scroll-padding-top:90px}
 .site-nav a{font-family:var(--body);font-weight:500;font-size:.95rem;color:var(--muted);text-decoration:none;padding-block:4px;border-bottom:1.5px solid transparent}
 .site-name:hover,.site-nav a:hover{color:var(--moss);border-bottom-color:var(--honey)}
 @media (max-width:560px){.site-header .wrap{padding-block:16px}.site-nav{gap:4px 18px}.site-nav a{font-size:.9rem}}
-</style>
+
+/* contact footer, shared with the other case studies */
+footer .wrap{display:block;color:inherit;padding-block:36px 28px;font-size:16px}.go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px;padding-bottom:24px}.go p{font:500 27px/1.2 var(--display);color:inherit;margin:0}footer{color:inherit}footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}footer a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:10px 0}footer .btn{background:var(--moss);color:#fff;text-decoration:none;font-weight:600;border-radius:6px;padding:12px 24px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:15px}
+footer{border-top:1px solid var(--line)}.eyebrow{display:none}.role h2{font-size:var(--step-3)}.site-header .wrap{padding-block:14px}</style>
 
 </head>
 <body>
@@ -173,17 +177,17 @@ html{scroll-padding-top:90px}
   </div>
 </header>
 <main>
+
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="overview">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="brandmark"><img src="a/logo.png" alt="BumpToBloom logo: a serif B holding a smaller b, with a honey tulip and a sleeping baby"><span>BumpToBloom</span></div>
-        <div class="eyebrow">Case study · Mobile app · 2026</div>
-        <h1>Guidance that grows with your baby</h1>
-        <p class="lede">BumpToBloom is a parenting companion for first-time moms, from pregnancy through age two. I designed the brand and the first product screens, then made the launch videos.</p>
+                <h1>Guidance that grows with your baby</h1>
+        <p class="lede">BumpToBloom is a parenting companion for first-time moms, from pregnancy through age two. I designed the brand and the first screens, refined the core flows, and made the launch videos.</p>
         <dl class="meta">
-          <div><dt>My role</dt><dd>Brand identity, logo, early product screens, UI refinement, launch videos</dd></div>
-          <div><dt>Team</dt><dd>Early-stage startup, working with the product owner</dd></div>
+          <div><dt>I owned</dt><dd>The logo and visual identity, the first round of screens, and the launch videos</dd></div>
+          <div><dt>Team</dt><dd>An early-stage startup, with a product owner and a codesigner. Every screen on this page is one I designed.</dd></div>
           <div><dt>Tools</dt><dd>Figma, Illustrator, video editing</dd></div>
           <div><dt>Timeline</dt><dd>August – October 2026</dd></div>
         </dl>
@@ -202,7 +206,7 @@ html{scroll-padding-top:90px}
           <div class="eyebrow">The problem</div>
           <div class="clock">3:07 AM</div>
           <h2>“Is this normal?”</h2>
-          <p>New parents have more information than ever and less certainty. Answers are scattered across search, forums, tracking apps and shopping sites, and most of it ignores how old the baby actually is. We talked with four moms before locking the design direction.</p>
+          <p>New parents have more information than ever and less certainty. Answers are scattered across search, forums, tracking apps and shopping sites, and most of it ignores how old the baby actually is. We talked with four moms before we settled on a direction.</p>
         </div>
         <div class="quotes">
           <blockquote>“There’s just a lot of conflicting information. It’s hard to be told different things.”<cite>First-time mom, 10-month-old</cite></blockquote>
@@ -265,14 +269,14 @@ html{scroll-padding-top:90px}
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Design decisions</div>
-        <h2>Four choices that came straight from the interviews</h2>
+        <h2>Four choices, and the moms behind them</h2>
       </div>
 
       <div class="decision">
         <div class="d-copy">
           <span class="tag">Personal</span>
           <h3>Start with where she is</h3>
-          <p>She adds her baby once: a name, a photo and a birth date. Every screen after that is keyed to the baby’s exact month, so Track shows the milestones that matter now and never guidance for the wrong stage.</p>
+          <p>She adds her baby once: a name, a photo and a birth date. After that, the app follows the baby’s month, so Track shows the milestones that matter now. Adjusted age for preemies isn’t in yet. One mom asked for it, and it’s first on my list.</p>
         </div>
         <div class="d-phones">
           <div class="phone slim"><div class="screen" tabindex="0" aria-label="Baby profile screen"><img src="a/v-onboard.webp" alt="Baby profile: photo, name Harvey and date of birth"></div></div>
@@ -312,7 +316,7 @@ html{scroll-padding-top:90px}
         <div class="d-copy">
           <span class="tag">Bloom Cart</span>
           <h3>Shopping with a reason</h3>
-          <p>Product picks are tied to her baby’s age, and each one explains why it helps right now. Version one uses affiliate links rather than in-app checkout, which kept the build small and the recommendations honest.</p>
+          <p>Product picks are tied to her baby’s age, and each one explains why it helps right now. Version one links out to stores instead of building a checkout, which kept it small. Those are affiliate links, so the reason has to hold up on its own.</p>
         </div>
         <div class="d-phones">
           <div class="phone slim"><div class="screen" tabindex="0" aria-label="Recommendations, scrollable"><img src="a/v-shop.webp" alt="Recommended essentials for month 12 with product cards"></div></div>
@@ -328,8 +332,8 @@ html{scroll-padding-top:90px}
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Same app, every month</div>
-        <h2>Guidance that grows with them</h2>
-        <p>The home screen rewrites itself as the baby gets older. A progress bar from birth to two years shows where she is, and the weekly card speaks to that exact month.</p>
+        <h2>The home screen ages with the baby</h2>
+        <p>A progress bar from birth to two years shows where she is, and the weekly card speaks to that exact month.</p>
       </div>
       <div class="months">
         <figure><img src="a/m02.jpg" alt="Home at month 2: babies become more socially responsive" loading="lazy"></figure>
@@ -346,7 +350,7 @@ html{scroll-padding-top:90px}
       <div class="head">
         <div class="eyebrow">Where it started</div>
         <h2>First concepts</h2>
-        <p>My early screens set the visual system: soft cards, stage labels like “Stem · Week 24” and “Bloom · Month 8,” and the honey call to action. Later rounds cut the dashboard density down to one clear card per job.</p>
+        <p>My first screens set the look: soft cards, stage names like “Stem · Week 24,” and the honey button. They also tried to say too much at once. Later rounds cut the dashboard down to one clear card per job.</p>
       </div>
       <div class="evo">
         <figure><div class="phone slim"><div class="screen" tabindex="0"><img src="a/early-first.webp" alt="Early onboarding concept with the line Tended, not tracked"></div></div><figcaption>Onboarding, “Tended, not tracked.”</figcaption></figure>
@@ -363,7 +367,7 @@ html{scroll-padding-top:90px}
       <div class="head">
         <div class="eyebrow">Launch content</div>
         <h2>Telling the story in 30 seconds</h2>
-        <p>Short vertical videos for social that move from the 3 AM problem to the product, using the same palette and type as the app. Script, motion and edit by me. Character art was AI-generated for speed; see <a href="https://jschlos2.github.io/personal-projects/" target="_blank" rel="noopener">Beyond the Product</a> for my own illustration.</p>
+        <p>Short vertical videos for social that move from the 3 AM problem to the product, using the same palette and type as the app. Script, motion and edit by me. The character art is AI-generated. The rest is mine.</p>
       </div>
       <div class="videos">
         <figure>
@@ -382,36 +386,14 @@ html{scroll-padding-top:90px}
     </div>
   </section>
 
-  <!-- ROLE -->
   <section>
-    <div class="wrap">
-      <div class="role">
-        <div class="stack">
-          <div class="eyebrow">What I owned</div>
-          <ul>
-            <li>Logo and visual identity, from first sketch to final mark</li>
-            <li>Color, type and stage glyphs used across the product</li>
-            <li>The first round of product screens and the component look</li>
-            <li>UI refinements on the core flows</li>
-            <li>Launch videos for social: script, motion and edit</li>
-          </ul>
-        </div>
-        <div class="stack">
-          <div class="eyebrow">What I’d do next</div>
-          <ul>
-            <li>Support adjusted age for preemies, which one mom raised directly</li>
-            <li>Test the core flows one-handed, with a baby in the other arm</li>
-            <li>Validate Bloom Cart against multi-retailer price comparison</li>
-          </ul>
-        </div>
-      </div>
-      <div class="closing">
-        <p>A calm place to land at 3 AM, built to grow from bump to bloom.</p>
-        <img src="a/logo.png" alt="">
-      </div>
-    </div>
+    <div class="wrap role"><div class="stack"><h2>What I still want to know</h2><p>Four conversations gave us a direction, not proof. I haven’t tested these screens with moms yet.</p></div>
+    <ul><li>Can she use it one-handed, with a baby in the other arm?</li><li>How should adjusted age work when a preemie is between two stages?</li><li>Does a product pick still feel like advice once she knows it’s an affiliate link?</li></ul></div>
   </section>
+
 </main>
+<footer><div class="wrap"><div class="go"><p>Want to talk through any of this?</p><nav aria-label="Contact"><a class="btn" href="mailto:robertsonjenniferc@gmail.com" target="_top">Email me</a><a href="https://jennifer-robertson-ux.framer.website/resume" target="_top">Resume</a><a href="https://jennifer-robertson-ux.framer.website/umber-theory-capstone" target="_top">Next: Umber Theory</a></nav></div><div class="ft"><span>Jennifer Robertson</span><nav aria-label="Footer"><a href="#overview">Back to top</a><a href="https://jennifer-robertson-ux.framer.website/" target="_top">Home</a></nav></div></div></footer>
+<script>if(/claude/.test(location.hostname))document.querySelectorAll('[target=_top]').forEach(a=>{a.removeAttribute('target');a.removeAttribute('data-home')})</script>
 
 </body>
 </html>
