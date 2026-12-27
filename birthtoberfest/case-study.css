@@ -39,13 +39,7 @@ h2{font-size:clamp(29px,3.7vw,46px);line-height:1.12;max-width:20ch}h3{font-size
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;margin-top:52px;padding-top:26px;border-top:4px solid var(--mustard)}.cols3 p{font-size:17px;line-height:1.55}
 .pour{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}.pour img{border:3px solid var(--line)}
 .squeezebox{display:grid;grid-template-columns:5fr 6fr;gap:60px;align-items:center;margin-top:84px}
-.accs{display:flex;align-items:center;justify-content:center;gap:4px;padding:34px 20px;background:#0f5583 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='84'%3E%3Cpath d='M28 0 56 42 28 84 0 42Z' fill='%2313608f'/%3E%3C/svg%3E") center}
-.acc{flex:1;rotate:-6deg}.acc.shut{margin-right:-24px}
-.acc svg{display:block;width:100%;height:auto;overflow:visible;stroke:var(--line);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(-4px 5px 0 #0b3f63)}
-.acc .cream{fill:var(--foam)}.acc .bellows{transform-origin:62px 70px}
-.shut .bellows{transform:scaleX(.42)}.shut .treble{transform:translateX(-44.1px)}
-.bass>rect,.treble>rect:first-child{fill:#a8541f}.acc .cream{fill:var(--foam)}.fold{fill:none;stroke:var(--blue);stroke-width:2.5}.gold{fill:none;stroke:var(--mustard);stroke-width:4}
-.dots{fill:var(--foam);stroke-width:1.5}.lz{fill:var(--mustard);stroke-width:2}.k{fill:var(--line);stroke:none}
+.accs{display:flex;align-items:center;justify-content:center;gap:26px;padding:44px 26px;background:#0f5583 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='84'%3E%3Cpath d='M28 0 56 42 28 84 0 42Z' fill='%2313608f'/%3E%3C/svg%3E") center}
 
 footer{border-top:4px solid var(--blue);padding-bottom:env(safe-area-inset-bottom,0px)}footer .wrap{padding-block:36px 28px}
 .go,.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px}.go{padding-bottom:22px}.go p{font:400 25px/1.2 var(--slab);color:var(--blue)}
