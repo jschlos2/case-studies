@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wish You Were Here · Interactive portfolio demo</title>
+<meta name="description" content="Interactive portfolio demo of Wish You Were Here, a custom digital graduation invitation by Jennifer Robertson.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#7cb3bb">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/lobster.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="postcard.css?v=1">
+</head>
+<body>
+<header class="top">
+  <strong>Made to Gather</strong>
+  <div class="views" role="group" aria-label="Choose a view">
+    <button type="button" data-view="invite" aria-pressed="true">Invitation</button>
+    <button type="button" data-view="keepsake" aria-pressed="false">Keepsake</button>
+  </div>
+  <span>Portfolio demo</span>
+</header>
+
+<main>
+  <div class="front">
+    <figure>
+      <img src="assets/poster.webp" width="1400" height="1095" fetchpriority="high" alt="Wish you were here! Because there’s margaritas, walking tacos, and a slip ’n slide. A retro postcard of a blue slip ’n slide running down a green hill. Wren’s Graduation Celebration.">
+      <!-- The cap, a margarita and a walking taco take turns on the slide -->
+      <div class="slide">
+        <button type="button" class="rider" data-rider aria-label="Send the cap down the slip ’n slide">
+          <img class="cap" src="assets/cap.webp" alt="" width="340" height="234" data-name="cap">
+          <img class="margarita" src="assets/margarita.webp" alt="" width="314" height="340" data-name="margarita" hidden>
+          <img class="taco" src="assets/taco.webp" alt="" width="261" height="340" data-name="walking taco" hidden>
+        </button>
+        <img class="splash" src="assets/splash.webp" alt="" width="520" height="295">
+      </div>
+    </figure>
+    <p class="hint">Give the <span data-rider-name>cap</span> a push.</p>
+  </div>
+
+  <div class="back">
+    <section class="postcard" aria-labelledby="note-title">
+      <div class="note">
+        <div data-note="invite">
+          <h1 id="note-title">Come on over!</h1>
+          <p>Join me to celebrate graduating (but mainly an excuse to rent a margarita machine, have walking tacos, and play on a slip ’n slide at the same time).</p>
+          <a class="button" href="#rsvp" data-write>Write back</a>
+        </div>
+        <div data-note="done" hidden>
+          <h2 id="done-title" tabindex="-1"></h2>
+          <p data-thanks></p>
+          <button type="button" class="link" data-again>Start over</button>
+        </div>
+        <div data-note="keepsake" hidden>
+          <h2>Wish you were still here!</h2>
+          <p>Thanks for celebrating my graduation with me (but mainly for being my excuse to rent a margarita machine, have walking tacos, and play on a slip ’n slide at the same time).</p>
+        </div>
+      </div>
+      <div class="mail">
+        <div class="postage" aria-hidden="true">
+          <svg class="mark" viewBox="0 0 170 92">
+            <path id="mark-top" d="M14 46a32 32 0 0 1 64 0" fill="none"/><path id="mark-foot" d="M11 46a35 35 0 0 0 70 0" fill="none"/>
+            <g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="46" cy="46" r="43"/><circle cx="46" cy="46" r="26"/><path d="M92 24q10-7 20 0t20 0 20 0 20 0M95 39q10-7 20 0t20 0 20 0 20 0M95 54q10-7 20 0t20 0 20 0 20 0M92 69q10-7 20 0t20 0 20 0 20 0"/></g>
+            <g fill="currentColor" font-family="Jost, sans-serif" font-weight="700" text-anchor="middle"><text font-size="10.5"><textPath href="#mark-top" startOffset="50%">SLIP ’N SLIDE</textPath></text><text font-size="10.5"><textPath href="#mark-foot" startOffset="50%">SPLASHED</textPath></text><text x="46" y="44" font-size="13">AUG 28</text><text x="46" y="58" font-size="13">2027</text></g>
+          </svg>
+          <div class="stamp"><img src="assets/stamp.webp" alt="" width="135" height="169"></div>
+        </div>
+        <dl>
+          <div data-line="to" hidden><dt>To</dt><dd data-to></dd></div>
+          <div><dt>When</dt><dd>Saturday, August 28, <span class="nowrap">12–4 PM</span></dd></div>
+          <div data-line="where"><dt>Where</dt><dd data-where></dd></div>
+          <div data-line="bring"><dt>Bring</dt><dd>Swimsuit and a towel</dd></div>
+          <div><dt>Food</dt><dd>Walking tacos, cool drinks, and sweet treats</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="paper" id="rsvp" aria-labelledby="rsvp-title" hidden>
+      <h2 id="rsvp-title" tabindex="-1">Will you be there?</h2>
+      <form novalidate>
+        <div class="f full"><label for="name">Your name</label><input id="name" autocomplete="off" maxlength="60" required><p class="err" id="name-err" hidden>Add your name so I know who’s coming.</p></div>
+        <fieldset class="full"><legend>Your answer</legend>
+          <label class="pick"><input type="radio" name="going" value="yes" checked><span>Yes, I’m packing a towel</span></label>
+          <label class="pick"><input type="radio" name="going" value="no"><span>Can’t make it</span></label>
+        </fieldset>
+        <div class="f party"><label for="adults">Adults</label><div class="count"><button type="button" data-step="-1" aria-label="Fewer adults">−</button><input id="adults" type="number" inputmode="numeric" min="1" max="12" value="1"><button type="button" data-step="1" aria-label="More adults">+</button></div></div>
+        <div class="f party"><label for="kids">Children</label><div class="count"><button type="button" data-step="-1" aria-label="Fewer children">−</button><input id="kids" type="number" inputmode="numeric" min="0" max="12" value="0"><button type="button" data-step="1" aria-label="More children">+</button></div></div>
+        <div class="f full"><label for="msg">A note back <span>(optional)</span></label><textarea id="msg" rows="3" maxlength="500"></textarea></div>
+        <button class="button full" type="submit">Mail it</button>
+        <p class="small full">Portfolio demo: your reply isn’t sent or saved anywhere.</p>
+      </form>
+    </section>
+
+    <div class="album" data-album hidden>
+      <img src="assets/photo-margarita.webp" width="720" height="900" alt="A hand holding up a frozen margarita with a green straw in front of the slip ’n slide’s splash pool">
+      <div>
+        <button type="button" class="button" aria-expanded="false" aria-controls="album-note" data-photos>See the photos</button>
+        <p id="album-note" hidden>On the real page this opens the guests’ photo album, locked with a code from the host.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer aria-hidden="true"></footer>
+<script src="postcard.js?v=1"></script>
+</body>
+</html>

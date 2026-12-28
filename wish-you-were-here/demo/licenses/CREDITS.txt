@@ -1,0 +1,8 @@
+Wish You Were Here: interactive portfolio demo
+Invitation illustration and design: Jennifer Robertson (Made to Gather).
+
+Fonts (self-hosted, subset, SIL Open Font License 1.1, https://scripts.sil.org/OFL):
+  Jost: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+  Lobster: Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font)
+
+This demo sends and stores nothing. Name, date, venue and address are placeholders.
