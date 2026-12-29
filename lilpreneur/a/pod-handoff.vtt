@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:06.004
+Something that both myself and my
+co-designer went into thinking about
+
+00:00:06.004 --> 00:00:07.420
+was our timeline.
+
+00:00:07.420 --> 00:00:10.770
+It was really important that we
+designed with our handoff in mind.
+
+00:00:10.770 --> 00:00:14.570
+We didn't just make something and then
+figure out how to hand it off to our
+
+00:00:14.570 --> 00:00:15.420
+engineers later.
+
+00:00:15.420 --> 00:00:19.495
+I built the avatars into separate
+pieces so that they could be animated
+
+00:00:19.495 --> 00:00:21.024
+in front end and back end.
+
+00:00:21.024 --> 00:00:24.964
+They were hand-drawn avatars,
+but we were able to hand them over to
+
+00:00:24.964 --> 00:00:27.274
+be built in a more efficient way.
+
+00:00:27.274 --> 00:00:30.401
+We didn't have to figure that out as
+we went.
+
+00:00:30.401 --> 00:00:35.121
+We also really wanted to maintain the
+level of detail that we had put in our
+
+00:00:35.121 --> 00:00:37.151
+original scope when we condensed.
+
